@@ -1,0 +1,31 @@
+---
+/** Testimonios: cita, autor y su cargo o ciudad. */
+import Section from '../Section.astro';
+
+interface Props {
+  id: string;
+  title?: string;
+  quotes: Array<{ quote: string; author: string; role?: string }>;
+}
+const { id, title, quotes } = Astro.props;
+const shown = quotes.filter((q) => q.quote !== '' && q.author !== '');
+---
+{shown.length > 0 && (
+  <Section id={id} title={title} tone="soft">
+    <div class="ui-quotes">
+      {shown.map((q) => (
+        <figure class="ui-quote">
+          <blockquote>{q.quote}</blockquote>
+          <figcaption><strong>{q.author}</strong>{q.role && <span> · {q.role}</span>}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </Section>
+)}
+
+<style>
+  .ui-quotes { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); }
+  .ui-quote { margin: 0; padding: 1.5rem; background: #ffffff; color: #1a1a1a; border-radius: var(--tpl-radius, 0.5rem); border-left: 4px solid var(--brand-accent); }
+  .ui-quote blockquote { margin: 0 0 1rem; font-size: 1.05rem; line-height: 1.6; }
+  .ui-quote figcaption { font-size: 0.9rem; opacity: 0.8; }
+</style>

@@ -1,0 +1,257 @@
+{
+  "name": "Dulce Masa",
+  "locales": [
+    "es",
+    "en"
+  ],
+  "theme": {
+    "primary": "#be185d",
+    "accent": "#f97316",
+    "font": "rounded"
+  },
+  "badge": true,
+  "pages": [
+    {
+      "key": "home",
+      "sections": [
+        {
+          "key": "hero",
+          "content": {
+            "title": {
+              "es": "Pastelería artesanal hecha en casa",
+              "en": "Homemade artisan pastries"
+            },
+            "subtitle": {
+              "es": "Tortas, galletas y alfajores por encargo, con ingredientes de verdad.",
+              "en": "Cakes, cookies and alfajores to order, made with real ingredients."
+            },
+            "ctaLabel": {
+              "es": "Haz tu pedido",
+              "en": "Place your order"
+            }
+          }
+        },
+        {
+          "key": "destacados",
+          "content": {
+            "title": {
+              "es": "Los favoritos",
+              "en": "Customer favorites"
+            },
+            "items": [
+              {
+                "title": {
+                  "es": "Torta de chocolate",
+                  "en": "Chocolate cake"
+                },
+                "text": {
+                  "es": "Bizcocho húmedo y ganache.",
+                  "en": "Moist sponge and ganache."
+                },
+                "meta": {
+                  "es": "$22.000"
+                }
+              },
+              {
+                "title": {
+                  "es": "Caja de alfajores",
+                  "en": "Alfajores box"
+                },
+                "text": {
+                  "es": "12 unidades de manjar.",
+                  "en": "12 dulce de leche alfajores."
+                },
+                "meta": {
+                  "es": "$9.500"
+                }
+              },
+              {
+                "title": {
+                  "es": "Galletas de avena",
+                  "en": "Oat cookies"
+                },
+                "text": {
+                  "es": "Bolsa de 20, sin conservantes.",
+                  "en": "Bag of 20, no preservatives."
+                },
+                "meta": {
+                  "es": "$6.000"
+                }
+              },
+              {
+                "title": {
+                  "es": "Cheesecake de frambuesa",
+                  "en": "Raspberry cheesecake"
+                },
+                "meta": {
+                  "es": "$18.000"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "cta",
+          "content": {
+            "title": {
+              "es": "Pedidos con 48 horas de anticipación",
+              "en": "Orders 48 hours in advance"
+            },
+            "text": {
+              "es": "Escríbenos y coordinamos retiro o despacho.",
+              "en": "Message us and we'll arrange pickup or delivery."
+            },
+            "buttonLabel": {
+              "es": "Escribir",
+              "en": "Message us"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "about",
+      "sections": [
+        {
+          "key": "historia",
+          "content": {
+            "title": {
+              "es": "Cómo empezamos",
+              "en": "How we started"
+            },
+            "body": {
+              "es": "Dulce Masa nació en la cocina de la abuela Rosa. Hoy horneamos *cada día* con sus mismas recetas.",
+              "en": "Dulce Masa was born in grandma Rosa's kitchen. Today we bake *every day* with her same recipes."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "contacto",
+      "sections": [
+        {
+          "key": "contacto",
+          "content": {
+            "title": {
+              "es": "Haz tu pedido",
+              "en": "Place your order"
+            },
+            "intro": {
+              "es": "Pedidos por WhatsApp o correo.",
+              "en": "Orders by WhatsApp or email."
+            },
+            "email": "mailto:hola@ejemplo.com",
+            "phone": "tel:+56 9 1234 5678",
+            "whatsapp": "https://wa.me/56912345678",
+            "address": {
+              "es": "Ñuñoa, Santiago"
+            },
+            "hours": {
+              "es": "Martes a sábado, 10:00 a 19:00",
+              "en": "Tuesday to Saturday, 10:00 to 19:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "destacados",
+      "sections": [
+        {
+          "key": "productos",
+          "content": {
+            "title": {
+              "es": "Todos los productos",
+              "en": "All products"
+            },
+            "intro": {
+              "es": "Precios con IVA incluido.",
+              "en": "Prices include tax."
+            },
+            "items": [
+              {
+                "title": {
+                  "es": "Torta de chocolate",
+                  "en": "Chocolate cake"
+                },
+                "meta": {
+                  "es": "$22.000"
+                }
+              },
+              {
+                "title": {
+                  "es": "Torta tres leches",
+                  "en": "Tres leches cake"
+                },
+                "meta": {
+                  "es": "$20.000"
+                }
+              },
+              {
+                "title": {
+                  "es": "Caja de alfajores",
+                  "en": "Alfajores box"
+                },
+                "meta": {
+                  "es": "$9.500"
+                }
+              },
+              {
+                "title": {
+                  "es": "Galletas de avena",
+                  "en": "Oat cookies"
+                },
+                "meta": {
+                  "es": "$6.000"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "testimonios",
+      "sections": [
+        {
+          "key": "testimonios",
+          "content": {
+            "title": {
+              "es": "Lo que dicen",
+              "en": "What people say"
+            },
+            "items": [
+              {
+                "quote": {
+                  "es": "Rápidos, claros y muy atentos. Volvería a trabajar con ellos.",
+                  "en": "Fast, clear and very attentive. I would work with them again."
+                },
+                "author": {
+                  "es": "Carolina Pérez"
+                },
+                "role": {
+                  "es": "Cliente",
+                  "en": "Client"
+                }
+              },
+              {
+                "quote": {
+                  "es": "Superó lo que esperaba. Lo recomiendo a todos mis conocidos.",
+                  "en": "It exceeded my expectations. I recommend it to everyone I know."
+                },
+                "author": {
+                  "es": "Matías Rojas"
+                },
+                "role": {
+                  "es": "Cliente frecuente",
+                  "en": "Regular client"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

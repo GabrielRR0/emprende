@@ -1,0 +1,13 @@
+// Configuracion de Prisma: generador y conexion. Los modelos viven en los demas archivos de esta carpeta.
+// Un archivo por tema; las migraciones de este tema van en prisma/migrations-src/<tema>/ (ver prisma/README.md).
+
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "rhel-openssl-3.0.x"]
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}

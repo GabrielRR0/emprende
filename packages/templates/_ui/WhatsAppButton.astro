@@ -1,0 +1,40 @@
+---
+/**
+ * Boton de WhatsApp. Recibe el enlace https://wa.me/<numero> guardado por el cliente y arma el mensaje con el texto
+ * que se le pase (por defecto "vi tu pagina <sitio>"). Sin un numero valido no se pinta.
+ */
+import { whatsappNumber } from './content';
+import Icon from './Icon.astro';
+import type { RenderContext } from './types';
+
+interface Props {
+  url: unknown;
+  ctx: RenderContext;
+  siteName: string;
+  message?: string;
+}
+const { url, ctx, siteName, message } = Astro.props;
+const number = whatsappNumber(url);
+const text = (message ?? ctx.t('ui.whatsappMessage', { site: siteName })).slice(0, 500);
+const href = number ? `https://wa.me/${number}?text=${encodeURIComponent(text)}` : null;
+---
+{href && (
+  <a class="ui-whatsapp" href={href} target="_blank" rel="noopener noreferrer nofollow">
+    <Icon name="chat" />
+    <span>{ctx.t('ui.whatsapp')}</span>
+  </a>
+)}
+
+<style>
+  .ui-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1.2rem;
+    border-radius: 999px;
+    background: #128c4a;
+    color: #ffffff;
+    font-weight: 600;
+    text-decoration: none;
+  }
+</style>

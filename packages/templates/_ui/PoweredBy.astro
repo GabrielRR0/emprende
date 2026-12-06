@@ -1,0 +1,23 @@
+---
+/**
+ * El mini "hecho con <plataforma>" al final del footer. Lo decide el plan del sitio (site.badge), nunca la plantilla:
+ * toda plantilla lo incluye en su footer y este componente se oculta solo cuando el plan lo permite.
+ */
+import type { SiteData } from '@app/shared';
+import { BRAND_NAME } from './brand';
+import type { RenderContext } from './types';
+
+interface Props {
+  site: SiteData;
+  ctx: RenderContext;
+}
+const { site, ctx } = Astro.props;
+---
+{site.badge && (
+  <p class="ui-powered"><a href={ctx.platformUrl} rel="noopener">{ctx.t('ui.poweredBy', { brand: BRAND_NAME })}</a></p>
+)}
+
+<style>
+  .ui-powered { margin: 1rem 0 0; font-size: 0.72rem; opacity: 0.6; text-align: center; }
+  .ui-powered a { color: inherit; text-decoration: none; }
+</style>

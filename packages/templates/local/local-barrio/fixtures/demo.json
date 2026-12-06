@@ -1,0 +1,285 @@
+{
+  "name": "Café La Esquina",
+  "locales": [
+    "es",
+    "en"
+  ],
+  "theme": {
+    "primary": "#9a3412",
+    "accent": "#16a34a",
+    "font": "serif"
+  },
+  "badge": true,
+  "pages": [
+    {
+      "key": "home",
+      "sections": [
+        {
+          "key": "hero",
+          "content": {
+            "title": {
+              "es": "Tu café de barrio, desde 1998",
+              "en": "Your neighborhood café, since 1998"
+            },
+            "subtitle": {
+              "es": "Desayunos, sándwiches y pasteles caseros a pasos del metro.",
+              "en": "Breakfast, sandwiches and homemade pastries steps from the subway."
+            },
+            "ctaLabel": {
+              "es": "Ver la carta",
+              "en": "See the menu"
+            }
+          }
+        },
+        {
+          "key": "destacados",
+          "content": {
+            "title": {
+              "es": "Lo más pedido",
+              "en": "Most popular"
+            },
+            "items": [
+              {
+                "title": {
+                  "es": "Café de grano"
+                },
+                "text": {
+                  "es": "Tostado local.",
+                  "en": "Locally roasted."
+                },
+                "meta": {
+                  "es": "$2.500"
+                }
+              },
+              {
+                "title": {
+                  "es": "Sándwich Barros Luco"
+                },
+                "meta": {
+                  "es": "$6.900"
+                }
+              },
+              {
+                "title": {
+                  "es": "Kuchen de nuez",
+                  "en": "Walnut kuchen"
+                },
+                "meta": {
+                  "es": "$3.200"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "cta",
+          "content": {
+            "title": {
+              "es": "Pide para llevar",
+              "en": "Order to go"
+            },
+            "text": {
+              "es": "Escríbenos y lo tenemos listo cuando llegues.",
+              "en": "Message us and it will be ready when you arrive."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "menu",
+      "sections": [
+        {
+          "key": "carta",
+          "content": {
+            "title": {
+              "es": "Carta",
+              "en": "Menu"
+            },
+            "intro": {
+              "es": "Precios en pesos chilenos.",
+              "en": "Prices in Chilean pesos."
+            },
+            "items": [
+              {
+                "group": {
+                  "es": "Cafés",
+                  "en": "Coffee"
+                },
+                "name": {
+                  "es": "Espresso"
+                },
+                "price": {
+                  "es": "$2.000"
+                }
+              },
+              {
+                "group": {
+                  "es": "Cafés",
+                  "en": "Coffee"
+                },
+                "name": {
+                  "es": "Cortado"
+                },
+                "description": {
+                  "es": "Espresso con un toque de leche.",
+                  "en": "Espresso with a splash of milk."
+                },
+                "price": {
+                  "es": "$2.400"
+                }
+              },
+              {
+                "group": {
+                  "es": "Sándwiches",
+                  "en": "Sandwiches"
+                },
+                "name": {
+                  "es": "Barros Luco"
+                },
+                "description": {
+                  "es": "Carne y queso fundido.",
+                  "en": "Beef and melted cheese."
+                },
+                "price": {
+                  "es": "$6.900"
+                }
+              },
+              {
+                "group": {
+                  "es": "Sándwiches",
+                  "en": "Sandwiches"
+                },
+                "name": {
+                  "es": "Vegetariano",
+                  "en": "Veggie"
+                },
+                "price": {
+                  "es": "$5.900"
+                }
+              },
+              {
+                "group": {
+                  "es": "Dulces",
+                  "en": "Sweets"
+                },
+                "name": {
+                  "es": "Kuchen de nuez",
+                  "en": "Walnut kuchen"
+                },
+                "price": {
+                  "es": "$3.200"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "ubicacion",
+      "sections": [
+        {
+          "key": "ubicacion",
+          "content": {
+            "title": {
+              "es": "Dónde estamos",
+              "en": "Where we are"
+            },
+            "address": {
+              "es": "Av. Italia 1234, Providencia, Santiago"
+            },
+            "reference": {
+              "es": "Frente a la plaza, a 2 cuadras del metro.",
+              "en": "Across from the square, 2 blocks from the subway."
+            },
+            "hours": {
+              "es": "Lunes a viernes: 8:00 a 20:00\nSábado: 9:00 a 14:00",
+              "en": "Monday to Friday: 8:00 to 20:00\nSaturday: 9:00 to 14:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "contacto",
+      "sections": [
+        {
+          "key": "contacto",
+          "content": {
+            "title": {
+              "es": "Contacto",
+              "en": "Contact"
+            },
+            "intro": {
+              "es": "Reservas y pedidos para llevar.",
+              "en": "Reservations and take-away orders."
+            },
+            "email": "mailto:hola@ejemplo.com",
+            "phone": "tel:+56 9 1234 5678",
+            "whatsapp": "https://wa.me/56912345678",
+            "address": {
+              "es": "Av. Italia 1234, Providencia"
+            },
+            "hours": {
+              "es": "Lunes a sábado",
+              "en": "Monday to Saturday"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "about",
+      "sections": [
+        {
+          "key": "historia",
+          "content": {
+            "title": {
+              "es": "Desde 1998",
+              "en": "Since 1998"
+            },
+            "body": {
+              "es": "Don Jorge abrió La Esquina con dos mesas. Hoy seguimos siendo un café de barrio.",
+              "en": "Don Jorge opened La Esquina with two tables. We are still a neighborhood café."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "galeria",
+      "sections": [
+        {
+          "key": "fotos",
+          "content": {
+            "title": {
+              "es": "El local",
+              "en": "Our place"
+            },
+            "items": [
+              {
+                "caption": {
+                  "es": "La barra",
+                  "en": "The counter"
+                }
+              },
+              {
+                "caption": {
+                  "es": "Terraza",
+                  "en": "Terrace"
+                }
+              },
+              {
+                "caption": {
+                  "es": "Pasteles del día",
+                  "en": "Today's pastries"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

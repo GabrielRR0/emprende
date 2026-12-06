@@ -1,0 +1,40 @@
+---
+/** Galeria de fotos con su pie (trabajos, fotos del local). Sin fotos no se pinta. */
+import Image from '../Image.astro';
+import Link from '../Link.astro';
+import Section from '../Section.astro';
+import type { RenderContext } from '../types';
+
+interface Props {
+  id: string;
+  title?: string;
+  intro?: string;
+  photos: Array<{ image: unknown; caption: string; text?: string; href?: string | null }>;
+  ctx: RenderContext;
+  ratio?: '1/1' | '4/3' | '3/4';
+}
+const { id, title, intro, photos, ctx, ratio = '1/1' } = Astro.props;
+---
+{photos.length > 0 && (
+  <Section id={id} title={title} intro={intro}>
+    <ul class="ui-gallery">
+      {photos.map((photo) => (
+        <li>
+          <figure>
+            <Image id={photo.image} alt={photo.caption} ctx={ctx} ratio={ratio} />
+            {photo.caption && <figcaption>{photo.href ? <Link href={photo.href}>{photo.caption}</Link> : photo.caption}</figcaption>}
+            {photo.text && <p class="ui-gallery__text">{photo.text}</p>}
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </Section>
+)}
+
+<style>
+  .ui-gallery { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); }
+  .ui-gallery figure { margin: 0; }
+  .ui-gallery figcaption { margin-top: 0.5rem; font-weight: 600; }
+  .ui-gallery figcaption :global(a) { color: inherit; }
+  .ui-gallery__text { margin: 0.25rem 0 0; opacity: 0.75; font-size: 0.95rem; }
+</style>

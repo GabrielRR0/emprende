@@ -1,0 +1,73 @@
+// Metodos de cobro del emprendedor y reportes de pago (modulos payment-methods y payments).
+
+/// Catalogo de tipos (transferencia, pago movil, Zelle...). Lo edita el admin; `fields` define que datos pide cada uno.
+model PaymentMethodType {
+  code      String   @id @db.VarChar(40)
+  /// LocalizedText
+  name      Json
+  /// PaymentFieldSpec[] (@app/shared)
+  fields    Json
+  active    Boolean  @default(true)
+  position  Int      @default(0)
+  updatedAt DateTime @updatedAt
+
+  methods PaymentMethod[]
+}
+
+/// Un metodo de cobro de un sitio. `data` va CIFRADO (AES-256-GCM): solo se descifra para un pedido aceptado.
+model PaymentMethod {
+  id        String   @id @default(uuid())
+  siteId    String
+  typeCode  String   @db.VarChar(40)
+  label     String   @db.VarChar(60)
+  data      String
+  active    Boolean  @default(true)
+  position  Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  site    Site              @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  type    PaymentMethodType @relation(fields: [typeCode], references: [code], onDelete: Restrict)
+  reports PaymentReport[]
+
+  @@index([siteId, active])
+}
+
+enum PaymentReportStatus {
+  SUBMITTED
+  CONFIRMED
+  REJECTED
+}
+
+/// Reporte de pago del comprador. No se repite la misma referencia con el mismo metodo en un sitio (indice unico
+/// parcial en la migracion: los rechazados no cuentan).
+model PaymentReport {
+  id              String              @id @default(uuid())
+  siteId          String
+  orderId         String
+  methodId        String?
+  /// id del metodo al reportar (queda aunque el metodo se borre): parte de la clave de duplicados
+  methodRef       String              @db.VarChar(40)
+  methodLabel     String              @db.VarChar(60)
+  reference       String              @db.VarChar(80)
+  /// referencia normalizada (minusculas, sin espacios ni guiones)
+  referenceKey    String              @db.VarChar(80)
+  amount          Int
+  paidOn          DateTime            @db.Date
+  proofMediaId    String?
+  status          PaymentReportStatus @default(SUBMITTED)
+  rejectionReason String?             @db.VarChar(300)
+  decidedAt       DateTime?
+  decidedById     String?
+  createdAt       DateTime            @default(now())
+
+  site   Site           @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  order  Order          @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  method PaymentMethod? @relation(fields: [methodId], references: [id], onDelete: SetNull)
+  proof  MediaAsset?    @relation(fields: [proofMediaId], references: [id], onDelete: SetNull)
+
+  @@index([orderId])
+  @@index([siteId, status, createdAt])
+  @@index([methodId])
+  @@index([proofMediaId])
+}

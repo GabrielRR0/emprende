@@ -1,0 +1,27 @@
+{
+  "name": "@app/map-kit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Mapa modular (MapLibre) sin framework: pines, clusters, selector de direccion. Adaptador Vue.",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": "./index.ts",
+    "./vue": "./vue/index.ts",
+    "./styles.css": "./styles/map-kit.css"
+  },
+  "peerDependencies": {
+    "maplibre-gl": "^5.0.0",
+    "vue": ">=3.3.0"
+  },
+  "peerDependenciesMeta": {
+    "vue": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "test": "node tests/core.test.mjs && node tests/boundaries.test.mjs"
+  }
+}

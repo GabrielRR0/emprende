@@ -1,0 +1,10 @@
+---
+/** Seccion "lista": servicios con precio opcional. */
+import { CardsBlock, items, safeUrl, text, type SectionProps } from '../../../../_ui';
+
+type Props = SectionProps;
+const { content, ctx, site } = Astro.props;
+const t = (value: unknown) => text(value, ctx.locale);
+const cards = items(content.items).map((item) => ({ title: t(item.title), text: t(item.text), meta: t(item.meta), image: item.image, href: safeUrl(item.url) }));
+---
+<CardsBlock id="lista" title={t(content.title)} intro={t(content.intro)} cards={cards} ctx={ctx} layout="grid" images={false} tone="plain" />

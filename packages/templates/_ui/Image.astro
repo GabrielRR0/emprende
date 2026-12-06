@@ -1,0 +1,35 @@
+---
+/**
+ * Unica imagen permitida en las plantillas. Solo muestra imagenes subidas a la plataforma (id de `media`; variantes thumb/medium/hd en srcset);
+ * sin id o sin servidor de imagenes pinta un marcador del mismo tamano (asi la pagina no salta).
+ */
+import { mediaSources } from './content';
+import type { RenderContext } from './types';
+
+interface Props {
+  id: unknown;
+  alt: string;
+  ctx: RenderContext;
+  ratio?: '1/1' | '4/3' | '16/9' | '3/4';
+  eager?: boolean;
+}
+const { id, alt, ctx, ratio = '4/3', eager = false } = Astro.props;
+const media = mediaSources(ctx.mediaBaseUrl, id);
+const [w, h] = ratio.split('/').map(Number);
+---
+{media ? (
+  <img class="ui-image" src={media.src} srcset={media.srcset} sizes="(min-width: 900px) 50vw, 100vw" alt={alt} width={w * 400} height={h * 400} loading={eager ? 'eager' : 'lazy'} decoding="async" data-ratio={ratio} />
+) : (
+  <div class="ui-image ui-image--empty" role="img" aria-label={alt || ctx.t('ui.imagePending')} data-ratio={ratio}></div>
+)}
+
+<style>
+  .ui-image { display: block; width: 100%; height: auto; object-fit: cover; border-radius: var(--tpl-radius, 0.5rem); }
+  .ui-image[data-ratio='1/1'] { aspect-ratio: 1 / 1; }
+  .ui-image[data-ratio='4/3'] { aspect-ratio: 4 / 3; }
+  .ui-image[data-ratio='16/9'] { aspect-ratio: 16 / 9; }
+  .ui-image[data-ratio='3/4'] { aspect-ratio: 3 / 4; }
+  .ui-image--empty {
+    background: linear-gradient(135deg, color-mix(in srgb, var(--brand-primary) 18%, transparent), color-mix(in srgb, var(--brand-accent) 22%, transparent));
+  }
+</style>

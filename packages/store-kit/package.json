@@ -1,0 +1,27 @@
+{
+  "name": "@app/store-kit",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Carrito y checkout de las tiendas: estado con nanostores e islas Vue que hablan solo con /store-api de apps/sites.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./vue": "./src/vue/index.ts"
+  },
+  "scripts": {
+    "test": "pnpm --filter @app/shared build && vitest run"
+  },
+  "dependencies": {
+    "@app/shared": "workspace:*",
+    "@nanostores/vue": "^1.0.0",
+    "nanostores": "^1.0.0"
+  },
+  "peerDependencies": {
+    "vue": ">=3.3.0"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2",
+    "vue": "^3.5.47",
+    "vue-tsc": "^3.4.0"
+  }
+}

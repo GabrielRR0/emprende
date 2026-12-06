@@ -1,0 +1,16 @@
+---
+/** Partes de una linea de texto enriquecido (solo la usa RichText). */
+import Link from './Link.astro';
+import type { Inline } from './rich-text';
+
+interface Props {
+  inlines: Inline[];
+}
+const { inlines } = Astro.props;
+---
+{inlines.map((part) =>
+  part.type === 'link' ? <Link href={part.href}>{part.value}</Link>
+  : part.bold ? <strong>{part.value}</strong>
+  : part.italic ? <em>{part.value}</em>
+  : part.value,
+)}

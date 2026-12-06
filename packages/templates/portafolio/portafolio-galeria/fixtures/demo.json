@@ -1,0 +1,173 @@
+{
+  "name": "Tomás Fuentes Fotografía",
+  "locales": [
+    "es"
+  ],
+  "theme": {
+    "primary": "#111827",
+    "accent": "#eab308",
+    "font": "serif"
+  },
+  "badge": true,
+  "pages": [
+    {
+      "key": "home",
+      "sections": [
+        {
+          "key": "hero",
+          "content": {
+            "title": {
+              "es": "Fotografía de personas y lugares"
+            },
+            "subtitle": {
+              "es": "Retratos, matrimonios y marcas que quieren verse reales."
+            },
+            "ctaLabel": {
+              "es": "Ver trabajos"
+            },
+            "ctaUrl": "https://ejemplo.com/trabajos"
+          }
+        },
+        {
+          "key": "seleccion",
+          "content": {
+            "title": {
+              "es": "Selección"
+            },
+            "items": [
+              {
+                "caption": {
+                  "es": "Matrimonio en Valparaíso"
+                }
+              },
+              {
+                "caption": {
+                  "es": "Retratos en estudio"
+                }
+              },
+              {
+                "caption": {
+                  "es": "Campaña de café de especialidad"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "trabajos",
+      "sections": [
+        {
+          "key": "galeria",
+          "content": {
+            "title": {
+              "es": "Trabajos"
+            },
+            "intro": {
+              "es": "Una muestra de los últimos dos años."
+            },
+            "items": [
+              {
+                "caption": {
+                  "es": "Retrato"
+                },
+                "text": {
+                  "es": "Sesión en luz natural."
+                }
+              },
+              {
+                "caption": {
+                  "es": "Producto"
+                },
+                "text": {
+                  "es": "Fotos para tienda en línea."
+                }
+              },
+              {
+                "caption": {
+                  "es": "Evento"
+                },
+                "text": {
+                  "es": "Lanzamiento de marca."
+                }
+              },
+              {
+                "caption": {
+                  "es": "Paisaje"
+                },
+                "text": {
+                  "es": "Serie personal en el sur."
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "contacto",
+      "sections": [
+        {
+          "key": "contacto",
+          "content": {
+            "title": {
+              "es": "Agenda tu sesión"
+            },
+            "intro": {
+              "es": "Cuéntame qué necesitas y te envío una propuesta."
+            },
+            "email": "mailto:hola@ejemplo.com",
+            "phone": "tel:+56 9 1234 5678",
+            "whatsapp": "https://wa.me/56912345678",
+            "address": {
+              "es": "Valparaíso, Chile"
+            },
+            "hours": {
+              "es": "Con cita previa"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "about",
+      "sections": [
+        {
+          "key": "perfil",
+          "content": {
+            "title": {
+              "es": "Sobre mí"
+            },
+            "body": {
+              "es": "Fotógrafo desde 2015. Me gusta la luz natural y las fotos que **no parecen posadas**."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "testimonios",
+      "sections": [
+        {
+          "key": "testimonios",
+          "content": {
+            "title": {
+              "es": "Clientes"
+            },
+            "items": [
+              {
+                "quote": {
+                  "es": "Las fotos de nuestro matrimonio son un tesoro."
+                },
+                "author": {
+                  "es": "Fernanda y José"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

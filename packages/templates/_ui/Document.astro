@@ -1,0 +1,46 @@
+---
+/**
+ * Documento HTML de toda pagina de plantilla: <html lang>, titulo, descripcion, canonical, hreflang, colores del sitio
+ * y el enlace "saltar al contenido". El Layout de cada plantilla lo usa como raiz y pone dentro su header y footer.
+ * Los colores van en un <style> con hash CSP (style-src no permite estilos sueltos sin hash).
+ */
+import { DEFAULT_LOCALE } from '@app/shared';
+import { themeCss, styleHash } from './theme';
+import type { TemplatePageProps } from './types';
+
+type Props = TemplatePageProps & { title?: string; description?: string };
+const { site, page, ctx, title, description } = Astro.props;
+const pageName = page.key === 'home' ? '' : ctx.t(`nav.${page.key}`);
+const fullTitle = (title ?? (pageName ? `${pageName} | ${site.name}` : site.name)).slice(0, 120);
+const css = themeCss(site.theme);
+Astro.csp?.insertStyleHash(styleHash(css));
+// El seguimiento de un pedido (enlace secreto) nunca se indexa ni se anuncia en otros idiomas.
+const hidden = ctx.preview || !!ctx.store?.orderToken;
+const xDefault = ctx.alternates.find((alt) => alt.locale === DEFAULT_LOCALE);
+---
+<!doctype html>
+<html lang={ctx.locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    {description && <meta name="description" content={description.slice(0, 300)} />}
+    {hidden ? <meta name="robots" content="noindex, nofollow" /> : <link rel="canonical" href={ctx.canonical} />}
+    {!hidden && ctx.alternates.length > 1 && ctx.alternates.map((alt) => <link rel="alternate" hreflang={alt.locale} href={alt.href} />)}
+    {!hidden && ctx.alternates.length > 1 && xDefault && <link rel="alternate" hreflang="x-default" href={xDefault.href} />}
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={ctx.locale === 'es' ? 'es_ES' : 'en_US'} />
+    <style is:inline set:text={css}></style>
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="ui-skip" href="#contenido">{ctx.t('ui.skipToContent')}</a>
+    <slot />
+  </body>
+</html>
+
+<style>
+  .ui-skip { position: absolute; left: -999px; top: 0; padding: 0.5rem 1rem; background: #ffffff; color: #000000; z-index: 10; }
+  .ui-skip:focus { left: 1rem; }
+</style>

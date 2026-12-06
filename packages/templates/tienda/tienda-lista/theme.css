@@ -1,0 +1,28 @@
+/* Variables y estilos de la plantilla: todo dentro de .tpl-tienda-lista (todas las plantillas comparten la hoja). */
+.tpl-tienda-lista { --tpl-radius: 0.35rem; --tpl-section-space: 3rem; font-family: var(--brand-font); color: #111827; background: #fafafa; }
+.tpl-tienda-lista .sk-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+.tpl-tienda-lista .sk-card { display: grid; grid-template-columns: 5.5rem 1fr auto; gap: 1rem; align-items: center; padding: 0.75rem; background: #ffffff; border: 1px solid rgb(0 0 0 / 0.1); border-radius: var(--tpl-radius); }
+.tpl-tienda-lista .sk-card a { display: contents; }
+.tpl-tienda-lista .sk-card img, .tpl-tienda-lista .sk-noimage { grid-column: 1; grid-row: 1; width: 5.5rem; height: 5.5rem; }
+.tpl-tienda-lista .sk-card h3 { grid-column: 2; grid-row: 1; margin: 0; }
+
+.tpl-tienda-lista .sk-filters { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.5rem; }
+.tpl-tienda-lista .sk-filters input, .tpl-tienda-lista .sk-filters select, .tpl-tienda-lista .sk-form input, .tpl-tienda-lista .sk-form textarea, .tpl-tienda-lista .sk-form select { font: inherit; padding: 0.55rem 0.75rem; border: 1px solid rgb(0 0 0 / 0.25); border-radius: var(--tpl-radius); background: #ffffff; color: inherit; max-width: 100%; }
+.tpl-tienda-lista .sk-filters input { flex: 1 1 14rem; }
+.tpl-tienda-lista .sk-button { font: inherit; font-weight: 700; padding: 0.6rem 1.1rem; border: 0; border-radius: var(--tpl-radius); background: var(--brand-primary); color: var(--brand-on-primary); cursor: pointer; }
+.tpl-tienda-lista .sk-button:disabled { opacity: 0.55; cursor: not-allowed; }
+.tpl-tienda-lista .sk-link { font: inherit; background: none; border: 0; padding: 0; color: var(--brand-primary); text-decoration: underline; cursor: pointer; }
+.tpl-tienda-lista .sk-error { color: #b42318; }
+.tpl-tienda-lista .sk-empty, .tpl-tienda-lista .sk-pager { text-align: center; opacity: 0.8; }
+.tpl-tienda-lista .sk-pager { display: flex; justify-content: center; align-items: center; gap: 1rem; margin-top: 1.5rem; }
+.tpl-tienda-lista .sk-card a { color: inherit; text-decoration: none; }
+.tpl-tienda-lista .sk-card img, .tpl-tienda-lista .sk-noimage { display: block; width: 100%; object-fit: cover; background: rgb(0 0 0 / 0.06); border-radius: var(--tpl-radius); }
+.tpl-tienda-lista .sk-card h3 { margin: 0.5rem 0 0.25rem; font-size: 1.05rem; }
+.tpl-tienda-lista .sk-price { font-weight: 700; }
+.tpl-tienda-lista .sk-old { text-decoration: line-through; opacity: 0.6; margin-left: 0.4rem; font-weight: 400; }
+.tpl-tienda-lista .tpl-item { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); align-items: start; }
+.tpl-tienda-lista .tpl-item__name { margin: 0 0 0.5rem; font-size: clamp(1.6rem, 3vw, 2.3rem); line-height: 1.15; }
+.tpl-tienda-lista .tpl-item__price { font-size: 1.4rem; font-weight: 800; margin: 0 0 1rem; }
+.tpl-tienda-lista .tpl-item__note { font-size: 0.9rem; opacity: 0.75; }
+.tpl-tienda-lista .sk-cart, .tpl-tienda-lista .sk-order { display: grid; gap: 1.5rem; max-width: 46rem; }
+.tpl-tienda-lista .sk-form { display: grid; gap: 0.75rem; }

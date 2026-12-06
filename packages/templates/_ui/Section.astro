@@ -1,0 +1,28 @@
+---
+/** Envoltura de toda seccion: ancho maximo, espacio vertical y su titulo (h2) enlazado con aria-labelledby. */
+import Heading from './Heading.astro';
+
+interface Props {
+  id: string;
+  title?: string;
+  intro?: string;
+  tone?: 'plain' | 'soft' | 'brand';
+}
+const { id, title, intro, tone = 'plain' } = Astro.props;
+const headingId = `${id}-titulo`;
+---
+<section id={id} class:list={['ui-section', `ui-section--${tone}`]} aria-labelledby={title ? headingId : undefined}>
+  <div class="ui-container">
+    {title && <Heading id={headingId}>{title}</Heading>}
+    {intro && <p class="ui-section__intro">{intro}</p>}
+    <slot />
+  </div>
+</section>
+
+<style>
+  .ui-section { padding: var(--tpl-section-space, 4.5rem) 0; }
+  .ui-section--soft { background: var(--tpl-soft-bg, color-mix(in srgb, var(--brand-primary) 6%, #ffffff)); }
+  .ui-section--brand { background: var(--brand-primary); color: var(--brand-on-primary); }
+  :global(.ui-container) { width: min(100% - 2.5rem, var(--tpl-max-width, 72rem)); margin-inline: auto; }
+  .ui-section__intro { margin: 0 0 2rem; max-width: 60ch; opacity: 0.85; font-size: 1.05rem; }
+</style>

@@ -1,0 +1,39 @@
+---
+/**
+ * Donde estamos: direccion, referencia, horario y "Como llegar". El enlace al mapa es el que guardo el cliente (https);
+ * si no hay, se arma una busqueda de Google Maps con la direccion. El mapa embebido llega con map-kit (fase 3).
+ */
+import Button from '../Button.astro';
+import Icon from '../Icon.astro';
+import Section from '../Section.astro';
+import type { RenderContext } from '../types';
+
+interface Props {
+  id: string;
+  title?: string;
+  address: string;
+  reference?: string;
+  hours?: string;
+  mapUrl?: string | null;
+  ctx: RenderContext;
+}
+const { id, title, address, reference, hours, mapUrl, ctx } = Astro.props;
+const directions = mapUrl ?? (address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}` : null);
+---
+{address && (
+  <Section id={id} title={title}>
+    <div class="ui-location">
+      <p class="ui-location__address"><Icon name="pin" /> {address}</p>
+      {reference && <p><strong>{ctx.t('ui.reference')}:</strong> {reference}</p>}
+      {hours && <p class="ui-location__hours"><Icon name="clock" /> <span>{hours}</span></p>}
+      {directions && <Button href={directions}>{ctx.t('ui.directions')}</Button>}
+    </div>
+  </Section>
+)}
+
+<style>
+  .ui-location { display: grid; gap: 0.75rem; justify-items: start; }
+  .ui-location p { margin: 0; }
+  .ui-location__address { font-size: 1.2rem; font-weight: 600; }
+  .ui-location__hours { white-space: pre-line; display: flex; gap: 0.4rem; }
+</style>

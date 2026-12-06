@@ -1,0 +1,19 @@
+---
+/** Llamado a la accion: frase, texto y un boton, sobre el color del sitio. */
+import Button from '../Button.astro';
+import Section from '../Section.astro';
+
+interface Props {
+  id: string;
+  title: string;
+  text?: string;
+  label?: string;
+  href?: string | null;
+}
+const { id, title, text, label, href } = Astro.props;
+---
+{title && (
+  <Section id={id} title={title} intro={text} tone="brand">
+    {label && href && <Button href={href} variant="secondary">{label}</Button>}
+  </Section>
+)}

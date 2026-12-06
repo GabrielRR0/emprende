@@ -1,0 +1,41 @@
+---
+/** Datos de contacto: correo, telefono, WhatsApp, direccion y horario. Cada dato se muestra solo si existe y es valido. */
+import Icon from '../Icon.astro';
+import Link from '../Link.astro';
+import Section from '../Section.astro';
+import WhatsAppButton from '../WhatsAppButton.astro';
+import type { RenderContext } from '../types';
+
+interface Props {
+  id: string;
+  title?: string;
+  intro?: string;
+  email?: string | null;
+  phone?: string | null;
+  whatsapp?: unknown;
+  address?: string;
+  hours?: string;
+  siteName: string;
+  ctx: RenderContext;
+}
+const { id, title, intro, email, phone, whatsapp, address, hours, siteName, ctx } = Astro.props;
+const mail = email?.startsWith('mailto:') ? email : null;
+const tel = phone?.startsWith('tel:') ? phone : null;
+---
+<Section id={id} title={title} intro={intro}>
+  <dl class="ui-contact">
+    {mail && <div><dt><Icon name="mail" /> {ctx.t('ui.email')}</dt><dd><Link href={mail}>{mail.slice(7)}</Link></dd></div>}
+    {tel && <div><dt><Icon name="phone" /> {ctx.t('ui.phone')}</dt><dd><Link href={tel}>{tel.slice(4)}</Link></dd></div>}
+    {address && <div><dt><Icon name="pin" /> {ctx.t('ui.address')}</dt><dd>{address}</dd></div>}
+    {hours && <div><dt><Icon name="clock" /> {ctx.t('ui.hours')}</dt><dd class="ui-contact__multiline">{hours}</dd></div>}
+  </dl>
+  <WhatsAppButton url={whatsapp} ctx={ctx} siteName={siteName} />
+</Section>
+
+<style>
+  .ui-contact { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); margin: 0 0 2rem; }
+  .ui-contact dt { font-weight: 700; display: flex; gap: 0.4rem; align-items: center; margin-bottom: 0.25rem; }
+  .ui-contact dd { margin: 0; overflow-wrap: anywhere; }
+  .ui-contact dd :global(a) { color: var(--brand-primary); }
+  .ui-contact__multiline { white-space: pre-line; }
+</style>

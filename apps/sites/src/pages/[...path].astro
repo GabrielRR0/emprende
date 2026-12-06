@@ -1,0 +1,88 @@
+---
+/**
+ * Toda pagina de un sitio (<slug>.mitienda.com/...) y la landing (dominio raiz). El sitio sale del Host, nunca de algo
+ * que mande el navegador. Ver README.md.
+ */
+import { siteUrl } from '@app/shared';
+import { getTemplate } from '@app/templates/registry';
+import Landing from '../components/Landing.astro';
+import NotFound from '../components/NotFound.astro';
+import Unavailable from '../components/Unavailable.astro';
+import { sitesEnv } from '../config/env';
+import { CACHE, STORE_PERMISSIONS_POLICY } from '../lib/http';
+import { parseStorePath } from '../lib/store-routes';
+import { renderContext, resolveView } from '../lib/render-context';
+import { apiHost, requestTarget } from '../lib/request-target';
+import { fetchItem, fetchSite, SiteApiError } from '../lib/site-api';
+
+const env = sitesEnv();
+const rawHost = Astro.request.headers.get('host');
+const target = requestTarget(env.sitesBaseUrl, rawHost);
+const headers = Astro.response.headers;
+
+if (target.kind === 'redirect') {
+  return new Response(null, { status: 301, headers: { Location: target.location, 'Cache-Control': CACHE.REDIRECT } });
+}
+
+let view: 'landing' | 'missing' | 'unavailable' | 'page' = 'missing';
+let rendered: Parameters<typeof renderContext>[0] | null = null;
+let orderPage = false;
+
+if (target.kind === 'landing') {
+  view = Astro.url.pathname === '/' ? 'landing' : 'missing';
+} else if (target.kind === 'site') {
+  try {
+    const site = await fetchSite(env, apiHost(rawHost ?? ''));
+    const origin = site ? siteUrl(env.sitesBaseUrl, site.slug) : '';
+    const shop = site?.store ? parseStorePath(Astro.url.pathname) : null;
+    if (site && shop) {
+      // Tienda del sitio: la pagina y las islas son de la plantilla de tienda; el menu y los idiomas, los del sitio.
+      const storeTemplate = getTemplate(site.store!.templateId);
+      const item = shop.itemSlug ? await fetchItem(env, apiHost(rawHost ?? ''), shop.itemSlug) : null;
+      if (site.locales.includes(shop.locale) && storeTemplate && storeTemplate.pages[shop.pageKey] && (!shop.itemSlug || item)) {
+        view = 'page';
+        orderPage = shop.orderToken !== null;
+        rendered = {
+          site, template: storeTemplate, page: { key: shop.pageKey, sections: [] }, locale: shop.locale, origin, mediaBaseUrl: env.mediaBaseUrl, platformUrl: env.sitesBaseUrl,
+          store: { route: shop, item, turnstileSiteKey: env.turnstileSiteKey },
+        };
+      } else if (!storeTemplate) {
+        console.error(`[sites] el sitio ${site.slug} usa la tienda "${site.store!.templateId}", que no esta en este despliegue`);
+        view = 'unavailable';
+      }
+    }
+    const found = site && !shop ? resolveView(site, Astro.url.pathname) : null;
+    const template = site ? getTemplate(site.templateId) : null;
+    if (site && found && template && template.pages[found.page.key]) {
+      view = 'page';
+      rendered = { site, template, page: found.page, locale: found.locale, origin, mediaBaseUrl: env.mediaBaseUrl, platformUrl: env.sitesBaseUrl };
+    } else if (site && !template && !shop) {
+      console.error(`[sites] el sitio ${site.slug} usa la plantilla "${site.templateId}", que no esta en este despliegue`);
+      view = 'unavailable';
+    }
+  } catch (error) {
+    if (!(error instanceof SiteApiError)) throw error;
+    console.error(error.message);
+    view = 'unavailable';
+  }
+}
+
+if (view === 'page' || view === 'landing') headers.set('Cache-Control', orderPage ? CACHE.NO_STORE : CACHE.PAGE);
+// Solo las paginas de la tienda piden la ubicacion (para calcular la entrega); el resto del sitio no puede.
+if (rendered?.store) headers.set('Permissions-Policy', STORE_PERMISSIONS_POLICY);
+if (view === 'missing') {
+  Astro.response.status = 404;
+  headers.set('Cache-Control', CACHE.MISSING);
+}
+if (view === 'unavailable') {
+  Astro.response.status = 503;
+  headers.set('Cache-Control', CACHE.NO_STORE);
+  headers.set('Retry-After', '30');
+}
+const Page = rendered ? rendered.template.pages[rendered.page.key] : null;
+const ctx = rendered ? renderContext(rendered) : null;
+---
+{view === 'landing' && <Landing panelUrl={env.panelUrl} />}
+{view === 'missing' && <NotFound />}
+{view === 'unavailable' && <Unavailable />}
+{Page && rendered && ctx && <Page site={rendered.site} page={rendered.page} ctx={ctx} />}

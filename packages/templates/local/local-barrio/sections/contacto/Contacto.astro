@@ -1,0 +1,20 @@
+---
+/** Seccion "contacto": datos de contacto y WhatsApp. */
+import { ContactBlock, safeUrl, text, type SectionProps } from '../../../../_ui';
+
+type Props = SectionProps;
+const { content, ctx, site } = Astro.props;
+const t = (value: unknown) => text(value, ctx.locale);
+---
+<ContactBlock
+  id="contacto"
+  title={t(content.title) || ctx.t('nav.contacto')}
+  intro={t(content.intro)}
+  email={safeUrl(content.email)}
+  phone={safeUrl(content.phone)}
+  whatsapp={content.whatsapp}
+  address={t(content.address)}
+  hours={t(content.hours)}
+  siteName={site.name}
+  ctx={ctx}
+/>

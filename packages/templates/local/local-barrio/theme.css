@@ -1,0 +1,15 @@
+/* Variables de la plantilla: solo dentro de .tpl-local-barrio (todas las plantillas comparten la misma hoja). */
+.tpl-local-barrio {
+  --tpl-radius: 0.4rem;
+  --tpl-section-space: 4rem;
+  --tpl-hero-space: 4.5rem;
+  --tpl-soft-bg: #fdf6ec;
+  --tpl-hero-bg: #fdf6ec;
+  --tpl-card-border: 1px solid #ecdcc4;
+  --tpl-header-border: 3px solid var(--brand-primary);
+  --tpl-footer-bg: #3b2a1a;
+  --tpl-footer-color: #fdf6ec;
+  font-family: var(--brand-font);
+  color: #3b2a1a;
+  background: #fffdf9;
+}

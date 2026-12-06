@@ -1,0 +1,105 @@
+// Pedidos como invitado y clientes de cada sitio (modulos orders y customers).
+
+/// Ver ORDER_STATUSES y nextOrderStatus en @app/shared: es el unico lugar que decide las transiciones.
+enum OrderStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+  PAID
+  IN_DELIVERY
+  DELIVERED
+  CANCELLED
+}
+
+enum OrderFulfillment {
+  PICKUP
+  DELIVERY
+}
+
+/// Cliente de un emprendedor, armado solo con pedidos y mensajes (no tiene cuenta). Uno por contacto y sitio.
+model Customer {
+  id          String   @id @default(uuid())
+  siteId      String
+  /// telefono normalizado (solo digitos) o, sin telefono, correo en minusculas
+  contactKey  String   @db.VarChar(160)
+  name        String   @db.VarChar(80)
+  phone       String?  @db.VarChar(30)
+  email       String?  @db.VarChar(160)
+  ordersCount Int      @default(0)
+  leadsCount  Int      @default(0)
+  firstSeenAt DateTime @default(now())
+  lastSeenAt  DateTime @default(now())
+
+  site   Site    @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  orders Order[]
+  leads  Lead[]
+
+  @@unique([siteId, contactKey])
+  @@index([siteId, lastSeenAt])
+}
+
+/// Pedido de un comprador invitado. Montos calculados por el API (nunca los del navegador), en unidad menor.
+model Order {
+  id              String           @id @default(uuid())
+  siteId          String
+  /// correlativo por sitio (#1, #2...)
+  number          Int
+  /// sha256 del token del enlace /pedido/<token> (el token solo lo conoce el comprador)
+  tokenHash       String           @unique @db.VarChar(64)
+  customerId      String
+  status          OrderStatus      @default(PENDING)
+  locale          String           @db.VarChar(2)
+  currency        String           @db.VarChar(3)
+  fulfillment     OrderFulfillment
+  locationId      String?
+  zoneId          String?
+  deliveryLat     Float?
+  deliveryLng     Float?
+  deliveryAddress String?          @db.VarChar(200)
+  subtotal        Int
+  deliveryFee     Int              @default(0)
+  total           Int
+  buyerNote       String?          @db.VarChar(500)
+  /// motivo de rechazo o aviso del emprendedor (lo ve el comprador)
+  merchantNote    String?          @db.VarChar(500)
+  /// true si al aceptar se desconto stock (al cancelar se devuelve)
+  stockTaken      Boolean          @default(false)
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  acceptedAt      DateTime?
+  paidAt          DateTime?
+  closedAt        DateTime?
+
+  site           Site            @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  customer       Customer        @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  location       SiteLocation?   @relation(fields: [locationId], references: [id], onDelete: SetNull)
+  zone           DeliveryZone?   @relation(fields: [zoneId], references: [id], onDelete: SetNull)
+  items          OrderItem[]
+  paymentReports PaymentReport[]
+
+  @@unique([siteId, number])
+  @@index([siteId, status, createdAt])
+  @@index([siteId, createdAt])
+  @@index([customerId])
+}
+
+/// Linea de un pedido: nombre y precio copiados al pedir (cambiar el catalogo despues no cambia el pedido).
+model OrderItem {
+  id          String  @id @default(uuid())
+  orderId     String
+  itemId      String?
+  variantId   String?
+  name        String  @db.VarChar(160)
+  variantName String? @db.VarChar(80)
+  unitPrice   Int
+  quantity    Int
+  lineTotal   Int
+
+  order   Order           @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  item    CatalogItem?    @relation(fields: [itemId], references: [id], onDelete: SetNull)
+  variant CatalogVariant? @relation(fields: [variantId], references: [id], onDelete: SetNull)
+
+  @@index([orderId])
+  @@index([itemId])
+  @@index([variantId])
+}

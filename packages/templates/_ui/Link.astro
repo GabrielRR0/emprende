@@ -1,0 +1,33 @@
+---
+/**
+ * Unico enlace permitido en las plantillas. Acepta rutas internas ("/..." de apps/sites) o enlaces https:, mailto: y tel:.
+ * Lo demas (javascript:, data:, "//otro.com"...) no se pinta como enlace: queda solo el texto.
+ * Los externos abren en otra pestana con rel="noopener noreferrer nofollow ugc" (contenido del cliente).
+ */
+import { isAllowedUrl } from '@app/shared';
+import { isInternalPath } from './content';
+
+interface Props {
+  href: unknown;
+  class?: string;
+  current?: boolean;
+  label?: string;
+}
+const { href, class: className, current = false, label } = Astro.props;
+const raw = typeof href === 'string' ? href : '';
+const internal = isInternalPath(raw);
+const external = !internal && isAllowedUrl(raw);
+const web = external && raw.toLowerCase().startsWith('https://');
+---
+{internal || external ? (
+  <a
+    href={raw}
+    class={className}
+    aria-current={current ? 'page' : undefined}
+    aria-label={label}
+    target={web ? '_blank' : undefined}
+    rel={external ? 'noopener noreferrer nofollow ugc' : undefined}
+  ><slot /></a>
+) : (
+  <span class={className}><slot /></span>
+)}

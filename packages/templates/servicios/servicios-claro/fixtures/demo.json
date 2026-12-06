@@ -1,0 +1,294 @@
+{
+  "name": "Valentina Soto · Marketing",
+  "locales": [
+    "es",
+    "en"
+  ],
+  "theme": {
+    "primary": "#2563eb",
+    "accent": "#f59e0b",
+    "font": "system"
+  },
+  "badge": true,
+  "pages": [
+    {
+      "key": "home",
+      "sections": [
+        {
+          "key": "hero",
+          "content": {
+            "title": {
+              "es": "Marketing digital para negocios que recién empiezan",
+              "en": "Digital marketing for businesses just getting started"
+            },
+            "subtitle": {
+              "es": "Te ayudo a ordenar tus redes, tu marca y tus ventas, sin palabras raras.",
+              "en": "I help you organize your social media, brand and sales, without jargon."
+            },
+            "ctaLabel": {
+              "es": "Agenda una llamada",
+              "en": "Book a call"
+            }
+          }
+        },
+        {
+          "key": "destacados",
+          "content": {
+            "title": {
+              "es": "Cómo te ayudo",
+              "en": "How I help"
+            },
+            "items": [
+              {
+                "title": {
+                  "es": "Redes sociales",
+                  "en": "Social media"
+                },
+                "text": {
+                  "es": "Plan de contenidos y publicaciones que venden.",
+                  "en": "Content plans and posts that sell."
+                }
+              },
+              {
+                "title": {
+                  "es": "Marca",
+                  "en": "Branding"
+                },
+                "text": {
+                  "es": "Logo, colores y tono para que te reconozcan.",
+                  "en": "Logo, colors and voice so people recognize you."
+                }
+              },
+              {
+                "title": {
+                  "es": "Anuncios",
+                  "en": "Ads"
+                },
+                "text": {
+                  "es": "Campañas pequeñas, medibles y con presupuesto claro.",
+                  "en": "Small, measurable campaigns with a clear budget."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "cta",
+          "content": {
+            "title": {
+              "es": "¿Conversamos?",
+              "en": "Let's talk?"
+            },
+            "text": {
+              "es": "La primera asesoría de 30 minutos es gratis.",
+              "en": "The first 30-minute consultation is free."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "about",
+      "sections": [
+        {
+          "key": "historia",
+          "content": {
+            "title": {
+              "es": "Hola, soy Valentina",
+              "en": "Hi, I'm Valentina"
+            },
+            "body": {
+              "es": "Llevo **8 años** ayudando a emprendedores a vender en internet.\n\nTrabajo con:\n- Tiendas pequeñas\n- Profesionales independientes\n- Restaurantes de barrio",
+              "en": "I've spent **8 years** helping entrepreneurs sell online.\n\nI work with:\n- Small shops\n- Independent professionals\n- Neighborhood restaurants"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "servicios",
+      "sections": [
+        {
+          "key": "lista",
+          "content": {
+            "title": {
+              "es": "Servicios",
+              "en": "Services"
+            },
+            "intro": {
+              "es": "Precios de referencia; cada proyecto se cotiza.",
+              "en": "Reference prices; each project gets its own quote."
+            },
+            "items": [
+              {
+                "title": {
+                  "es": "Plan de redes (mensual)",
+                  "en": "Social media plan (monthly)"
+                },
+                "text": {
+                  "es": "12 publicaciones, calendario y reporte.",
+                  "en": "12 posts, calendar and report."
+                },
+                "meta": {
+                  "es": "$180.000"
+                }
+              },
+              {
+                "title": {
+                  "es": "Identidad de marca",
+                  "en": "Brand identity"
+                },
+                "text": {
+                  "es": "Logo, paleta y guía de uso.",
+                  "en": "Logo, palette and usage guide."
+                },
+                "meta": {
+                  "es": "$350.000"
+                }
+              },
+              {
+                "title": {
+                  "es": "Asesoría 1:1",
+                  "en": "1:1 consulting"
+                },
+                "text": {
+                  "es": "Una hora para revisar tu estrategia.",
+                  "en": "One hour to review your strategy."
+                },
+                "meta": {
+                  "es": "$40.000"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "cta",
+          "content": {
+            "title": {
+              "es": "¿No sabes qué necesitas?",
+              "en": "Not sure what you need?"
+            },
+            "text": {
+              "es": "Cuéntame tu caso y te recomiendo por dónde partir.",
+              "en": "Tell me about your case and I'll suggest where to start."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "contacto",
+      "sections": [
+        {
+          "key": "contacto",
+          "content": {
+            "title": {
+              "es": "Hablemos",
+              "en": "Let's talk"
+            },
+            "intro": {
+              "es": "Respondo en menos de 24 horas hábiles.",
+              "en": "I reply within one business day."
+            },
+            "email": "mailto:hola@ejemplo.com",
+            "phone": "tel:+56 9 1234 5678",
+            "whatsapp": "https://wa.me/56912345678",
+            "address": {
+              "es": "Santiago, Chile"
+            },
+            "hours": {
+              "es": "Lunes a viernes, 9:00 a 18:00",
+              "en": "Monday to Friday, 9:00 to 18:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "portafolio",
+      "sections": [
+        {
+          "key": "trabajos",
+          "content": {
+            "title": {
+              "es": "Trabajos recientes",
+              "en": "Recent work"
+            },
+            "items": [
+              {
+                "caption": {
+                  "es": "Cafetería Aroma"
+                },
+                "text": {
+                  "es": "Redes y anuncios: +40% de pedidos.",
+                  "en": "Social and ads: +40% orders."
+                }
+              },
+              {
+                "caption": {
+                  "es": "Estudio Pilates Sur"
+                },
+                "text": {
+                  "es": "Marca completa y lanzamiento.",
+                  "en": "Full brand and launch."
+                }
+              },
+              {
+                "caption": {
+                  "es": "Ferretería Don Luis"
+                },
+                "text": {
+                  "es": "Catálogo y campaña local.",
+                  "en": "Catalog and local campaign."
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "testimonios",
+      "sections": [
+        {
+          "key": "testimonios",
+          "content": {
+            "title": {
+              "es": "Lo que dicen",
+              "en": "What people say"
+            },
+            "items": [
+              {
+                "quote": {
+                  "es": "Rápidos, claros y muy atentos. Volvería a trabajar con ellos.",
+                  "en": "Fast, clear and very attentive. I would work with them again."
+                },
+                "author": {
+                  "es": "Carolina Pérez"
+                },
+                "role": {
+                  "es": "Cliente",
+                  "en": "Client"
+                }
+              },
+              {
+                "quote": {
+                  "es": "Superó lo que esperaba. Lo recomiendo a todos mis conocidos.",
+                  "en": "It exceeded my expectations. I recommend it to everyone I know."
+                },
+                "author": {
+                  "es": "Matías Rojas"
+                },
+                "role": {
+                  "es": "Cliente frecuente",
+                  "en": "Regular client"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

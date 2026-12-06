@@ -1,0 +1,55 @@
+---
+/** Grilla o lista de tarjetas (servicios, productos destacados, trabajos). Sin elementos no se pinta. */
+import Image from '../Image.astro';
+import Link from '../Link.astro';
+import Section from '../Section.astro';
+import type { RenderContext } from '../types';
+
+export interface Card {
+  title: string;
+  text?: string;
+  meta?: string;
+  image?: unknown;
+  href?: string | null;
+}
+interface Props {
+  id: string;
+  title?: string;
+  intro?: string;
+  cards: Card[];
+  ctx: RenderContext;
+  layout?: 'grid' | 'list';
+  images?: boolean;
+  tone?: 'plain' | 'soft';
+}
+const { id, title, intro, cards, ctx, layout = 'grid', images = false, tone = 'plain' } = Astro.props;
+const shown = cards.filter((card) => card.title !== '');
+---
+{shown.length > 0 && (
+  <Section id={id} title={title} intro={intro} tone={tone}>
+    <ul class:list={['ui-cards', `ui-cards--${layout}`]}>
+      {shown.map((card) => (
+        <li class="ui-card">
+          {images && <Image id={card.image} alt={card.title} ctx={ctx} />}
+          <div class="ui-card__body">
+            <h3 class="ui-card__title">{card.href ? <Link href={card.href}>{card.title}</Link> : card.title}</h3>
+            {card.text && <p class="ui-card__text">{card.text}</p>}
+            {card.meta && <p class="ui-card__meta">{card.meta}</p>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </Section>
+)}
+
+<style>
+  .ui-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; }
+  .ui-cards--grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); }
+  .ui-card { background: var(--tpl-card-bg, #ffffff); border: var(--tpl-card-border, 1px solid rgb(0 0 0 / 0.08)); border-radius: var(--tpl-radius, 0.5rem); overflow: hidden; color: #1a1a1a; }
+  .ui-cards--list .ui-card { display: grid; grid-template-columns: auto 1fr; }
+  .ui-card__body { padding: 1.25rem; }
+  .ui-card__title { margin: 0 0 0.4rem; font-size: 1.1rem; }
+  .ui-card__title :global(a) { color: inherit; }
+  .ui-card__text { margin: 0; opacity: 0.8; line-height: 1.55; }
+  .ui-card__meta { margin: 0.75rem 0 0; font-weight: 700; color: var(--brand-primary); }
+</style>

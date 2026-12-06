@@ -1,0 +1,237 @@
+// Usuarios y autenticacion (modulos auth, users, admin-users, security/*).
+// Un archivo por tema; las migraciones de este tema van en prisma/migrations-src/<tema>/ (ver prisma/README.md).
+
+/// MERCHANT = emprendedor (dueno de un sitio). ADMIN = administra la plataforma. Igual a packages/shared/src/enums/role.enum.ts
+enum Role {
+  MERCHANT
+  ADMIN
+}
+
+enum UserStatus {
+  ACTIVE
+  SUSPENDED
+}
+
+enum VerificationType {
+  EMAIL_VERIFICATION
+  PASSWORD_RESET
+  TWO_FACTOR_EMAIL
+  LINK_SOCIAL_ACCOUNT
+}
+
+model User {
+  id                       String     @id @default(uuid())
+  /// cifrado (security/encryption); se busca por emailHash
+  email                    String
+  /// HMAC del correo normalizado: login y unicidad sin guardar el correo en claro
+  emailHash                String     @unique
+  /// HMAC de prefijos de nombre y correo: buscador del admin sin texto en claro
+  searchTokens             String[]   @default([])
+  /// null cuando la cuenta se creo solo con Google
+  passwordHash             String?
+  /// cifrado
+  name                     String
+  /// cifrado
+  phone                    String?
+  avatarUrl                String?
+  roles                    Role[]     @default([MERCHANT])
+  status                   UserStatus @default(ACTIVE)
+  emailVerifiedAt          DateTime?
+  twoFactorEnabled         Boolean    @default(false)
+  /// secreto TOTP cifrado (nunca en claro)
+  twoFactorSecret          String?
+  /// ultimo paso TOTP aceptado: impide reutilizar el mismo codigo (anti-replay)
+  twoFactorLastStep        Int?
+  /// desde cuando debe tener passkey o 2FA (admin); null = aun no empezo el plazo (security/second-factor)
+  secondFactorRequiredFrom DateTime?
+  failedLogins             Int        @default(0)
+  lockedUntil              DateTime?
+  lastLoginAt              DateTime?
+  createdAt                DateTime   @default(now())
+  updatedAt                DateTime   @updatedAt
+
+  socialAccounts  SocialAccount[]
+  sessions        Session[]
+  verifications   VerificationCode[]
+  backupCodes     TwoFactorBackupCode[]
+  auditLogs       AuditLog[]
+  trustedDevices  TrustedDevice[]
+  loginFootprints LoginFootprint[]
+  passkeys        PasskeyCredential[]
+  sites           Site[]
+
+  @@index([status])
+  @@index([searchTokens], type: Gin)
+}
+
+model SocialAccount {
+  id         String   @id @default(uuid())
+  userId     String
+  provider   String
+  /// HMAC del id del proveedor (no el id en claro)
+  providerId String
+  /// cifrado
+  email      String?
+  createdAt  DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerId])
+  @@index([userId])
+}
+
+/// Sesion = refresh token rotativo (se guarda el hash, nunca el token)
+model Session {
+  id                String    @id @default(uuid())
+  userId            String
+  refreshTokenHash  String    @unique
+  /// cifrado
+  userAgent         String?
+  /// cifrado
+  ip                String?
+  expiresAt         DateTime
+  revokedAt         DateTime?
+  createdAt         DateTime  @default(now())
+  lastUsedAt        DateTime  @default(now())
+  /// true si en esta sesion se completo el 2FA (el refresh lo conserva)
+  twoFactorVerified Boolean   @default(false)
+  /// ultima vez que esta sesion paso un factor fuerte (codigo 2FA o passkey); las acciones sensibles piden que sea reciente. El refresh lo conserva
+  strongAuthAt      DateTime?
+  /// dispositivo desde el que se abrio la sesion (security/access-risk); null en sesiones anteriores
+  deviceId          String?
+  /// pais de confianza (2 letras) al abrir o renovar la sesion; null si no se sabia
+  country           String?
+
+  user   User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  device TrustedDevice? @relation(fields: [deviceId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@index([deviceId])
+}
+
+/// Dispositivo desde el que el usuario inicia sesion (security/access-risk). El cliente guarda un secreto
+/// aleatorio (cookie device_token / app movil); aqui solo se guarda su hash.
+model TrustedDevice {
+  id          String    @id @default(uuid())
+  userId      String
+  /// SHA-256 del secreto del dispositivo
+  secretHash  String    @unique
+  /// "Chrome en Windows": solo familia de navegador y sistema, sin datos personales
+  label       String
+  /// null = visto solo con la clave; fecha = verificado con segundo factor (o primer inicio de sesion de la cuenta)
+  confirmedAt DateTime?
+  firstSeenAt DateTime  @default(now())
+  lastSeenAt  DateTime  @default(now())
+  /// pais (2 letras) del ultimo inicio de sesion desde aqui
+  lastCountry String?
+  /// vence a los 30 dias sin uso (se renueva en cada inicio de sesion)
+  expiresAt   DateTime
+  revokedAt   DateTime?
+
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sessions Session[]
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+enum FootprintKind {
+  COUNTRY
+  NETWORK
+}
+
+/// Donde suele entrar un usuario (security/access-risk). Solo se anota tras un inicio de sesion completo.
+model LoginFootprint {
+  id          String        @id @default(uuid())
+  userId      String
+  kind        FootprintKind
+  /// COUNTRY: codigo de 2 letras. NETWORK: HMAC de la red /24 (IPv4) o /48 (IPv6); nunca la IP
+  value       String
+  firstSeenAt DateTime      @default(now())
+  lastSeenAt  DateTime      @default(now())
+  seenCount   Int           @default(1)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, kind, value])
+  @@index([userId, kind, lastSeenAt])
+}
+
+/// Passkey (huella, Face ID, Windows Hello...) de un usuario (security/passkeys). Solo se guarda la clave PUBLICA:
+/// la privada nunca sale del dispositivo, y la huella o la cara nunca llegan al servidor.
+model PasskeyCredential {
+  id           String    @id @default(uuid())
+  userId       String
+  /// id que entrega el autenticador (base64url)
+  credentialId String    @unique
+  /// clave publica en formato COSE (base64url); no es secreta
+  publicKey    String
+  /// algoritmo COSE: -7 ES256, -257 RS256, -8 EdDSA
+  algorithm    Int
+  /// contador del autenticador (uint32, por eso BigInt); si baja, la passkey se clono
+  signCount    BigInt    @default(0)
+  transports   String[]  @default([])
+  /// nombre que le pone el usuario ("Mi iPhone")
+  label        String
+  /// true si se sincroniza entre dispositivos (iCloud, Google); bandera BE del autenticador
+  backedUp     Boolean   @default(false)
+  createdAt    DateTime  @default(now())
+  lastUsedAt   DateTime?
+  revokedAt    DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+enum PasskeyChallengeKind {
+  REGISTER
+  LOGIN
+  STEP_UP
+}
+
+/// Desafio de un solo uso para registrar o usar una passkey. Se guarda su hash, nunca el valor.
+model PasskeyChallenge {
+  id            String               @id @default(uuid())
+  challengeHash String               @unique
+  kind          PasskeyChallengeKind
+  /// REGISTER y STEP_UP van atados a un usuario; LOGIN no (la passkey dice quien es)
+  userId        String?
+  expiresAt     DateTime
+  usedAt        DateTime?
+  createdAt     DateTime             @default(now())
+
+  @@index([expiresAt])
+}
+
+/// Codigos de 6 digitos (correo, reset, 2FA por email) - se guarda el hash
+model VerificationCode {
+  id        String           @id @default(uuid())
+  userId    String
+  type      VerificationType
+  codeHash  String
+  /// datos extra, ej. el HMAC del providerId de Google que se va a vincular
+  payload   Json?
+  attempts  Int              @default(0)
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime         @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, type])
+  @@index([expiresAt])
+}
+
+model TwoFactorBackupCode {
+  id        String    @id @default(uuid())
+  userId    String
+  codeHash  String
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}

@@ -1,0 +1,13 @@
+// Ajustes de la plataforma editables desde el admin (modulo settings).
+// Un archivo por tema; las migraciones de este tema van en prisma/migrations-src/<tema>/ (ver prisma/README.md).
+
+/// Ajustes de la plataforma que el admin puede cambiar sin tocar variables de entorno (modulo settings).
+/// Solo existen las claves del registro del codigo; los secretos (ej. la API key de Resend) se guardan cifrados.
+model PlatformSetting {
+  key       String   @id
+  /// texto en claro, o cifrado ("v1....") si `secret` es true
+  value     String
+  secret    Boolean  @default(false)
+  updatedBy String?
+  updatedAt DateTime @updatedAt
+}

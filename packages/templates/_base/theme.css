@@ -1,0 +1,8 @@
+/* Variables de la plantilla: solo dentro de .tpl-__ID__ (todas las plantillas comparten la misma hoja). */
+.tpl-__ID__ {
+  --tpl-radius: 0.5rem;
+  --tpl-section-space: 4rem;
+  font-family: var(--brand-font);
+  color: #1f2937;
+  background: #ffffff;
+}

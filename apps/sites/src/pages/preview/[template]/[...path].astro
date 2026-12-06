@@ -1,0 +1,29 @@
+---
+/**
+ * Vista previa de una plantilla con su fixture: /preview/<id>[/en][/<pagina>] (pnpm template:dev <id>).
+ * Solo con SITES_PREVIEW=1 y en el dominio raiz; nunca se indexa ni se guarda en cache.
+ */
+import { demoSite, getTemplate } from '@app/templates/registry';
+import NotFound from '../../../components/NotFound.astro';
+import { sitesEnv } from '../../../config/env';
+import { CACHE } from '../../../lib/http';
+import { renderContext, resolveView } from '../../../lib/render-context';
+import { DEMO_ITEM } from '../../../lib/store-demo';
+import { requestTarget } from '../../../lib/request-target';
+
+const env = sitesEnv();
+Astro.response.headers.set('Cache-Control', CACHE.NO_STORE);
+const enabled = env.preview && requestTarget(env.sitesBaseUrl, Astro.request.headers.get('host')).kind === 'landing';
+const id = Astro.params.template ?? '';
+const template = enabled ? getTemplate(id) : null;
+const fixture = Astro.url.searchParams.get('fixture') ?? 'demo';
+const site = template ? demoSite(template, fixture) : null;
+const basePath = `/preview/${id}`;
+const found = site ? resolveView(site, Astro.url.pathname.slice(basePath.length) || '/') : null;
+const Page = found && template ? template.pages[found.page.key] : null;
+const ctx = site && found && template
+  ? renderContext({ site, template, page: found.page, locale: found.locale, origin: Astro.url.origin, basePath, mediaBaseUrl: env.mediaBaseUrl, platformUrl: env.sitesBaseUrl, preview: true, store: template.manifest.kind === 'store' ? { route: { locale: found.locale, pageKey: found.page.key as 'catalogo', itemSlug: null, orderToken: null }, item: found.page.key === 'producto' ? DEMO_ITEM : null, turnstileSiteKey: null } : undefined })
+  : null;
+if (!Page) Astro.response.status = 404;
+---
+{Page && site && found && ctx ? <Page site={site} page={found.page} ctx={ctx} /> : <NotFound />}

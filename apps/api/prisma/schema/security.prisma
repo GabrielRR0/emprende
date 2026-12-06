@@ -1,0 +1,49 @@
+// Seguridad y auditoria (modulos security/blocks y audit).
+// Un archivo por tema; las migraciones de este tema van en prisma/migrations-src/<tema>/ (ver prisma/README.md).
+
+enum BlockType {
+  IP
+  CIDR
+  COUNTRY
+  USER
+  EMAIL
+  EMAIL_DOMAIN
+}
+
+model BlockRule {
+  id        String    @id @default(uuid())
+  type      BlockType
+  /// IP, CIDR, codigo de pais (VE), userId, email o dominio segun el tipo
+  value     String
+  reason    String?
+  createdBy String?
+  expiresAt DateTime?
+  createdAt DateTime  @default(now())
+
+  @@unique([type, value])
+  @@index([expiresAt])
+}
+
+model AuditLog {
+  id         String   @id @default(uuid())
+  userId     String?
+  action     String
+  resource   String?
+  resourceId String?
+  /// cifrado
+  ip         String?
+  /// HMAC de la IP: solo sirve para filtrar el visor admin por IP sin guardarla en claro
+  ipHash     String?
+  /// cifrado
+  userAgent  String?
+  /// estado antes/despues y metadatos (NUNCA contrasenas, tokens ni codigos); cifrado como { enc: "v1..." }
+  metadata   Json?
+  createdAt  DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt])
+  @@index([action, createdAt])
+  @@index([resource, resourceId])
+  @@index([ipHash, createdAt])
+}

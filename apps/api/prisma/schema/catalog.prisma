@@ -1,0 +1,89 @@
+// Productos y servicios de cada sitio (modulo catalog).
+
+enum CatalogItemKind {
+  PRODUCT
+  SERVICE
+}
+
+/// ACTIVE = visible en el sitio; HIDDEN = guardado pero oculto. Ambos cuentan para limits.items.
+enum CatalogItemStatus {
+  ACTIVE
+  HIDDEN
+}
+
+model CatalogCategory {
+  id        String   @id @default(uuid())
+  siteId    String
+  /// LocalizedText
+  name      Json
+  position  Int      @default(0)
+  createdAt DateTime @default(now())
+
+  site  Site          @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  items CatalogItem[]
+
+  @@index([siteId, position])
+}
+
+/// Un producto o servicio. price null = "precio a consultar" (no entra al carrito; si por WhatsApp).
+model CatalogItem {
+  id             String            @id @default(uuid())
+  siteId         String
+  kind           CatalogItemKind   @default(PRODUCT)
+  status         CatalogItemStatus @default(ACTIVE)
+  /// direccion de su ficha: /tienda/<slug>
+  slug           String            @db.VarChar(60)
+  /// LocalizedText
+  name           Json
+  /// LocalizedText (richtext)
+  description    Json?
+  /// unidad menor de Site.currency
+  price          Int?
+  compareAtPrice Int?
+  /// null = no se controla stock
+  stock          Int?
+  featured       Boolean           @default(false)
+  categoryId     String?
+  position       Int               @default(0)
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+
+  site       Site               @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  category   CatalogCategory?   @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  variants   CatalogVariant[]
+  images     CatalogItemImage[]
+  orderItems OrderItem[]
+
+  @@unique([siteId, slug])
+  @@index([siteId, status, featured])
+  @@index([siteId, createdAt])
+  @@index([categoryId])
+}
+
+/// Variante de un producto (talla, sabor...). Su precio, si existe, reemplaza al del producto.
+model CatalogVariant {
+  id       String @id @default(uuid())
+  itemId   String
+  /// LocalizedText
+  name     Json
+  price    Int?
+  stock    Int?
+  position Int    @default(0)
+
+  item       CatalogItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  orderItems OrderItem[]
+
+  @@index([itemId, position])
+}
+
+model CatalogItemImage {
+  itemId   String
+  mediaId  String
+  position Int    @default(0)
+
+  item  CatalogItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  media MediaAsset  @relation(fields: [mediaId], references: [id], onDelete: Restrict)
+
+  @@id([itemId, mediaId])
+  @@index([mediaId])
+}

@@ -1,0 +1,46 @@
+// Sedes y zonas de entrega de cada sitio (modulo locations).
+
+/// Donde esta el negocio (puede tener varias). Cuenta para limits.locations.
+model SiteLocation {
+  id        String   @id @default(uuid())
+  siteId    String
+  /// LocalizedText
+  name      Json
+  address   String   @db.VarChar(200)
+  lat       Float
+  lng       Float
+  /// LocalizedText (texto libre: "Lunes a viernes 9 a 18")
+  hours     Json?
+  phone     String?  @db.VarChar(30)
+  position  Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  site   Site    @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  orders Order[]
+
+  @@index([siteId, position])
+}
+
+/// Zona de entrega circular (centro + radio). Cuenta para limits.deliveryZones (activas e inactivas).
+model DeliveryZone {
+  id        String   @id @default(uuid())
+  siteId    String
+  /// LocalizedText
+  name      Json
+  lat       Float
+  lng       Float
+  radiusKm  Float
+  /// costo de envio en unidad menor de Site.currency
+  fee       Int
+  /// LocalizedText ("30 a 45 minutos")
+  eta       Json?
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  site   Site    @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  orders Order[]
+
+  @@index([siteId, active])
+}

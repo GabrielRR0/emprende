@@ -1,0 +1,35 @@
+// Catalogo de plantillas (modulo templates). Lo llena `pnpm templates:sync` desde los manifiestos de packages/templates.
+// Un archivo por tema; las migraciones de este tema van en prisma/migrations-src/<tema>/ (ver prisma/README.md).
+
+/// Una plantilla. Los campos del manifiesto los escribe SOLO el sync; `active` y `featured` los decide SOLO el admin
+/// (el sync nunca los toca, asi una sincronizacion no pisa una decision manual).
+model Template {
+  /// el id del manifiesto ("servicios-claro")
+  id           String   @id @db.VarChar(60)
+  category     String   @db.VarChar(20)
+  /// "site" | "store"
+  kind         String   @db.VarChar(10)
+  /// { es, en? }
+  name         Json
+  description  Json
+  /// codigo del plan minimo; null = gratis
+  minPlan      String?  @db.VarChar(40)
+  /// paginas y secciones con sus campos (TemplatePage[] de @app/shared)
+  pages        Json
+  /// sha256 del manifiesto: si no cambio, el sync no escribe
+  manifestHash String   @db.VarChar(64)
+  /// false = ya no esta en el repositorio; los sitios que la usan siguen funcionando, pero no se ofrece
+  available    Boolean  @default(true)
+  /// decision del admin: false = no se ofrece
+  active       Boolean  @default(true)
+  /// decision del admin: se muestra primero
+  featured     Boolean  @default(false)
+  syncedAt     DateTime
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  sites      Site[] @relation("SiteTemplate")
+  storeSites Site[] @relation("SiteStoreTemplate")
+
+  @@index([category, kind])
+}

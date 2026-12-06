@@ -1,0 +1,17 @@
+/* Variables de la plantilla: solo dentro de .tpl-productos-vitrina (todas las plantillas comparten la misma hoja). */
+.tpl-productos-vitrina {
+  --tpl-radius: 1.25rem;
+  --tpl-section-space: 4rem;
+  --tpl-hero-space: 3.5rem;
+  --tpl-heading-weight: 900;
+  --tpl-card-border: none;
+  --tpl-soft-bg: #fff7ed;
+  --tpl-header-bg: var(--brand-primary);
+  --tpl-header-color: var(--brand-on-primary);
+  --tpl-header-border: none;
+  --tpl-footer-bg: #1c1917;
+  font-family: var(--brand-font);
+  color: #292524;
+  background: #fffbf5;
+}
+.tpl-productos-vitrina .ui-card { box-shadow: 0 10px 30px rgb(0 0 0 / 0.08); }

@@ -1,0 +1,31 @@
+---
+/** Texto enriquecido con foto al lado (historia, sobre mi). */
+import Image from '../Image.astro';
+import RichText from '../RichText.astro';
+import Section from '../Section.astro';
+import type { RenderContext } from '../types';
+
+interface Props {
+  id: string;
+  title?: string;
+  body: string;
+  image?: unknown;
+  imageAlt?: string;
+  ctx: RenderContext;
+  reverse?: boolean;
+}
+const { id, title, body, image, imageAlt = '', ctx, reverse = false } = Astro.props;
+---
+{(title || body) && (
+  <Section id={id} title={title}>
+    <div class:list={['ui-textimage', { 'ui-textimage--reverse': reverse }]}>
+      <RichText source={body} />
+      <Image id={image} alt={imageAlt || title || ''} ctx={ctx} />
+    </div>
+  </Section>
+)}
+
+<style>
+  .ui-textimage { display: grid; gap: 2.5rem; align-items: start; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+  .ui-textimage--reverse > :first-child { order: 2; }
+</style>

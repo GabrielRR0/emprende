@@ -1,0 +1,17 @@
+/* Variables de la plantilla: solo dentro de .tpl-portafolio-galeria (todas las plantillas comparten la misma hoja). */
+.tpl-portafolio-galeria {
+  --tpl-radius: 0;
+  --tpl-section-space: 5rem;
+  --tpl-hero-space: 7rem;
+  --tpl-heading-tracking: -0.03em;
+  --tpl-hero-bg: #0a0a0a;
+  --tpl-hero-color: #fafafa;
+  --tpl-header-bg: #0a0a0a;
+  --tpl-header-color: #fafafa;
+  --tpl-header-border: 1px solid #262626;
+  --tpl-footer-bg: #0a0a0a;
+  --tpl-max-width: 80rem;
+  font-family: var(--brand-font);
+  color: #171717;
+  background: #fafafa;
+}

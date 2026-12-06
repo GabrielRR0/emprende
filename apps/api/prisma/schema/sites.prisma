@@ -1,0 +1,86 @@
+// Sitios de los emprendedores y su contenido (modulos sites, site-content y public).
+// Un archivo por tema; las migraciones de este tema van en prisma/migrations-src/<tema>/ (ver prisma/README.md).
+
+/// DRAFT = solo lo ve su dueno; PUBLISHED = visible en su subdominio. Lo decide el emprendedor.
+enum SiteStatus {
+  DRAFT
+  PUBLISHED
+}
+
+/// El sitio de un emprendedor (`<slug>.mitienda.com`).
+model Site {
+  id              String     @id @default(uuid())
+  ownerId         String
+  /// subdominio; reglas y reservados en @app/shared (slugProblem)
+  slug            String     @unique @db.VarChar(40)
+  name            String     @db.VarChar(80)
+  category        String     @db.VarChar(20)
+  templateId      String     @db.VarChar(60)
+  planId          String
+  /// SiteTheme de @app/shared
+  theme           Json
+  /// siempre incluye "es"
+  locales         String[]   @default(["es"])
+  status          SiteStatus @default(DRAFT)
+  /// suspension del ADMIN, aparte de `status` (decision del emprendedor): suspender y reactivar no cambia si estaba publicado
+  suspendedAt     DateTime?
+  suspendedReason String?    @db.VarChar(300)
+  /// sube con cada cambio visible: invalida caches del sitio publico
+  /// moneda de precios y pedidos (CURRENCIES de @app/shared); montos siempre en unidad menor
+  currency        String     @default("CLP") @db.VarChar(3)
+  /// plantilla de la tienda (/tienda); null = el sitio no tiene tienda
+  storeTemplateId String?    @db.VarChar(60)
+  version         Int        @default(1)
+  publishedAt     DateTime?
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+
+  owner    User          @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  template          Template          @relation("SiteTemplate", fields: [templateId], references: [id], onDelete: Restrict)
+  storeTemplate     Template?         @relation("SiteStoreTemplate", fields: [storeTemplateId], references: [id], onDelete: Restrict)
+  plan              Plan              @relation(fields: [planId], references: [id], onDelete: Restrict)
+  pages             SitePage[]
+  sections          SiteSection[]
+  media             MediaAsset[]
+  catalogCategories CatalogCategory[]
+  catalogItems      CatalogItem[]
+  locations         SiteLocation[]
+  deliveryZones     DeliveryZone[]
+  customers         Customer[]
+  orders            Order[]
+  paymentMethods    PaymentMethod[]
+  paymentReports    PaymentReport[]
+  leads             Lead[]
+
+  @@index([ownerId])
+  @@index([templateId])
+  @@index([storeTemplateId])
+  @@index([planId])
+  @@index([status, suspendedAt])
+}
+
+/// Paginas OPCIONALES que el emprendedor activo o desactivo (las obligatorias de la categoria siempre estan).
+model SitePage {
+  siteId    String
+  key       String   @db.VarChar(40)
+  enabled   Boolean
+  updatedAt DateTime @updatedAt
+
+  site Site @relation(fields: [siteId], references: [id], onDelete: Cascade)
+
+  @@id([siteId, key])
+}
+
+/// Contenido de una seccion. Se guarda por clave de pagina y seccion: al cambiar de plantilla de la misma categoria se conserva.
+model SiteSection {
+  siteId    String
+  pageKey   String   @db.VarChar(40)
+  key       String   @db.VarChar(40)
+  /// validado contra los campos del manifiesto (sectionContentProblems)
+  content   Json
+  updatedAt DateTime @updatedAt
+
+  site Site @relation(fields: [siteId], references: [id], onDelete: Cascade)
+
+  @@id([siteId, pageKey, key])
+}

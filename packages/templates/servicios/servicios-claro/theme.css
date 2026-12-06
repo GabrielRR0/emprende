@@ -1,0 +1,12 @@
+/* Variables de la plantilla: solo dentro de .tpl-servicios-claro (todas las plantillas comparten la misma hoja). */
+.tpl-servicios-claro {
+  --tpl-radius: 0.75rem;
+  --tpl-section-space: 4.5rem;
+  --tpl-hero-space: 5.5rem;
+  --tpl-hero-bg: color-mix(in srgb, var(--brand-primary) 7%, #ffffff);
+  --tpl-header-position: sticky;
+  --tpl-footer-bg: #0f172a;
+  font-family: var(--brand-font);
+  color: #1e293b;
+  background: #ffffff;
+}

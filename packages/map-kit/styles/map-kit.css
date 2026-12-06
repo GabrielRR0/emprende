@@ -1,0 +1,165 @@
+/* map-kit: estilos mínimos y neutros. El anfitrión define las variables --mk-* (o los --map-* del
+   estilo del mapa) y puede reemplazar cualquier clase. Sin Tailwind ni dependencias. */
+.mk-wrap {
+  --mk-accent: #1f6feb;
+  --mk-surface: #ffffff;
+  --mk-text: #0f1420;
+  --mk-muted: #566073;
+  --mk-line: #e6e9f0;
+  --mk-shadow: 0 6px 18px rgba(15, 20, 32, 0.22);
+  position: relative;
+  overflow: hidden;
+  background: var(--map-bg, #eef1f6);
+  min-height: 120px;
+}
+/* `.mk-wrap` delante: MapLibre agrega `.maplibregl-map { position: relative }` al mismo elemento
+   y, con igual especificidad, el que cargue después deja el mapa con alto 0. */
+.mk-wrap .mk-map {
+  position: absolute;
+  inset: 0;
+}
+.mk-placeholder {
+  position: absolute;
+  inset: 0;
+  background: var(--map-bg, #eef1f6);
+  pointer-events: none;
+}
+.mk-placeholder.is-loading::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--mk-surface) 55%, transparent) 50%, transparent 70%);
+  animation: mk-shimmer 1.4s linear infinite;
+}
+@keyframes mk-shimmer {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+.mk-host { width: 0; height: 0; }
+
+/* Punto y grupo por defecto (el anfitrión suele pasar su propio renderPin). */
+.mk-dot {
+  display: block;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border-radius: 50%;
+  background: var(--mk-accent);
+  border: 3px solid #fff;
+  box-shadow: var(--mk-shadow);
+}
+.mk-dot.is-selected { transform: scale(1.35); }
+.mk-cluster {
+  display: grid;
+  place-items: center;
+  min-width: 38px;
+  height: 38px;
+  margin: -19px 0 0 -19px;
+  padding: 0 8px;
+  border: 3px solid #fff;
+  border-radius: 999px;
+  background: var(--mk-accent);
+  color: #fff;
+  font: 700 13px/1 system-ui, sans-serif;
+  box-shadow: var(--mk-shadow);
+  cursor: pointer;
+}
+.mk-cluster:focus-visible,
+.mk-dot:focus-visible { outline: 3px solid color-mix(in srgb, var(--mk-accent) 45%, #fff); outline-offset: 2px; }
+
+/* Pin del selector (gota arrastrable). */
+.mk-picker {
+  display: block;
+  width: 28px;
+  height: 28px;
+  background: var(--mk-accent);
+  border: 3px solid #fff;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  box-shadow: var(--mk-shadow);
+  cursor: grab;
+}
+.mk-picker:active { cursor: grabbing; }
+
+/* Mi ubicación. */
+.mk-me {
+  display: block;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border-radius: 50%;
+  background: var(--mk-accent);
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--mk-accent) 55%, transparent);
+  animation: mk-ring 2s ease-out infinite;
+}
+@keyframes mk-ring {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--mk-accent) 55%, transparent); }
+  100% { box-shadow: 0 0 0 20px transparent; }
+}
+
+/* Atribución (obligatoria): discreta. */
+.mk-wrap .maplibregl-ctrl-attrib {
+  background: color-mix(in srgb, var(--mk-surface) 85%, transparent);
+  color: var(--mk-muted);
+  border-radius: 10px;
+  margin: 10px 0 0 10px;
+}
+.mk-wrap .maplibregl-ctrl-attrib a { color: var(--mk-muted); }
+.mk-wrap .maplibregl-canvas { outline: none; }
+
+/* Botones de control (zoom, ubicación). */
+.mk-controls {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: grid;
+  gap: 8px;
+  z-index: 5;
+}
+.mk-btn {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--mk-line);
+  border-radius: 12px;
+  background: var(--mk-surface);
+  color: var(--mk-text);
+  box-shadow: var(--mk-shadow);
+  cursor: pointer;
+}
+.mk-btn:focus-visible { outline: 3px solid color-mix(in srgb, var(--mk-accent) 45%, #fff); outline-offset: 2px; }
+
+/* Selector de tipo de mapa (para el visitante). */
+.mk-types {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 5;
+  display: flex;
+  max-width: calc(100% - 64px);
+  overflow-x: auto;
+  border: 1px solid var(--mk-line);
+  border-radius: 12px;
+  background: var(--mk-surface);
+  box-shadow: var(--mk-shadow);
+}
+.mk-type {
+  min-height: 38px;
+  padding: 0 12px;
+  border: 0;
+  background: transparent;
+  color: var(--mk-muted);
+  font: 600 13px/1 system-ui, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.mk-type.is-on { background: var(--mk-accent); color: var(--mk-on-accent, #fff); }
+.mk-type:focus-visible { outline: 3px solid color-mix(in srgb, var(--mk-accent) 45%, #fff); outline-offset: -3px; border-radius: 10px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mk-me, .mk-placeholder.is-loading::after { animation: none; }
+  .mk-dot.is-selected { transform: none; }
+}

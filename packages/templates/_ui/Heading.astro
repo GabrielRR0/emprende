@@ -1,0 +1,18 @@
+---
+/** Titulo de seccion. El nivel lo decide la plantilla (h1 solo uno por pagina: el hero). */
+interface Props {
+  level?: 1 | 2 | 3;
+  id?: string;
+  class?: string;
+}
+const { level = 2, id, class: className } = Astro.props;
+const Tag = `h${level}` as 'h1' | 'h2' | 'h3';
+---
+<Tag id={id} class:list={['ui-heading', `ui-heading--${level}`, className]}><slot /></Tag>
+
+<style>
+  .ui-heading { font-family: var(--tpl-heading-font, var(--brand-font)); line-height: 1.15; margin: 0 0 0.75rem; letter-spacing: var(--tpl-heading-tracking, -0.01em); }
+  .ui-heading--1 { font-size: clamp(2rem, 5vw, 3.4rem); font-weight: var(--tpl-heading-weight, 800); }
+  .ui-heading--2 { font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: var(--tpl-heading-weight, 700); }
+  .ui-heading--3 { font-size: 1.15rem; font-weight: 650; }
+</style>

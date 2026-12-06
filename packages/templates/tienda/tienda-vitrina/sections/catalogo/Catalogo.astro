@@ -1,0 +1,21 @@
+---
+/** Catalogo: titulo y la isla con filtros, busqueda y paginas (los productos llegan por /store-api, no en el HTML). */
+import { CatalogGrid } from '@app/store-kit/vue';
+import { Section, text, type SectionProps } from '../../../../_ui';
+
+type Props = SectionProps;
+const { content, ctx, site } = Astro.props;
+const store = ctx.store!;
+const t = (value: unknown) => text(value, ctx.locale);
+---
+<Section id="catalogo" title={t(content.title) || ctx.t('catalog.title')} intro={t(content.intro) || undefined}>
+  <CatalogGrid
+    client:visible
+    slug={site.slug}
+    locale={ctx.locale}
+    currency={site.currency}
+    categories={site.store?.categories ?? []}
+    mediaBaseUrl={ctx.mediaBaseUrl}
+    itemPath={store.itemPath}
+  />
+</Section>

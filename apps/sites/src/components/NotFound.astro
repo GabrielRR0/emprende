@@ -1,0 +1,30 @@
+---
+/** 404 de la plataforma (host o pagina que no existe). Sin datos del sitio: no confirma si existe en borrador. */
+interface Props {
+  lang?: 'es' | 'en';
+}
+const { lang = 'es' } = Astro.props;
+const text = lang === 'en'
+  ? { title: 'Page not found', body: 'The address does not exist or is not published.' }
+  : { title: 'Página no encontrada', body: 'La dirección no existe o no está publicada.' };
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{text.title}</title>
+  </head>
+  <body>
+    <main>
+      <h1>{text.title}</h1>
+      <p>{text.body}</p>
+    </main>
+  </body>
+</html>
+
+<style>
+  main { font-family: system-ui, sans-serif; max-width: 36rem; margin: 20vh auto; padding: 0 1.5rem; color: #1f2937; }
+  h1 { font-size: 1.8rem; }
+</style>

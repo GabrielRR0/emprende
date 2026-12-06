@@ -1,0 +1,41 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "servicios": "Services",
+    "contacto": "Contact",
+    "portafolio": "Portfolio",
+    "testimonios": "Testimonials",
+    "destacados": "Featured",
+    "trabajos": "Work",
+    "menu": "Menu",
+    "ubicacion": "Location",
+    "galeria": "Gallery",
+    "catalogo": "Catalog",
+    "producto": "Product",
+    "carrito": "Cart",
+    "tienda": "Shop"
+  },
+  "ui": {
+    "menu": "Menu",
+    "mainNav": "Main navigation",
+    "language": "Language",
+    "skipToContent": "Skip to content",
+    "poweredBy": "Made with {brand}",
+    "whatsapp": "Message us on WhatsApp",
+    "whatsappMessage": "Hi, I saw your page {site} and I'd like more information.",
+    "email": "Email",
+    "phone": "Phone",
+    "address": "Address",
+    "hours": "Hours",
+    "reference": "Directions note",
+    "directions": "Get directions",
+    "imagePending": "Image coming soon",
+    "seeMore": "See more",
+    "emptyPage": "This page has no content yet."
+  },
+  "locale": {
+    "es": "Español",
+    "en": "English"
+  }
+}

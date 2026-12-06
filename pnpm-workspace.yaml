@@ -1,0 +1,10 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+# Paquetes a los que se les permite correr su script de instalacion (pnpm 10 los bloquea por defecto).
+onlyBuiltDependencies:
+  - "@prisma/client"
+  - "@prisma/engines"
+  - argon2
+  - prisma

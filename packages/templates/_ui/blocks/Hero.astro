@@ -1,0 +1,38 @@
+---
+/** Portada: titulo (h1), bajada, boton y foto. variant: center (sin foto al lado), split (foto a la derecha), banner. */
+import Button from '../Button.astro';
+import Heading from '../Heading.astro';
+import Image from '../Image.astro';
+import type { RenderContext } from '../types';
+
+interface Props {
+  title: string;
+  subtitle?: string;
+  cta?: { label: string; href: string | null };
+  image?: unknown;
+  imageAlt?: string;
+  ctx: RenderContext;
+  variant?: 'center' | 'split' | 'banner';
+}
+const { title, subtitle, cta, image, imageAlt = '', ctx, variant = 'split' } = Astro.props;
+---
+<header class:list={['ui-hero', `ui-hero--${variant}`]}>
+  <div class="ui-container ui-hero__inner">
+    <div class="ui-hero__text">
+      <Heading level={1}>{title}</Heading>
+      {subtitle && <p class="ui-hero__subtitle">{subtitle}</p>}
+      {cta?.label && cta.href && <Button href={cta.href}>{cta.label}</Button>}
+    </div>
+    {variant !== 'center' && <div class="ui-hero__media"><Image id={image} alt={imageAlt} ctx={ctx} ratio={variant === 'banner' ? '16/9' : '4/3'} eager /></div>}
+  </div>
+</header>
+
+<style>
+  .ui-hero { padding: var(--tpl-hero-space, 5rem) 0; background: var(--tpl-hero-bg, transparent); color: var(--tpl-hero-color, inherit); }
+  .ui-hero__inner { display: grid; gap: 2.5rem; align-items: center; }
+  .ui-hero--split .ui-hero__inner { grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+  .ui-hero--center .ui-hero__inner, .ui-hero--banner .ui-hero__inner { text-align: center; justify-items: center; }
+  .ui-hero__subtitle { font-size: 1.2rem; max-width: 52ch; margin: 0 auto 1.75rem 0; opacity: 0.85; }
+  .ui-hero--center .ui-hero__subtitle, .ui-hero--banner .ui-hero__subtitle { margin-inline: auto; }
+  .ui-hero--banner .ui-hero__media { width: 100%; }
+</style>

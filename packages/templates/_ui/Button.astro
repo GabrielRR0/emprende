@@ -1,0 +1,28 @@
+---
+/** Boton que es un enlace (los sitios no tienen formularios propios en fase 2). Usa los colores del sitio. */
+import Link from './Link.astro';
+
+interface Props {
+  href: unknown;
+  variant?: 'primary' | 'secondary';
+}
+const { href, variant = 'primary' } = Astro.props;
+---
+<Link href={href} class={`ui-button ui-button--${variant}`}><slot /></Link>
+
+<style>
+  :global(.ui-button) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.4rem;
+    border-radius: var(--tpl-radius, 0.5rem);
+    font-weight: 600;
+    text-decoration: none;
+    border: 2px solid var(--brand-primary);
+    transition: transform 0.15s ease;
+  }
+  :global(.ui-button:hover) { transform: translateY(-1px); }
+  :global(.ui-button--primary) { background: var(--brand-primary); color: var(--brand-on-primary); }
+  :global(.ui-button--secondary) { background: transparent; color: inherit; }
+</style>

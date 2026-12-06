@@ -1,0 +1,41 @@
+---
+/** Carta o lista de precios agrupada (comida, servicios de un local). Los grupos salen del campo "grupo" de cada item. */
+import Section from '../Section.astro';
+
+interface Props {
+  id: string;
+  title?: string;
+  intro?: string;
+  entries: Array<{ group: string; name: string; description?: string; price?: string }>;
+}
+const { id, title, intro, entries } = Astro.props;
+const groups = new Map<string, typeof entries>();
+for (const entry of entries.filter((e) => e.name !== '')) groups.set(entry.group, [...(groups.get(entry.group) ?? []), entry]);
+---
+{groups.size > 0 && (
+  <Section id={id} title={title} intro={intro}>
+    {[...groups].map(([group, list]) => (
+      <div class="ui-menu__group">
+        {group && <h3 class="ui-menu__group-title">{group}</h3>}
+        <ul class="ui-menu">
+          {list.map((entry) => (
+            <li>
+              <div class="ui-menu__row"><span class="ui-menu__name">{entry.name}</span>{entry.price && <span class="ui-menu__price">{entry.price}</span>}</div>
+              {entry.description && <p class="ui-menu__desc">{entry.description}</p>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </Section>
+)}
+
+<style>
+  .ui-menu__group + .ui-menu__group { margin-top: 2.5rem; }
+  .ui-menu__group-title { font-size: 1.2rem; margin: 0 0 1rem; color: var(--brand-primary); }
+  .ui-menu { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+  .ui-menu__row { display: flex; gap: 1rem; align-items: baseline; border-bottom: 1px dotted rgb(0 0 0 / 0.25); }
+  .ui-menu__name { font-weight: 650; flex: 1; }
+  .ui-menu__price { font-weight: 700; }
+  .ui-menu__desc { margin: 0.25rem 0 0; opacity: 0.75; font-size: 0.95rem; }
+</style>

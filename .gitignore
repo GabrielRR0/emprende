@@ -1,0 +1,34 @@
+node_modules/
+dist/
+coverage/
+.turbo/
+*.log
+
+# entorno (el .env.example SI se versiona)
+.env
+.env.*
+!.env.example
+
+# sistema / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# subidas locales y bases GeoIP
+uploads/
+*.mmdb
+.test-report/
+
+# generados
+*.tsbuildinfo
+.astro/
+# carpeta plana que arma scripts/db.ts desde prisma/migrations-src/<tema>/ (no se edita a mano)
+apps/api/prisma/migrations/
+
+# claude code: configuracion local personal
+.claude/settings.local.json
+
+# Vercel CLI (enlace local al proyecto)
+.vercel

@@ -1,0 +1,25 @@
+// Imagenes subidas por los sitios (modulo media). Las variantes van al bucket publico; los originales y los
+// comprobantes de pago, al privado.
+
+/// PUBLIC = fotos del sitio y del catalogo (variantes webp publicas); PRIVATE = comprobantes de pago (solo el emprendedor).
+enum MediaVisibility {
+  PUBLIC
+  PRIVATE
+}
+
+/// Una imagen subida. `bytes` es todo lo guardado (original + variantes): cuenta para limits.storageMb del plan.
+model MediaAsset {
+  id         String          @id @default(uuid())
+  siteId     String
+  visibility MediaVisibility
+  bytes      Int
+  width      Int
+  height     Int
+  createdAt  DateTime        @default(now())
+
+  site           Site               @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  itemImages     CatalogItemImage[]
+  paymentReports PaymentReport[]
+
+  @@index([siteId, visibility, createdAt])
+}

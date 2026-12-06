@@ -1,0 +1,26 @@
+/* Variables y estilos de la plantilla: todo dentro de .tpl-tienda-vitrina (todas las plantillas comparten la hoja). */
+.tpl-tienda-vitrina { --tpl-radius: 0.75rem; --tpl-section-space: 3.5rem; font-family: var(--brand-font); color: #1f2937; background: #ffffff; }
+.tpl-tienda-vitrina .sk-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+.tpl-tienda-vitrina .sk-card { display: flex; flex-direction: column; gap: 0.5rem; }
+.tpl-tienda-vitrina .sk-card img, .tpl-tienda-vitrina .sk-noimage { aspect-ratio: 4 / 5; }
+
+.tpl-tienda-vitrina .sk-filters { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.5rem; }
+.tpl-tienda-vitrina .sk-filters input, .tpl-tienda-vitrina .sk-filters select, .tpl-tienda-vitrina .sk-form input, .tpl-tienda-vitrina .sk-form textarea, .tpl-tienda-vitrina .sk-form select { font: inherit; padding: 0.55rem 0.75rem; border: 1px solid rgb(0 0 0 / 0.25); border-radius: var(--tpl-radius); background: #ffffff; color: inherit; max-width: 100%; }
+.tpl-tienda-vitrina .sk-filters input { flex: 1 1 14rem; }
+.tpl-tienda-vitrina .sk-button { font: inherit; font-weight: 700; padding: 0.6rem 1.1rem; border: 0; border-radius: var(--tpl-radius); background: var(--brand-primary); color: var(--brand-on-primary); cursor: pointer; }
+.tpl-tienda-vitrina .sk-button:disabled { opacity: 0.55; cursor: not-allowed; }
+.tpl-tienda-vitrina .sk-link { font: inherit; background: none; border: 0; padding: 0; color: var(--brand-primary); text-decoration: underline; cursor: pointer; }
+.tpl-tienda-vitrina .sk-error { color: #b42318; }
+.tpl-tienda-vitrina .sk-empty, .tpl-tienda-vitrina .sk-pager { text-align: center; opacity: 0.8; }
+.tpl-tienda-vitrina .sk-pager { display: flex; justify-content: center; align-items: center; gap: 1rem; margin-top: 1.5rem; }
+.tpl-tienda-vitrina .sk-card a { color: inherit; text-decoration: none; }
+.tpl-tienda-vitrina .sk-card img, .tpl-tienda-vitrina .sk-noimage { display: block; width: 100%; object-fit: cover; background: rgb(0 0 0 / 0.06); border-radius: var(--tpl-radius); }
+.tpl-tienda-vitrina .sk-card h3 { margin: 0.5rem 0 0.25rem; font-size: 1.05rem; }
+.tpl-tienda-vitrina .sk-price { font-weight: 700; }
+.tpl-tienda-vitrina .sk-old { text-decoration: line-through; opacity: 0.6; margin-left: 0.4rem; font-weight: 400; }
+.tpl-tienda-vitrina .tpl-item { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); align-items: start; }
+.tpl-tienda-vitrina .tpl-item__name { margin: 0 0 0.5rem; font-size: clamp(1.6rem, 3vw, 2.3rem); line-height: 1.15; }
+.tpl-tienda-vitrina .tpl-item__price { font-size: 1.4rem; font-weight: 800; margin: 0 0 1rem; }
+.tpl-tienda-vitrina .tpl-item__note { font-size: 0.9rem; opacity: 0.75; }
+.tpl-tienda-vitrina .sk-cart, .tpl-tienda-vitrina .sk-order { display: grid; gap: 1.5rem; max-width: 46rem; }
+.tpl-tienda-vitrina .sk-form { display: grid; gap: 0.75rem; }

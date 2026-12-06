@@ -1,0 +1,28 @@
+// Planes de la plataforma y sus limites (modulo plans).
+// Un archivo por tema; las migraciones de este tema van en prisma/migrations-src/<tema>/ (ver prisma/README.md).
+
+/// Un plan (gratis, basico, pro...). Los limites y precios se editan desde el admin sin deploy (con auditoria).
+model Plan {
+  id        String   @id @default(uuid())
+  /// codigo estable que usa el codigo y las plantillas (minPlan): "free", "basico", "pro"
+  code      String   @unique @db.VarChar(40)
+  /// { es, en? }
+  name      Json
+  /// todas las claves de PLAN_LIMIT_KEYS (@app/shared); null en un conteo = ilimitado
+  limits    Json
+  /// centavos por periodo { monthly, semiannual, yearly }; null = no se ofrece
+  prices    Json
+  currency  String   @default("USD") @db.VarChar(3)
+  /// el plan con el que nace todo sitio nuevo; exactamente uno
+  isDefault Boolean  @default(false)
+  /// false = no se ofrece a sitios nuevos (los que ya lo tienen lo conservan)
+  active    Boolean  @default(true)
+  /// orden de menor a mayor; tambien define "plan minimo" de una plantilla
+  rank      Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  sites Site[]
+
+  @@index([rank])
+}

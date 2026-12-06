@@ -1,0 +1,28 @@
+---
+/**
+ * Texto enriquecido del cliente (richtext). Se convierte en nodos con rich-text.ts y Astro escapa cada texto:
+ * nunca se usa set:html, asi un "<script>" escrito por el cliente se ve como texto.
+ */
+import { parseRichText } from './rich-text';
+import RichInline from './RichInline.astro';
+
+interface Props {
+  source: string;
+  class?: string;
+}
+const { source, class: className } = Astro.props;
+const blocks = parseRichText(source);
+---
+{blocks.length > 0 && (
+  <div class:list={['ui-rich', className]}>
+    {blocks.map((block) =>
+      block.type === 'p' ? <p><RichInline inlines={block.inlines} /></p>
+      : <ul>{block.items.map((item) => <li><RichInline inlines={item} /></li>)}</ul>,
+    )}
+  </div>
+)}
+
+<style>
+  .ui-rich { line-height: 1.7; max-width: 68ch; }
+  .ui-rich :global(a) { color: var(--brand-primary); }
+</style>

@@ -1,0 +1,41 @@
+---
+/** Galeria de plantillas con sus fixtures (pnpm templates). Solo con SITES_PREVIEW=1 y en el dominio raiz. */
+import { listTemplates } from '@app/templates/registry';
+import NotFound from '../../components/NotFound.astro';
+import { sitesEnv } from '../../config/env';
+import { requestTarget } from '../../lib/request-target';
+
+const env = sitesEnv();
+const enabled = env.preview && requestTarget(env.sitesBaseUrl, Astro.request.headers.get('host')).kind === 'landing';
+if (!enabled) Astro.response.status = 404;
+const templates = enabled ? listTemplates() : [];
+---
+{!enabled ? <NotFound /> : (
+  <html lang="es">
+    <head>
+      <meta charset="utf-8" />
+      <meta name="robots" content="noindex" />
+      <title>Plantillas</title>
+    </head>
+    <body>
+      <main>
+        <h1>Plantillas ({templates.length})</h1>
+        <ul>
+          {templates.map(({ manifest, fixtures }) => (
+            <li>
+              <strong>{manifest.category}</strong> · {manifest.name.es} (<code>{manifest.id}</code>)
+              {manifest.minPlan && <em> · plan {manifest.minPlan}</em>}
+              — <a href={`/preview/${manifest.id}`}>es</a>
+              {fixtures.demo?.locales.includes('en') && <> · <a href={`/preview/${manifest.id}/en`}>en</a></>}
+              <ul>{manifest.pages.map((page) => <li><a href={`/preview/${manifest.id}${page.key === 'home' ? '' : `/${page.key}`}`}>{page.key}</a></li>)}</ul>
+            </li>
+          ))}
+        </ul>
+      </main>
+    </body>
+  </html>
+)}
+
+<style>
+  main { font-family: system-ui, sans-serif; max-width: 48rem; margin: 3rem auto; padding: 0 1.5rem; line-height: 1.7; }
+</style>

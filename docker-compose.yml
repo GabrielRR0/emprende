@@ -1,0 +1,102 @@
+# Desarrollo local. Un solo comando:  docker compose up   (o:  pnpm dev)
+# No necesitas crear .env: todo trae valores por defecto que funcionan.
+# Si quieres cambiar algo (ej. usar Supabase o un puerto ocupado), copia .env.example a .env.
+# Puertos distintos a proyectoAlquiler para poder tener los dos levantados a la vez.
+
+x-dev-service: &dev-service
+  build:
+    context: ./docker
+    dockerfile: Dockerfile.dev
+  working_dir: /app
+  env_file:
+    - path: .env
+      required: false
+  volumes:
+    - .:/app
+    - root_node_modules:/app/node_modules
+    - api_node_modules:/app/apps/api/node_modules
+    - shared_node_modules:/app/packages/shared/node_modules
+    - pnpm_store:/pnpm-store
+
+services:
+  db:
+    # Postgres estandar (el mismo motor que Supabase): sin extensiones propias, para poder cambiar de proveedor.
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: emprende
+      POSTGRES_PASSWORD: emprende
+      POSTGRES_DB: emprende
+    ports:
+      - "${DB_PORT:-5434}:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U emprende -d emprende"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "${REDIS_PORT:-6380}:6379"
+
+  mailpit:
+    image: axllent/mailpit
+    ports:
+      - "${MAILPIT_UI_PORT:-8027}:8025" # bandeja de correos: http://localhost:8027
+      - "${MAILPIT_SMTP_PORT:-1026}:1025" # SMTP, para correr el API fuera de Docker (apps/api/.env)
+
+  # Instala dependencias y compila @app/shared una sola vez antes de arrancar el resto.
+  install:
+    <<: *dev-service
+    command: sh -c "pnpm config set store-dir /pnpm-store && pnpm install --frozen-lockfile && pnpm --filter @app/shared build && pnpm --filter @app/api prisma:generate"
+    restart: "no"
+
+  # Recompila @app/shared cuando cambias enums/tipos compartidos.
+  shared:
+    <<: *dev-service
+    command: pnpm --filter @app/shared dev
+    depends_on:
+      install:
+        condition: service_completed_successfully
+
+  api:
+    <<: *dev-service
+    # Aplica las migraciones pendientes en orden (deploy), carga datos de ejemplo (solo si la base esta vacia) y arranca en modo watch.
+    command: sh -c "pnpm --filter @app/api prisma:migrate && pnpm --filter @app/api prisma:seed && pnpm --filter @app/api start:dev"
+    environment:
+      NODE_ENV: development
+      PORT: 3101
+      DATABASE_URL: ${DATABASE_URL:-postgresql://emprende:emprende@db:5432/emprende}
+      DIRECT_URL: ${DIRECT_URL:-postgresql://emprende:emprende@db:5432/emprende}
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379}
+      # Cache y rate limit compartidos entre servidores
+      CACHE_DRIVER: ${CACHE_DRIVER:-redis}
+      MAIL_HOST: ${MAIL_HOST:-mailpit}
+      MAIL_PORT: ${MAIL_PORT:-1025}
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:-dev-access-secret-change-me-0123456789}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:-dev-refresh-secret-change-me-0123456789}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY:-dev-encryption-key-change-me-0123456789abcdef}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:5173}
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:5173}
+      TURNSTILE_ENABLED: ${TURNSTILE_ENABLED:-false}
+      TURNSTILE_SITE_KEY: ${TURNSTILE_SITE_KEY:-}
+      TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY:-}
+      # Base de los enlaces a /uploads (fotos); con un tunel debe ser la URL publica del API
+      API_PUBLIC_URL: ${API_PUBLIC_URL:-http://localhost:3101}
+      CHOKIDAR_USEPOLLING: "true"
+    ports:
+      - "${API_PORT:-3101}:3101"
+    depends_on:
+      db:
+        condition: service_healthy
+      install:
+        condition: service_completed_successfully
+
+volumes:
+  db_data:
+  root_node_modules:
+  api_node_modules:
+  shared_node_modules:
+  pnpm_store:

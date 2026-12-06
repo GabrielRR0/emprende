@@ -1,0 +1,26 @@
+{
+  "name": "@app/sites",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Sitios publicos de los emprendedores (Astro SSR multi-sitio): <slug>.mitienda.com, /s/<slug> y la landing.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "pnpm --filter @app/shared build && astro build",
+    "preview": "astro preview",
+    "test": "pnpm --filter @app/shared build && vitest run"
+  },
+  "dependencies": {
+    "@app/shared": "workspace:*",
+    "@app/store-kit": "workspace:*",
+    "@app/templates": "workspace:*",
+    "@astrojs/node": "^11.1.15",
+    "@astrojs/vercel": "^12.0.0",
+    "@astrojs/vue": "^7.1.6",
+    "astro": "^7.4.14",
+    "vue": "^3.5.47"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
+  }
+}

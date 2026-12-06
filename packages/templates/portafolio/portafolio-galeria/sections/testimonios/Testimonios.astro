@@ -1,0 +1,10 @@
+---
+/** Seccion "testimonios": opiniones de clientes. */
+import { QuotesBlock, items, text, type SectionProps } from '../../../../_ui';
+
+type Props = SectionProps;
+const { content, ctx, site } = Astro.props;
+const t = (value: unknown) => text(value, ctx.locale);
+const quotes = items(content.items).map((item) => ({ quote: t(item.quote), author: t(item.author), role: t(item.role) }));
+---
+<QuotesBlock id="testimonios" title={t(content.title)} quotes={quotes} />

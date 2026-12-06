@@ -1,0 +1,9 @@
+---
+/** Seccion "historia": historia del local. */
+import { TextImageBlock, text, type SectionProps } from '../../../../_ui';
+
+type Props = SectionProps;
+const { content, ctx, site } = Astro.props;
+const t = (value: unknown) => text(value, ctx.locale);
+---
+<TextImageBlock id="historia" title={t(content.title)} body={t(content.body)} image={content.image} ctx={ctx} reverse={false} />
