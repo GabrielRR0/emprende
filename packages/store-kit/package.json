@@ -12,8 +12,10 @@
     "test": "pnpm --filter @app/shared build && vitest run"
   },
   "dependencies": {
+    "@app/map-kit": "workspace:*",
     "@app/shared": "workspace:*",
     "@nanostores/vue": "^1.0.0",
+    "maplibre-gl": "^5.24.1",
     "nanostores": "^1.0.0"
   },
   "peerDependencies": {

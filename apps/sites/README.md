@@ -43,7 +43,8 @@ Servidor de los sitios públicos (Astro SSR). Un solo despliegue atiende a todos
 - Solo las páginas de la tienda llevan `Permissions-Policy: geolocation=(self)` (para calcular la entrega con la
   ubicación del comprador); el resto del sitio la prohíbe.
 - CSP: el script y el iframe de Turnstile (`https://challenges.cloudflare.com`) están permitidos; las fotos, desde
-  `SITES_MEDIA_URL`. `TURNSTILE_SITE_KEY` (clave pública) activa el widget en el pedido y el reporte de pago.
+  `SITES_MEDIA_URL`; y el mapa de la entrega (map-kit) usa teselas y glifos de `tiles.openfreemap.org`, el buscador
+  `nominatim.openstreetmap.org` y los workers `blob:` de MapLibre, nada más. `TURNSTILE_SITE_KEY` (clave pública) activa el widget en el pedido y el reporte de pago.
 - En `/preview/<id>` las plantillas de tienda se ven sin productos (no hay API detrás); la ficha usa un producto de ejemplo.
 
 ## Seguridad

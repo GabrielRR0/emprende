@@ -1,11 +1,11 @@
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
-import { localizedProblems, type Locale } from '@app/shared';
+import { localizedProblems, LOCATION_LIMITS, type Locale } from '@app/shared';
 import { PrismaService } from '@/common/prisma';
 import { PlanLimitsService } from '@/modules/plans';
 import { publicSiteCacheKey } from '@/modules/sites';
 import { CacheSupport } from '@/support/cache';
 import { DbSupport } from '@/support/db';
-import { LOCATION_LIMITS, type CreateLocationDto, type CreateZoneDto, type UpdateLocationDto, type UpdateZoneDto } from '../contracts/dto/location.dto';
+import { type CreateLocationDto, type CreateZoneDto, type UpdateLocationDto, type UpdateZoneDto } from '../contracts/dto/location.dto';
 import type { DeliveryZoneResource, LocationResource } from '../contracts/resources';
 import { toLocationResource, toZoneResource } from '../utils/location-mapper';
 

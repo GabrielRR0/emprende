@@ -22,6 +22,7 @@ const note = text(content.note, ctx.locale);
       mediaBaseUrl={ctx.mediaBaseUrl}
       turnstileSiteKey={store.turnstileSiteKey}
       orderPath={store.orderPath}
+      mapCenter={site.store?.deliveryZones[0] ?? null}
     />
   )}
 </Section>

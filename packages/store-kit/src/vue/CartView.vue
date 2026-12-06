@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref } from 'vue';
-import { formatMoney, type CurrencyCode, type Locale, type StoreDeliveryQuote, type StoreLocation } from '@app/shared';
-import { createLatest, createStoreApi, type StoreApiError } from '../api';
+import { formatMoney, type CurrencyCode, type Locale, type StoreLocation } from '@app/shared';
+import { createStoreApi, type StoreApiError } from '../api';
 import { cartFor } from '../cart-store';
 import { lineKey, toOrderLines } from '../cart';
 import { errorText, tr } from '../i18n';
 import { mediaUrl } from '../media';
+import { MapKitPicker, storeMapConfig, storePickerLabels } from '../map-kit';
 import Turnstile from './Turnstile.vue';
+import { useDeliveryQuote } from './useDeliveryQuote';
 import { useStore } from '@nanostores/vue';
 
 const props = defineProps<{
@@ -18,12 +20,13 @@ const props = defineProps<{
   canDeliver: boolean;
   mediaBaseUrl: string | null;
   turnstileSiteKey: string | null;
+  /** Donde abrir el mapa de entrega (centro de la primera zona); null = punto por defecto. */
+  mapCenter?: { lat: number; lng: number } | null;
   /** Ruta de la pagina del pedido: `${orderPath}/<token>`. */
   orderPath: string;
 }>();
 
 const api = createStoreApi();
-const quoteLatest = createLatest();
 const cart = cartFor(props.slug);
 const lines = useStore(cart.$lines);
 const subtotal = useStore(cart.$subtotal);
@@ -35,9 +38,13 @@ const note = ref('');
 const fulfillment = ref<'PICKUP' | 'DELIVERY'>(props.locations.length > 0 || !props.canDeliver ? 'PICKUP' : 'DELIVERY');
 const locationId = ref(props.locations[0]?.id ?? '');
 const address = ref('');
-const point = ref<{ lat: number; lng: number } | null>(null);
-const quote = ref<StoreDeliveryQuote | null>(null);
-const locating = ref(false);
+const delivery = useDeliveryQuote((p, signal) => api.quote(p, signal), props.locale);
+const { point, quote } = delivery;
+const mapConfig = computed(() => storeMapConfig(props.locale, props.mapCenter ?? null));
+const mapLabels = computed(() => storePickerLabels(props.locale));
+/** El selector esta buscando una direccion: no se envia hasta que termine. */
+const pickerBusy = ref(false);
+const mapPoint = computed(() => point.value);
 const submitting = ref(false);
 const error = ref('');
 const token = ref('');
@@ -48,28 +55,11 @@ const money = (n: number) => formatMoney(n, props.currency, props.locale);
 const fee = computed(() => (fulfillment.value === 'DELIVERY' && quote.value?.covered ? (quote.value.fee ?? 0) : 0));
 const total = computed(() => (subtotal.value === null ? null : subtotal.value + fee.value));
 const needsPlace = computed(() => (fulfillment.value === 'PICKUP' ? !locationId.value : !quote.value?.covered || address.value.trim().length < 5));
-const canSend = computed(() => lines.value.length > 0 && name.value.trim().length >= 2 && phone.value.trim().length >= 7 && !needsPlace.value && !submitting.value && (!props.turnstileSiteKey || !!token.value));
+const canSend = computed(() => lines.value.length > 0 && name.value.trim().length >= 2 && phone.value.trim().length >= 7 && !needsPlace.value && !submitting.value && !delivery.pending.value && !pickerBusy.value && (!props.turnstileSiteKey || !!token.value));
 
-function locate() {
-  if (locating.value || !navigator.geolocation) return;
-  locating.value = true;
-  error.value = '';
-  quote.value = null;
-  navigator.geolocation.getCurrentPosition(
-    async ({ coords }) => {
-      point.value = { lat: coords.latitude, lng: coords.longitude };
-      try {
-        const result = await quoteLatest.run((signal) => api.quote(point.value!, signal));
-        if (!result.stale) quote.value = result.value;
-      } catch (e) {
-        error.value = errorText(props.locale, e as StoreApiError);
-      } finally {
-        locating.value = false;
-      }
-    },
-    () => { locating.value = false; error.value = tr(props.locale, 'checkout.locationDenied'); },
-    { enableHighAccuracy: false, timeout: 10_000, maximumAge: 60_000 },
-  );
+/** El punto elegido en el mapa (o null si lo quito): se cotiza el envio de ese punto. */
+function onPoint(value: { lat: number | null; lng: number | null }) {
+  void delivery.setPoint(value.lat !== null && value.lng !== null ? { lat: value.lat, lng: value.lng } : null);
 }
 
 async function submit() {
@@ -99,7 +89,6 @@ async function submit() {
     submitting.value = false;
   }
 }
-onBeforeUnmount(() => quoteLatest.cancel());
 </script>
 
 <template>
@@ -136,8 +125,10 @@ onBeforeUnmount(() => quoteLatest.cancel());
             <select v-model="locationId" required><option v-for="p in locations" :key="p.id" :value="p.id">{{ props.locale === 'en' && p.name.en ? p.name.en : p.name.es }} — {{ p.address }}</option></select>
           </label>
           <template v-else>
-            <button type="button" class="sk-button" :disabled="locating" @click="locate">{{ locating ? tr(locale, 'checkout.locating') : tr(locale, 'checkout.useLocation') }}</button>
-            <p v-if="quote" :class="quote.covered ? 'sk-ok' : 'sk-error'">{{ quote.covered ? `${tr(locale, 'checkout.covered')} · ${money(quote.fee ?? 0)}` : tr(locale, 'checkout.notCovered') }}</p>
+            <MapKitPicker :model-value="mapPoint" :config="mapConfig" :labels="mapLabels" :disabled="submitting" @update:model-value="onPoint" @update:busy="(value: boolean) => (pickerBusy = value)" />
+            <p v-if="delivery.pending.value" role="status">{{ tr(locale, 'checkout.quoting') }}</p>
+            <p v-if="delivery.error.value" role="alert" class="sk-error">{{ delivery.error.value }}</p>
+            <p v-else-if="quote" :class="quote.covered ? 'sk-ok' : 'sk-error'">{{ quote.covered ? `${tr(locale, 'checkout.covered')} · ${money(quote.fee ?? 0)}` : tr(locale, 'checkout.notCovered') }}</p>
             <label>{{ tr(locale, 'checkout.address') }}<input v-model="address" required minlength="5" maxlength="200" autocomplete="street-address" /></label>
           </template>
           <label>{{ tr(locale, 'checkout.note') }}<textarea v-model="note" maxlength="500" rows="2"></textarea></label>

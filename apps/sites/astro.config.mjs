@@ -24,9 +24,12 @@ export default defineConfig({
       scriptDirective: { resources: ["'self'", 'https://challenges.cloudflare.com'] },
       directives: [
         "default-src 'self'",
-        "img-src 'self' data:",
+        // Mapa de la entrega (map-kit): estilos, teselas y glifos de OpenFreeMap, buscador de direcciones (Nominatim) y los
+        // workers de MapLibre (blob:). Solo esos origenes; nada mas.
+        "img-src 'self' data: blob: https://tiles.openfreemap.org",
         "font-src 'self'",
-        "connect-src 'self'",
+        "connect-src 'self' https://tiles.openfreemap.org https://nominatim.openstreetmap.org",
+        "worker-src 'self' blob:",
         'frame-src https://challenges.cloudflare.com',
         "object-src 'none'",
         "base-uri 'self'",

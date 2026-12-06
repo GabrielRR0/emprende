@@ -1,0 +1,23 @@
+/* Tailwind v4 sin preflight (como proyectoAlquiler): solo tema y utilidades, mas un reinicio minimo propio. */
+@import 'tailwindcss/theme.css';
+@import 'tailwindcss/utilities.css';
+
+:root { --color-brand: #1f6feb; --color-brand-ink: #ffffff; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: #1f2937; background: #f6f7f9; }
+h1, h2, h3, p { margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+a { color: var(--color-brand); }
+
+@layer components {
+  .field { display: grid; gap: 0.25rem; font-size: 0.875rem; font-weight: 600; }
+  .input { width: 100%; padding: 0.6rem 0.75rem; border: 1px solid #c7ccd4; border-radius: 0.5rem; background: #fff; font-weight: 400; }
+  .input:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 1px; }
+  .input:disabled { background: #eef0f3; cursor: not-allowed; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.6rem 1.1rem; border: 0; border-radius: 0.5rem; background: var(--color-brand); color: var(--color-brand-ink); font-weight: 700; cursor: pointer; text-decoration: none; }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  .btn-quiet { background: transparent; color: var(--color-brand); border: 1px solid #c7ccd4; }
+  .card { background: #fff; border: 1px solid #e3e6ea; border-radius: 0.75rem; padding: 1.25rem; }
+  .alert { padding: 0.65rem 0.85rem; border-radius: 0.5rem; background: #fdecea; color: #8a1c13; font-size: 0.9rem; }
+  .hint { font-size: 0.8rem; color: #5b6472; font-weight: 400; }
+}

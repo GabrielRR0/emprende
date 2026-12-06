@@ -1,10 +1,7 @@
 import { ApiProperty, ApiPropertyOptional, PartialType } from '@nestjs/swagger';
 import { IsBoolean, IsInt, IsNumber, IsObject, IsOptional, IsString, IsUUID, Matches, Max, MaxLength, Min, MinLength, ValidateIf } from 'class-validator';
-import { MAX_AMOUNT, PHONE, type LocalizedText } from '@app/shared';
+import { LOCATION_LIMITS, MAX_AMOUNT, PHONE, type LocalizedText } from '@app/shared';
 import { SiteHostQueryDto } from '@/modules/sites';
-
-/** Topes de sedes y zonas (ademas de los limites del plan). */
-export const LOCATION_LIMITS = { nameMax: 80, addressMax: 200, hoursMax: 200, etaMax: 60, radiusMinKm: 0.1, radiusMaxKm: 100 } as const;
 
 export class LocationSiteParamsDto {
   @IsUUID()

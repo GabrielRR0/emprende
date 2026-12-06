@@ -28,6 +28,9 @@ export function distanceKm(a: GeoPoint, b: GeoPoint): number {
   return 2 * EARTH_RADIUS_KM * Math.asin(Math.min(1, Math.sqrt(h)));
 }
 
+/** Topes de sedes y zonas (ademas de los limites del plan). */
+export const LOCATION_LIMITS = { nameMax: 80, addressMax: 200, hoursMax: 200, etaMax: 60, radiusMinKm: 0.1, radiusMaxKm: 100 } as const;
+
 /**
  * La zona que cubre un punto, o null si ninguna. Si varias lo cubren gana la de menor costo (y a igual costo, la de
  * menor radio y luego el id): el resultado no depende del orden en que llegan las zonas. El borde cuenta como dentro.

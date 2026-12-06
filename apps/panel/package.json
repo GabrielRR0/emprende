@@ -1,0 +1,33 @@
+{
+  "name": "@app/panel",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Panel del emprendedor (Vue 3 + Vite SPA): crea y administra su sitio y su tienda. Envolvible con Capacitor.",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 5173",
+    "build": "pnpm --filter @app/shared build && vue-tsc --noEmit && vite build",
+    "preview": "vite preview --port 5173",
+    "typecheck": "vue-tsc --noEmit",
+    "test": "pnpm --filter @app/shared build && vitest run"
+  },
+  "dependencies": {
+    "@app/map-kit": "workspace:*",
+    "@app/shared": "workspace:*",
+    "@tanstack/vue-query": "^5.108.5",
+    "maplibre-gl": "^5.24.1",
+    "vue": "^3.5.47",
+    "vue-i18n": "^11.4.25",
+    "vue-router": "^5.6.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.4.0"
+  }
+}

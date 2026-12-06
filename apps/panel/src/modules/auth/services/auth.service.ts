@@ -1,0 +1,21 @@
+import { api } from '@/lib/api';
+import type { LoginResponse } from '@/lib/api-types';
+
+export interface HumanCheck {
+  enabled: boolean;
+  siteKey: string | null;
+}
+
+const withToken = (token?: string): Record<string, string> => (token ? { 'x-turnstile-token': token } : {});
+
+/** Todas las llamadas de /api/auth que usa el panel. Las pantallas no arman rutas ni cabeceras. */
+export const authService = {
+  humanCheck: () => api<HumanCheck>('/auth/human-check'),
+  login: (email: string, password: string, humanToken?: string) => api<LoginResponse>('/auth/login', { method: 'POST', json: { email, password }, headers: withToken(humanToken) }),
+  login2fa: (challengeToken: string, code: string) => api<LoginResponse>('/auth/login/2fa', { method: 'POST', json: { challengeToken, code } }),
+  sendEmailCode: (challengeToken: string) => api<void>('/auth/login/2fa/email-code', { method: 'POST', json: { challengeToken } }),
+  register: (input: { email: string; password: string; name: string; phone?: string }, humanToken?: string) => api<unknown>('/auth/register', { method: 'POST', json: input, headers: withToken(humanToken) }),
+  verifyEmail: (email: string, code: string) => api<LoginResponse>('/auth/verify-email', { method: 'POST', json: { email, code } }),
+  resendCode: (email: string, humanToken?: string) => api<unknown>('/auth/resend-code', { method: 'POST', json: { email }, headers: withToken(humanToken) }),
+  logout: () => api<void>('/auth/logout', { method: 'POST', json: {} }),
+};

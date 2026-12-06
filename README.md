@@ -19,8 +19,8 @@ proyectoAlquiler.
 | **Fase 0: base** | **Lista.** Monorepo pnpm; API NestJS con la infraestructura de proyectoAlquiler (auth con contraseña, passkeys, 2FA y Google; seguridad; auditoría; ajustes; health); roles `MERCHANT` (emprendedor) y `ADMIN`; esquema y migraciones por tema; `packages/shared`; `packages/map-kit` (copiado de creati) con sus tests. |
 | **Fase 1: API núcleo** | **Lista.** `plans` (gratis con 20 productos, básico y pro; límites editables sin deploy; cobro apagado en la beta), `templates` (catálogo y `pnpm templates:sync`), `sites`, `site-content` y `public` (sitio por host, con cache). |
 | **Fase 2: sitios y plantillas** | **Lista.** `apps/sites` (Astro SSR: sitio por subdominio, `/s/<slug>` con 301, `/en`, hreflang, CSP con hashes, cache en el CDN, vista previa); `packages/templates` con `_ui` (primitivas seguras y bloques), 4 plantillas de sitio (`servicios-claro`, `productos-vitrina`, `portafolio-galeria`, `local-barrio`) y `template:check` / `template:new`. |
-| Fase 3: catálogo y tienda | Hecha: `catalog`, `media`, `orders`, `payment-methods`, `payments`, `locations`, `customers`, `leads`, `store-kit` (carrito e islas), las 2 plantillas de tienda y las rutas `/tienda`, `/pedido` y `/store-api` de apps/sites. Falta el selector de mapa en el checkout (map-kit) y que el emprendedor edite los textos de la tienda. |
-| Fase 4: panel | Pendiente: `apps/panel` (Vue) del emprendedor y el admin. |
+| Fase 3: catálogo y tienda | Hecha: `catalog`, `media`, `orders`, `payment-methods`, `payments`, `locations`, `customers`, `leads`, `store-kit` (carrito e islas), las 2 plantillas de tienda y las rutas `/tienda`, `/pedido` y `/store-api` de apps/sites. El checkout elige el punto de entrega con el mapa (map-kit). Falta que el emprendedor edite los textos de la tienda. |
+| Fase 4: panel | En curso: `apps/panel` (Vue) ya tiene ingreso, registro, segundo paso, mis sitios y el asistente "crea tu sitio". Faltan editor, productos, pedidos, pagos, sedes y zonas, clientes, plan y el admin. |
 | Fases 5 y 6 | Pendiente: dominios y SEO; cobro de planes al terminar la beta. |
 
 ## Cómo levantar el proyecto

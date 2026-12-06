@@ -18,7 +18,8 @@ Cambiar algo dentro del kit no debe obligar a tocar páginas.
 Todo lo que es del dominio entra por configuración, no por el kit:
 `MapKitConfig` (estilos, vista inicial, límites, geocoder), `labels` ya traducidos, y los
 `renderPin(item)` / `renderPopup(item)` si quiere pines propios. Los datos son `MapItem<T>` (`{ id, lat, lng, data }`).
-Cada app lo hace en un solo wrapper (en el panel: `src/support/map-kit`, como `useMapKit.ts` en creati).
+Cada app lo hace en un solo wrapper y `tests/boundaries.test.mjs` lo exige: en el panel `src/support/map-kit` (como
+`useMapKit.ts` en creati) y en store-kit `src/map-kit`. Las pantallas importan del wrapper, nunca del kit.
 
 ## Registrar una dirección (`MapKitPicker`)
 Buscar con sugerencias · tocar el mapa o arrastrar el pin · pegar enlace de Google Maps o coordenadas ·
@@ -37,4 +38,4 @@ Sin WebGL, el mapa avisa con `status: 'unsupported'` y no se crea.
 ## Pruebas
 `pnpm test:map-kit` (Node ≥ 22) corre `tests/core.test.mjs` (clusters, viewport/URL, parser de ubicaciones, estilos)
 y `tests/boundaries.test.mjs` (las reglas de arriba, revisando todo `apps/` y `packages/`).
-La prueba de bundle (maplibre fuera de la carga inicial) se suma cuando existan `apps/panel` y `apps/sites`.
+El build del panel confirma que maplibre queda en su propio paquete (se baja solo al abrir una pantalla con mapa).
