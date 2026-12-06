@@ -12,6 +12,7 @@
     "test:e2e": "pnpm --filter @app/shared build && jest --config jest.e2e.config.js",
     "prisma:migrate": "ts-node -r tsconfig-paths/register scripts/db.ts deploy",
     "prisma:seed": "ts-node -r tsconfig-paths/register prisma/seed.ts",
+    "seed:demo-store": "ts-node -r tsconfig-paths/register scripts/seed-demo-store.ts",
     "db": "ts-node -r tsconfig-paths/register scripts/db.ts",
     "prisma:generate": "prisma generate",
     "templates:sync": "ts-node -r tsconfig-paths/register scripts/templates-sync.ts"

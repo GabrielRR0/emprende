@@ -1,13 +1,26 @@
 <script setup lang="ts">
+import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { useRouter } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import { brand } from '@/config/brand';
-import { applySession, authService, session } from '@/modules/auth';
 import { setAccessToken } from '@/lib/api';
-import LanguageSwitch from './LanguageSwitch.vue';
+import { applySession, authService, session } from '@/modules/auth';
+import { AppearanceMenu } from '@/support/appearance';
+import NavIcon from '@/ui/NavIcon.vue';
 
 const { t } = useI18n();
 const router = useRouter();
+const route = useRoute();
+
+const siteId = computed(() => (typeof route.params.siteId === 'string' ? route.params.siteId : null));
+const initials = computed(() =>
+  (session.user?.name ?? '?')
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((word) => word[0]!.toUpperCase())
+    .join('') || '?',
+);
 
 async function logout() {
   // La sesion se cierra en el navegador aunque el API no responda: no hay que dejar a nadie "atrapado" dentro.
@@ -23,18 +36,23 @@ async function logout() {
 </script>
 
 <template>
-  <div class="min-h-screen grid grid-rows-[auto_1fr]">
-    <header class="bg-white border-b border-gray-200">
-      <div class="max-w-5xl mx-auto flex flex-wrap items-center gap-4 p-3">
-        <RouterLink to="/" class="text-xl font-extrabold no-underline text-gray-900">{{ brand.name }}</RouterLink>
-        <nav class="flex gap-4 mr-auto" :aria-label="t('shell.sites')">
-          <RouterLink to="/" class="font-semibold">{{ t('shell.sites') }}</RouterLink>
-        </nav>
-        <LanguageSwitch />
-        <span class="hint">{{ session.user?.name }}</span>
-        <button class="btn btn-quiet !py-1" type="button" @click="logout">{{ t('common.logout') }}</button>
+  <div class="shell">
+    <nav class="sidebar glass w-full lg:w-auto" :aria-label="t('shell.menu')">
+      <RouterLink to="/" class="brand mb-4"><span class="brand-mark" aria-hidden="true"></span>{{ brand.name }}</RouterLink>
+      <RouterLink to="/" class="nav-link" :aria-current="route.name === 'sites' ? 'page' : undefined"><NavIcon name="sites" />{{ t('shell.sites') }}</RouterLink>
+      <RouterLink to="/sitios/nuevo" class="nav-link" :aria-current="route.name === 'site-new' ? 'page' : undefined"><NavIcon name="plus" />{{ t('shell.newSite') }}</RouterLink>
+      <RouterLink v-if="siteId" :to="`/sitios/${siteId}/ubicaciones`" class="nav-link" :aria-current="route.name === 'locations' ? 'page' : undefined"><NavIcon name="pin" />{{ t('shell.locations') }}</RouterLink>
+      <div class="mt-auto pt-6 grid gap-2">
+        <div class="flex items-center gap-3 p-3 rounded-2xl" style="background: var(--fill)">
+          <span class="avatar" aria-hidden="true">{{ initials }}</span>
+          <span class="grid min-w-0"><strong class="text-sm truncate">{{ session.user?.name }}</strong><span class="hint truncate">{{ session.user?.email }}</span></span>
+        </div>
+        <button class="nav-link bg-transparent border-0 cursor-pointer text-left" type="button" @click="logout">{{ t('common.logout') }}</button>
       </div>
-    </header>
-    <main class="max-w-5xl w-full mx-auto p-4"><slot /></main>
+    </nav>
+    <div class="shell-main">
+      <div class="topbar"><AppearanceMenu /></div>
+      <main><slot /></main>
+    </div>
   </div>
 </template>

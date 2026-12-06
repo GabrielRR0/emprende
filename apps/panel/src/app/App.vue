@@ -8,6 +8,7 @@ const inside = computed(() => route.meta.auth === true);
 </script>
 
 <template>
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
   <AppShell v-if="inside"><RouterView /></AppShell>
   <RouterView v-else />
 </template>
