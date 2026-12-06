@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';
 import { errorMessage } from '@/support/i18n';
@@ -33,17 +33,21 @@ watch(() => route.params.siteId, (next) => typeof next === 'string' && load(next
 onBeforeUnmount(() => {
   alive = false;
 });
-const tabs = [
-  { to: 'content', label: 'workspace.content' },
+// Arriba, lo que se usa a diario; la configuracion del sitio (textos, plantilla, sedes, idiomas) va junta bajo "Ajustes del sitio".
+const mainTabs = [
   { to: 'products', label: 'workspace.products' },
   { to: 'orders', label: 'workspace.orders' },
   { to: 'clients', label: 'workspace.clients' },
-  { to: 'template', label: 'workspace.template' },
-  { to: 'locations', label: 'workspace.locations' },
   { to: 'payments', label: 'workspace.payments' },
   { to: 'plan', label: 'workspace.plan' },
+] as const;
+const settingsTabs = [
+  { to: 'content', label: 'workspace.content' },
+  { to: 'template', label: 'workspace.template' },
+  { to: 'locations', label: 'workspace.locations' },
   { to: 'settings', label: 'workspace.settings' },
 ] as const;
+const inSettings = computed(() => settingsTabs.some((tab) => tab.to === route.name));
 </script>
 
 <template>
@@ -61,7 +65,11 @@ const tabs = [
     </header>
     <p v-if="error" class="alert" role="alert">{{ error }} <button class="btn btn-quiet !py-1" type="button" @click="load(idOf())">{{ t('common.retry') }}</button></p>
     <nav class="flex gap-1 p-1.5 rounded-2xl self-start flex-wrap" style="background: var(--fill)" :aria-label="t('workspace.label')">
-      <RouterLink v-for="tab in tabs" :key="tab.to" :to="{ name: tab.to, params: { siteId: idOf() } }" class="ws-tab" active-class="on">{{ t(tab.label) }}</RouterLink>
+      <RouterLink v-for="tab in mainTabs" :key="tab.to" :to="{ name: tab.to, params: { siteId: idOf() } }" class="ws-tab" active-class="on">{{ t(tab.label) }}</RouterLink>
+      <RouterLink :to="{ name: 'content', params: { siteId: idOf() } }" class="ws-tab" :class="{ on: inSettings }" :aria-current="inSettings ? 'page' : undefined">⚙ {{ t('workspace.siteSettings') }}</RouterLink>
+    </nav>
+    <nav v-if="inSettings" class="flex gap-2 flex-wrap items-center" :aria-label="t('workspace.settingsLabel')">
+      <RouterLink v-for="tab in settingsTabs" :key="tab.to" :to="{ name: tab.to, params: { siteId: idOf() } }" class="btn !min-h-9" :class="{ 'btn-quiet': route.name !== tab.to }" :aria-current="route.name === tab.to ? 'page' : undefined">{{ t(tab.label) }}</RouterLink>
     </nav>
     <RouterView />
   </section>

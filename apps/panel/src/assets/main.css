@@ -20,7 +20,7 @@ body { margin: 0; font-family: 'Inter Variable', system-ui, -apple-system, 'Sego
 h1, h2, h3, p { margin: 0; }
 h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; }
 button, input, select, textarea { font: inherit; color: inherit; }
-a { color: var(--acc-text); }
+a:where(:not(.btn, .ws-tab)) { color: var(--acc-text); }
 
 /* Fondo: tres manchas de color suaves que se mueven despacio (detras de todo, sin atrapar clics). */
 .aurora { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
@@ -55,6 +55,8 @@ a { color: var(--acc-text); }
 /* Estructura: menu lateral flotante + zona principal. */
 .shell { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 20px; padding: 20px; min-height: 100vh; }
 .sidebar { flex: 0 0 252px; display: flex; flex-direction: column; gap: 4px; padding: 22px 14px; border-radius: 28px; animation: rise 0.7s var(--ease) backwards; }
+/* Con el menu al lado de la pagina, queda fijo y a la vista completo (usuario y cerrar sesion incluidos); si no cabe, se desplaza solo. */
+@media (min-width: 880px) { .sidebar { position: sticky; top: 20px; align-self: flex-start; height: calc(100vh - 40px); overflow-y: auto; } }
 .shell-main { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 26px; padding: 4px 8px 24px 4px; }
 .topbar { display: flex; align-items: center; justify-content: flex-end; gap: 12px; flex-wrap: wrap; }
 .brand { display: inline-flex; align-items: center; gap: 11px; font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; }

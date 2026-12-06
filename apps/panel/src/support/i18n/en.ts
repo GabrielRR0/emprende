@@ -424,7 +424,7 @@ export default {
     adminNeeds: 'To use administration, turn on two-step verification first.',
     adminGo: 'Go to Security',
   },
-  workspace: { label: 'Manage site', content: 'Texts & photos', template: 'Template', locations: 'Locations & delivery', settings: 'Settings', products: 'Products', orders: 'Orders', clients: 'Customers', payments: 'Payments', plan: 'My plan' },
+  workspace: { label: 'Manage site', content: 'Texts & photos', template: 'Template', locations: 'Locations & delivery', settings: 'Languages & currency', siteSettings: 'Site settings', settingsLabel: 'Site settings sections', products: 'Products', orders: 'Orders', clients: 'Customers', payments: 'Payments', plan: 'My plan' },
   brand: {
     title: 'Your brand color',
     help: 'This is your site\'s main color: buttons, labels and details. The template uses it in light and dark mode.',
@@ -438,8 +438,8 @@ export default {
     previewHint: 'This is how your template looks with the chosen color (with sample texts).',
   },
   settings: {
-    title: 'Site settings',
-    help: 'General options for your site.',
+    title: 'Languages & currency',
+    help: 'Which languages your site is read in and the currency of your prices.',
     languages: 'Languages',
     languagesHelp: 'Choose which languages your site can be read in. With a single language, visitors do not see the switcher.',
     spanish: 'Spanish',

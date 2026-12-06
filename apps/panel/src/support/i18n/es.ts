@@ -424,7 +424,7 @@ export default {
     adminNeeds: 'Para usar la administración activa antes la verificación en dos pasos.',
     adminGo: 'Ir a Seguridad',
   },
-  workspace: { label: 'Administrar sitio', content: 'Textos y fotos', template: 'Plantilla', locations: 'Sedes y entrega', settings: 'Ajustes', products: 'Productos', orders: 'Pedidos', clients: 'Clientes', payments: 'Cobros', plan: 'Mi plan' },
+  workspace: { label: 'Administrar sitio', content: 'Textos y fotos', template: 'Plantilla', locations: 'Sedes y entrega', settings: 'Idiomas y moneda', siteSettings: 'Ajustes del sitio', settingsLabel: 'Secciones de los ajustes del sitio', products: 'Productos', orders: 'Pedidos', clients: 'Clientes', payments: 'Cobros', plan: 'Mi plan' },
   brand: {
     title: 'Color de tu marca',
     help: 'Es el color principal de tu sitio: botones, etiquetas y detalles. La plantilla lo usa en modo claro y oscuro.',
@@ -438,8 +438,8 @@ export default {
     previewHint: 'Así se ve tu plantilla con el color elegido (con textos de ejemplo).',
   },
   settings: {
-    title: 'Ajustes del sitio',
-    help: 'Opciones generales de tu sitio.',
+    title: 'Idiomas y moneda',
+    help: 'En qué idiomas se lee tu sitio y en qué moneda van tus precios.',
     languages: 'Idiomas',
     languagesHelp: 'Elige en qué idiomas se puede leer tu sitio. Con un solo idioma, tus visitas no ven el selector.',
     spanish: 'Español',
