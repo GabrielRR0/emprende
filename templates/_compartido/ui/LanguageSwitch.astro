@@ -1,0 +1,28 @@
+---
+/**
+ * Selector de idioma: una pastilla con los idiomas activos del sitio (ES | EN); el actual va marcado y los otros son enlaces
+ * a esta misma pagina. Con un solo idioma (el dueno apago el ingles) no se pinta nada.
+ */
+import type { RenderContext } from './types';
+
+interface Props {
+  ctx: RenderContext;
+}
+const { ctx } = Astro.props;
+---
+{ctx.alternates.length > 1 && (
+  <nav class="ui-lang" aria-label={ctx.t('ui.language')}>
+    {ctx.alternates.map((alt) =>
+      alt.locale === ctx.locale
+        ? <span class="ui-lang__item ui-lang__item--on" lang={alt.locale} aria-current="true" title={ctx.t(`locale.${alt.locale}`)}>{alt.locale.toUpperCase()}</span>
+        : <a class="ui-lang__item" href={alt.href} hreflang={alt.locale} lang={alt.locale} aria-label={ctx.t(`locale.${alt.locale}`)} title={ctx.t(`locale.${alt.locale}`)}>{alt.locale.toUpperCase()}</a>,
+    )}
+  </nav>
+)}
+
+<style>
+  .ui-lang { display: inline-flex; padding: 0.2rem; border: 1px solid color-mix(in srgb, currentColor 24%, transparent); border-radius: 99px; }
+  .ui-lang__item { display: inline-grid; place-items: center; min-width: 2.4rem; min-height: 2.25rem; padding: 0 0.4rem; border-radius: 99px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.05em; color: inherit; text-decoration: none; }
+  .ui-lang__item--on { background: color-mix(in srgb, currentColor 16%, transparent); }
+  a.ui-lang__item:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+</style>

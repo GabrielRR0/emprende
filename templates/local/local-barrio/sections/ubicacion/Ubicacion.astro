@@ -1,0 +1,9 @@
+---
+/** Seccion "ubicacion": direccion, horario y como llegar. */
+import { LocationBlock, safeUrl, text, type SectionProps } from '../../../../_compartido/ui';
+
+type Props = SectionProps;
+const { content, ctx, site } = Astro.props;
+const t = (value: unknown) => text(value, ctx.locale);
+---
+<LocationBlock id="ubicacion" title={t(content.title)} address={t(content.address)} reference={t(content.reference)} hours={t(content.hours)} mapUrl={safeUrl(content.mapUrl)} ctx={ctx} />

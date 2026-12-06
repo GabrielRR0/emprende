@@ -1,0 +1,16 @@
+---
+/** Seccion "faq": preguntas frecuentes en desplegables nativos (<details>), sin JavaScript. */
+import { Section, items, text, type SectionProps } from '../../../../_compartido/ui';
+
+type Props = SectionProps;
+const { content, ctx } = Astro.props;
+const t = (value: unknown) => text(value, ctx.locale);
+const rows = items(content.items).map((item) => ({ q: t(item.title), a: t(item.text) })).filter((row) => row.q !== '');
+---
+{rows.length > 0 && (
+  <Section id="faq" title={t(content.title)}>
+    <div class="tpl-faq">
+      {rows.map((row) => <details class="tpl-faq__item"><summary>{row.q}</summary>{row.a && <p>{row.a}</p>}</details>)}
+    </div>
+  </Section>
+)}

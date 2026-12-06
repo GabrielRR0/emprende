@@ -1,0 +1,22 @@
+{
+  "hero": {
+    "cta": "Pedir ahora",
+    "art": "Ilustración de un ramo de flores",
+    "polaroid1": "Para ti",
+    "polaroid2": "Con cariño"
+  },
+  "cat": {
+    "more": "Ver colección"
+  },
+  "fotos": {
+    "cap1": "Mi familia",
+    "cap2": "Nuestro viaje",
+    "cap3": "Mi mascota"
+  },
+  "mode": {
+    "toggle": "Cambiar entre modo claro y oscuro"
+  },
+  "footer": {
+    "rights": "Todos los derechos reservados."
+  }
+}

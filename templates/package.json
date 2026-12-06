@@ -1,0 +1,23 @@
+{
+  "name": "@app/templates",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Plantillas de sitio (Astro): una carpeta por plantilla con su manifiesto. Las pinta apps/sites.",
+  "exports": {
+    "./registry": "./registry.ts",
+    "./ui/*": "./_compartido/ui/*"
+  },
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "new": "node scripts/new.mjs",
+    "test": "pnpm --filter @app/shared build && vitest run"
+  },
+  "dependencies": {
+    "@app/shared": "workspace:*",
+    "@app/store-kit": "workspace:*"
+  },
+  "devDependencies": {
+    "astro": "^7.4.14",
+    "vitest": "^5.1.2"
+  }
+}

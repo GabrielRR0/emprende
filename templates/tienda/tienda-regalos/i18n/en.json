@@ -1,0 +1,24 @@
+{
+  "catalog": {
+    "title": "Catalog"
+  },
+  "cart": {
+    "pageTitle": "Your order"
+  },
+  "order": {
+    "title": "Track your order"
+  },
+  "item": {
+    "back": "← Back to the catalog",
+    "consult": "Ask for price"
+  },
+  "footer": {
+    "rights": "All rights reserved."
+  },
+  "hero": {
+    "cta": "Message us"
+  },
+  "mode": {
+    "toggle": "Switch between light and dark mode"
+  }
+}

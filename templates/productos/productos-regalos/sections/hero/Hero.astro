@@ -1,0 +1,53 @@
+---
+/** Seccion "hero": portada con foto en arco (o un ramo ilustrado), chips, dos botones y dos polaroids decorativas. */
+import { Button, Heading, Image, imageId, items, safeUrl, text, type SectionProps } from '../../../../_compartido/ui';
+import Bouquet from './Bouquet.astro';
+
+type Props = SectionProps;
+const { content, ctx, site } = Astro.props;
+const t = (value: unknown) => text(value, ctx.locale);
+const contact = ctx.nav.find((item) => item.key === 'contacto')?.href ?? null;
+const tags = items(content.tags).map((tag) => t(tag.text)).filter(Boolean);
+const second = t(content.cta2Label);
+const secondHref = safeUrl(content.cta2Url);
+const hasPhoto = imageId(content.image) !== null;
+---
+<header class="tpl-hero">
+  <div class="ui-container tpl-hero__inner">
+    <div class="tpl-hero__text">
+      {tags.length > 0 && <ul class="tpl-chips">{tags.map((tag) => <li>{tag}</li>)}</ul>}
+      <Heading level={1}>{t(content.title) || site.name}</Heading>
+      {t(content.subtitle) && <p class="tpl-hero__subtitle">{t(content.subtitle)}</p>}
+      <div class="tpl-hero__actions">
+        <Button href={safeUrl(content.ctaUrl) ?? contact}>{t(content.ctaLabel) || ctx.t('hero.cta')}</Button>
+        {second && secondHref && <Button href={secondHref} variant="secondary">{second}</Button>}
+      </div>
+    </div>
+    <div class="tpl-hero__media">
+      <div class="tpl-hero__arch">{hasPhoto ? <Image id={content.image} alt={site.name} ctx={ctx} ratio="3/4" eager /> : <Bouquet label={ctx.t('hero.art')} />}</div>
+      <p class="tpl-polaroid tpl-polaroid--a">{ctx.t('hero.polaroid1')}</p>
+      <p class="tpl-polaroid tpl-polaroid--b">{ctx.t('hero.polaroid2')}</p>
+      {t(content.badge) && <p class="tpl-hero__badge">{t(content.badge)}</p>}
+    </div>
+  </div>
+</header>
+
+<style>
+  .tpl-hero{padding:2rem 0 3rem}
+  .tpl-hero__inner{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:3rem;align-items:center}
+  .tpl-hero__text{display:grid;gap:1.25rem;justify-items:start}
+  .tpl-hero__text :global(.ui-heading){margin:0;font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.04}
+  .tpl-hero__subtitle{margin:0;font-size:1.15rem;line-height:1.6;max-width:34rem;color:var(--tpl-mut)}
+  .tpl-hero__actions{display:flex;flex-wrap:wrap;gap:.75rem}
+  .tpl-chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+  .tpl-chips li{padding:.35rem .9rem;border-radius:99px;background:var(--tpl-soft);color:var(--tpl-brand-t);font-weight:600;font-size:.85rem}
+  .tpl-hero__media{position:relative;min-height:26rem}
+  .tpl-hero__arch{width:min(78%,22rem);margin-left:auto;border-radius:12rem 12rem 2rem 2rem;overflow:hidden;background:linear-gradient(160deg,var(--tpl-soft),var(--tpl-soft2));display:grid;place-items:end center;min-height:26rem}
+  .tpl-hero__arch :global(.ui-image){border-radius:0;height:100%;aspect-ratio:3 / 4}
+  .tpl-polaroid{position:absolute;margin:0;width:8.5rem;padding:.6rem .6rem .4rem;background:var(--tpl-surf);border:1px solid var(--tpl-line);border-radius:.4rem;font:italic 1rem ui-serif,Georgia,serif;text-align:center}
+  .tpl-polaroid::before{content:'';display:block;height:6rem;margin-bottom:.4rem;border-radius:.2rem;background:linear-gradient(145deg,var(--brand-primary),var(--tpl-soft2))}
+  .tpl-polaroid--a{left:0;top:18%;rotate:-8deg;animation:tpl-float 7s ease-in-out infinite}
+  .tpl-polaroid--b{right:0;bottom:6%;rotate:7deg;animation:tpl-float 7s -3s ease-in-out infinite}
+  .tpl-hero__badge{position:absolute;left:6%;bottom:8%;margin:0;padding:.6rem 1.1rem;border-radius:99px;background:var(--brand-primary);color:var(--brand-on-primary);font-weight:700;font-size:.85rem}
+  @keyframes tpl-float{50%{translate:0 -.6rem}}
+</style>

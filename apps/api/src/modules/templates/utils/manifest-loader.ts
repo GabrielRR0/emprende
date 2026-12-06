@@ -2,8 +2,8 @@ import { existsSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 /**
- * Busca `packages/templates/<categoria>/<id>/manifest.(ts|js)` y devuelve lo que exporta cada uno (default o `manifest`).
- * Las carpetas que empiezan con "_" (`_base`, `_ui`, `_categories`...) no son plantillas. No valida: eso lo hace el sync.
+ * Busca `templates/<categoria>/<id>/manifest.(ts|js)` y devuelve lo que exporta cada uno (default o `manifest`).
+ * Las carpetas que empiezan con "_" (`_compartido/base`, `_compartido/ui`, `_categories`...) no son plantillas. No valida: eso lo hace el sync.
  */
 export function loadManifests(root: string): unknown[] {
   if (!existsSync(root)) return [];

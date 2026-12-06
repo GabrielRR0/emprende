@@ -1,0 +1,28 @@
+---
+/** Carrito y checkout; con un enlace /pedido/<token> muestra el seguimiento de ese pedido en su lugar. */
+import { CartView, OrderStatus } from '@app/store-kit/vue';
+import { Section, text, type SectionProps } from '../../../../_compartido/ui';
+
+type Props = SectionProps;
+const { content, ctx, site } = Astro.props;
+const store = ctx.store!;
+const note = text(content.note, ctx.locale);
+---
+<Section id="carrito" title={store.orderToken ? ctx.t('order.title') : ctx.t('cart.pageTitle')} intro={note || undefined}>
+  {store.orderToken ? (
+    <OrderStatus client:visible token={store.orderToken} locale={ctx.locale} currency={site.currency} turnstileSiteKey={store.turnstileSiteKey} />
+  ) : (
+    <CartView
+      client:visible
+      slug={site.slug}
+      locale={ctx.locale}
+      currency={site.currency}
+      locations={site.store?.locations ?? []}
+      canDeliver={(site.store?.deliveryZones.length ?? 0) > 0}
+      mediaBaseUrl={ctx.mediaBaseUrl}
+      turnstileSiteKey={store.turnstileSiteKey}
+      orderPath={store.orderPath}
+      mapCenter={site.store?.deliveryZones[0] ?? null}
+    />
+  )}
+</Section>

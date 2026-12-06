@@ -48,6 +48,16 @@ export const sitesService = {
   get: (id: string) => api<Site>(`/sites/${encodeURIComponent(id)}`),
   mine: () => api<{ items: Site[] }>('/sites/mine').then((r) => r.items),
   slugCheck: (slug: string, signal?: AbortSignal) => api<SlugCheck>(`/sites/slug-check?slug=${encodeURIComponent(slug)}`, { signal }),
-  templates: (category: TemplateCategory, signal?: AbortSignal) => api<TemplateSummary[]>(`/templates?category=${encodeURIComponent(category)}`, { signal }),
+  templates: (category?: TemplateCategory, signal?: AbortSignal) => api<TemplateSummary[]>(category ? `/templates?category=${encodeURIComponent(category)}` : '/templates', { signal }),
   create: (input: CreateSiteInput) => api<Site>('/sites', { method: 'POST', json: input }),
+  /** Otra plantilla de la MISMA categoria: el contenido se conserva. */
+  changeTemplate: (id: string, templateId: string) => api<Site>(`/sites/${encodeURIComponent(id)}`, { method: 'PATCH', json: { templateId } }),
+  /** Tema del sitio (color de marca, acento y letra). El API pide los tres valores juntos. */
+  changeTheme: (id: string, theme: SiteTheme) => api<Site>(`/sites/${encodeURIComponent(id)}`, { method: 'PATCH', json: { theme } }),
+  /** Idiomas del sitio: ['es'] (solo espanol) o ['es', 'en'] (el selector de idioma aparece solo con mas de uno). */
+  changeLocales: (id: string, locales: Locale[]) => api<Site>(`/sites/${encodeURIComponent(id)}`, { method: 'PATCH', json: { locales } }),
+  /** Moneda de los precios (no convierte los precios ya escritos; el API la rechaza con pedidos abiertos). */
+  changeCurrency: (id: string, currency: string) => api<Site>(`/sites/${encodeURIComponent(id)}`, { method: 'PATCH', json: { currency } }),
+  /** Plantilla de la tienda (/tienda del sitio); null la apaga. */
+  changeStoreTemplate: (id: string, storeTemplateId: string | null) => api<Site>(`/sites/${encodeURIComponent(id)}`, { method: 'PATCH', json: { storeTemplateId } }),
 };

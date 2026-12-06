@@ -20,12 +20,20 @@ export const CACHE = {
 export const CSP_EXTRA = "frame-ancestors 'none'";
 
 /** Agrega CSP_EXTRA al CSP que ya trae la respuesta, sin pisarlo. */
-export const withCspExtra = (current: string | null, mediaOrigin: string | null = null): string => {
-  if (!current) return CSP_EXTRA;
+export const withCspExtra = (current: string | null, mediaOrigin: string | null = null, frameOrigin: string | null = null): string => {
+  const extra = frameOrigin ? `frame-ancestors ${frameOrigin}` : CSP_EXTRA;
+  if (!current) return extra;
   // Las fotos viven en el servidor de media (otro origen): solo ese origen se suma a img-src, nada mas.
   const withMedia = mediaOrigin ? current.replace(/(^|;\s*)(img-src[^;]*)/, (_all, lead: string, directive: string) => `${lead}${directive} ${mediaOrigin}`) : current;
-  return `${withMedia.replace(/;\s*$/, '')}; ${CSP_EXTRA}`;
+  return `${withMedia.replace(/;\s*$/, '')}; ${extra}`;
 };
+
+/**
+ * Quien puede meter una pagina en un iframe: solo el panel, y solo la vista previa de plantillas (/preview/...), que muestra
+ * datos de ejemplo y existe unicamente con SITES_PREVIEW=1. Cualquier otra pagina (los sitios de clientes) nunca se enmarca.
+ */
+export const frameOriginFor = (pathname: string, previewEnabled: boolean, panelUrl: string): string | null =>
+  previewEnabled && /^\/preview\/[^/]/.test(pathname) ? originOf(panelUrl) : null;
 
 /** Origen (https://host:puerto) de una URL, o null. */
 export const originOf = (url: string | null): string | null => {

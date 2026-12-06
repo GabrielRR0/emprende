@@ -17,6 +17,16 @@ describe('guardia del router', () => {
   });
 });
 
+describe('guardia de las pantallas de administracion', () => {
+  const admin = { meta: { auth: true, admin: true }, fullPath: '/admin/planes' };
+
+  it('solo el rol ADMIN entra; cualquier otra cuenta vuelve al inicio y sin sesion va a /login', () => {
+    expect(guardTarget(admin, true, false)).toBe('/');
+    expect(guardTarget(admin, true, true)).toBeNull();
+    expect(guardTarget(admin, false, false)).toBe(`/login?next=${encodeURIComponent('/admin/planes')}`);
+  });
+});
+
 describe('respuesta de login', () => {
   it('distingue una sesion de un segundo paso pendiente', () => {
     expect(needsSecondFactor({ twoFactorRequired: true, challengeToken: 'x', methods: ['totp'] })).toBe(true);

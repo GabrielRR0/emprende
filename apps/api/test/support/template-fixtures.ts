@@ -1,7 +1,7 @@
 import type { TemplateManifest } from '@app/shared';
 
 /**
- * Manifiestos de prueba (las plantillas reales llegan en la fase 2 en packages/templates). Dos de la categoria
+ * Manifiestos de prueba (las plantillas reales llegan en la fase 2 en templates). Dos de la categoria
  * "servicios" (para probar el cambio de plantilla conservando el contenido) y una de pago (minPlan "pro").
  */
 const hero = {

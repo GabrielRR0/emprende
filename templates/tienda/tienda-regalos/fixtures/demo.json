@@ -1,0 +1,61 @@
+{
+  "name": "Lazo & Flor",
+  "locales": [
+    "es",
+    "en"
+  ],
+  "theme": {
+    "primary": "#be185d",
+    "accent": "#f97316",
+    "font": "system"
+  },
+  "badge": true,
+  "pages": [
+    {
+      "key": "catalogo",
+      "sections": [
+        {
+          "key": "catalogo",
+          "content": {
+            "title": {
+              "es": "Nuestros productos",
+              "en": "Our products"
+            },
+            "intro": {
+              "es": "Elige lo que te guste y envía tu pedido: te confirmamos disponibilidad.",
+              "en": "Pick what you like and send your order: we confirm availability."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "producto",
+      "sections": [
+        {
+          "key": "producto",
+          "content": {
+            "note": {
+              "es": "Te confirmamos disponibilidad antes de cobrar.",
+              "en": "We confirm availability before charging."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "carrito",
+      "sections": [
+        {
+          "key": "carrito",
+          "content": {
+            "note": {
+              "es": "Sin cuenta: guarda el enlace de tu pedido para ver su estado.",
+              "en": "No account needed: keep your order link to see its status."
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

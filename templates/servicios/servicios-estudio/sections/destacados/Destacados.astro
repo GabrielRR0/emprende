@@ -1,0 +1,33 @@
+---
+/** Seccion "destacados": hasta 6 servicios en tarjetas numeradas (el numero se dibuja con CSS). */
+import { Link, Section, items, safeUrl, text, type SectionProps } from '../../../../_compartido/ui';
+
+type Props = SectionProps;
+const { content, ctx } = Astro.props;
+const t = (value: unknown) => text(value, ctx.locale);
+const cards = items(content.items).map((item) => ({ title: t(item.title), text: t(item.text), meta: t(item.meta), href: safeUrl(item.url) })).filter((card) => card.title !== '');
+---
+{cards.length > 0 && (
+  <Section id="destacados" title={t(content.title)} intro={t(content.intro)} tone="plain">
+    <ol class="tpl-services">
+      {cards.map((card) => (
+        <li class="tpl-service">
+          <h3 class="tpl-service__title">{card.href ? <Link href={card.href}>{card.title}</Link> : card.title}</h3>
+          {card.text && <p class="tpl-service__text">{card.text}</p>}
+          {card.meta && <p class="tpl-service__meta">{card.meta}</p>}
+        </li>
+      ))}
+    </ol>
+  </Section>
+)}
+
+<style>
+  .tpl-services { list-style: none; counter-reset: servicio; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1.25rem; }
+  .tpl-service { counter-increment: servicio; position: relative; display: grid; gap: 0.5rem; align-content: start; padding: 4.2rem 1.6rem 1.6rem; background: var(--tpl-surf); border: 1px solid var(--tpl-line); border-radius: 1.25rem; transition: transform 0.3s, border-color 0.3s; }
+  .tpl-service::before { content: '0' counter(servicio); position: absolute; left: 1.6rem; top: 1.2rem; font-size: 2rem; font-weight: 800; letter-spacing: -0.04em; color: var(--tpl-brand-t); }
+  .tpl-service:hover { transform: translateY(-5px); border-color: var(--brand-primary); }
+  .tpl-service__title { margin: 0; font-size: 1.3rem; letter-spacing: -0.02em; }
+  .tpl-service__title :global(a) { color: inherit; text-decoration: none; }
+  .tpl-service__text { margin: 0; color: var(--tpl-mut); line-height: 1.55; }
+  .tpl-service__meta { margin: 0.4rem 0 0; font-weight: 700; color: var(--tpl-brand-t); }
+</style>

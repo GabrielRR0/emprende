@@ -1,0 +1,350 @@
+{
+  "name": "Kuro Ink",
+  "locales": [
+    "es",
+    "en"
+  ],
+  "theme": {
+    "primary": "#d4301f",
+    "accent": "#f59e0b",
+    "font": "system"
+  },
+  "badge": true,
+  "pages": [
+    {
+      "key": "home",
+      "sections": [
+        {
+          "key": "hero",
+          "content": {
+            "title": {
+              "es": "Tinta japonesa, trazo sin perdón.",
+              "en": "Japanese ink, no mercy."
+            },
+            "subtitle": {
+              "es": "Irezumi, tradicional y anime hardcore. Piezas grandes pensadas para toda la vida.",
+              "en": "Irezumi, traditional and hardcore anime. Big pieces made for life."
+            },
+            "tags": [
+              {
+                "text": {
+                  "es": "Estudio privado",
+                  "en": "Private studio"
+                }
+              },
+              {
+                "text": {
+                  "es": "Solo con cita",
+                  "en": "By appointment"
+                }
+              }
+            ],
+            "seal": {
+              "es": "刺青"
+            },
+            "vertical": {
+              "es": "和彫り"
+            },
+            "ctaLabel": {
+              "es": "Solicitar cita",
+              "en": "Request a session"
+            },
+            "cta2Label": {
+              "es": "Ver trabajos",
+              "en": "See work"
+            },
+            "cta2Url": "https://ejemplo.com"
+          }
+        },
+        {
+          "key": "cinta",
+          "content": {
+            "items": [
+              {
+                "text": {
+                  "es": "Reservas abiertas",
+                  "en": "Books open"
+                }
+              },
+              {
+                "text": {
+                  "es": "予約受付中"
+                }
+              },
+              {
+                "text": {
+                  "es": "Solo con cita",
+                  "en": "By appointment"
+                }
+              },
+              {
+                "text": {
+                  "es": "Sin DMs",
+                  "en": "No DMs"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "seleccion",
+          "content": {
+            "title": {
+              "es": "Trabajos recientes",
+              "en": "Recent work"
+            },
+            "intro": {
+              "es": "Cada pieza se dibuja a mano para un solo cuerpo.",
+              "en": "Every piece is hand-drawn for one body."
+            },
+            "items": [
+              {
+                "caption": {
+                  "es": "Dragón · manga",
+                  "en": "Dragon · sleeve"
+                }
+              },
+              {
+                "caption": {
+                  "es": "Koi y olas",
+                  "en": "Koi and waves"
+                }
+              },
+              {
+                "caption": {
+                  "es": "Hannya",
+                  "en": "Hannya"
+                }
+              },
+              {
+                "caption": {
+                  "es": "Samurái",
+                  "en": "Samurai"
+                }
+              },
+              {
+                "caption": {
+                  "es": "Tigre",
+                  "en": "Tiger"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "pasos",
+          "content": {
+            "title": {
+              "es": "Cómo se reserva",
+              "en": "How booking works"
+            },
+            "items": [
+              {
+                "title": {
+                  "es": "Consulta",
+                  "en": "Consultation"
+                },
+                "text": {
+                  "es": "Cuéntame tu idea, zona y tamaño por el contacto.",
+                  "en": "Tell me your idea, area and size through the contact page."
+                }
+              },
+              {
+                "title": {
+                  "es": "Diseño",
+                  "en": "Design"
+                },
+                "text": {
+                  "es": "Dibujo la pieza a medida y la ajustamos.",
+                  "en": "I draw the piece to measure and we adjust it."
+                }
+              },
+              {
+                "title": {
+                  "es": "Sesión",
+                  "en": "Session"
+                },
+                "text": {
+                  "es": "Estudio privado, material estéril de un solo uso.",
+                  "en": "Private studio, sterile single-use material."
+                }
+              },
+              {
+                "title": {
+                  "es": "Cuidados",
+                  "en": "Aftercare"
+                },
+                "text": {
+                  "es": "Guía de cicatrización y revisión.",
+                  "en": "Healing guide and check-up."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "faq",
+          "content": {
+            "title": {
+              "es": "Preguntas",
+              "en": "FAQ"
+            },
+            "items": [
+              {
+                "title": {
+                  "es": "¿Haces piezas de manga completa?",
+                  "en": "Do you do full sleeves?"
+                },
+                "text": {
+                  "es": "Sí, en varias sesiones. Se planifica el diseño completo antes de empezar.",
+                  "en": "Yes, over several sessions. The full design is planned before starting."
+                }
+              },
+              {
+                "title": {
+                  "es": "¿Cuánto cuesta?",
+                  "en": "How much does it cost?"
+                },
+                "text": {
+                  "es": "Depende del tamaño y el detalle; presupuesto tras la consulta.",
+                  "en": "It depends on size and detail; quote after the consultation."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "cta",
+          "content": {
+            "title": {
+              "es": "Piensa tu próximo tatuaje con calma.",
+              "en": "Think your next tattoo through."
+            },
+            "text": {
+              "es": "Las reservas abren por tandas.",
+              "en": "Books open in batches."
+            },
+            "buttonLabel": {
+              "es": "Solicitar cita",
+              "en": "Request a session"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "trabajos",
+      "sections": [
+        {
+          "key": "galeria",
+          "content": {
+            "title": {
+              "es": "Trabajos"
+            },
+            "intro": {
+              "es": "Una muestra de los últimos dos años."
+            },
+            "items": [
+              {
+                "caption": {
+                  "es": "Retrato"
+                },
+                "text": {
+                  "es": "Sesión en luz natural."
+                }
+              },
+              {
+                "caption": {
+                  "es": "Producto"
+                },
+                "text": {
+                  "es": "Fotos para tienda en línea."
+                }
+              },
+              {
+                "caption": {
+                  "es": "Evento"
+                },
+                "text": {
+                  "es": "Lanzamiento de marca."
+                }
+              },
+              {
+                "caption": {
+                  "es": "Paisaje"
+                },
+                "text": {
+                  "es": "Serie personal en el sur."
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "contacto",
+      "sections": [
+        {
+          "key": "contacto",
+          "content": {
+            "title": {
+              "es": "Agenda tu sesión"
+            },
+            "intro": {
+              "es": "Cuéntame qué necesitas y te envío una propuesta."
+            },
+            "email": "mailto:hola@ejemplo.com",
+            "phone": "tel:+56 9 1234 5678",
+            "whatsapp": "https://wa.me/56912345678",
+            "address": {
+              "es": "Valparaíso, Chile"
+            },
+            "hours": {
+              "es": "Con cita previa"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "about",
+      "sections": [
+        {
+          "key": "perfil",
+          "content": {
+            "title": {
+              "es": "Sobre mí"
+            },
+            "body": {
+              "es": "Fotógrafo desde 2015. Me gusta la luz natural y las fotos que **no parecen posadas**."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "testimonios",
+      "sections": [
+        {
+          "key": "testimonios",
+          "content": {
+            "title": {
+              "es": "Clientes"
+            },
+            "items": [
+              {
+                "quote": {
+                  "es": "Las fotos de nuestro matrimonio son un tesoro."
+                },
+                "author": {
+                  "es": "Fernanda y José"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

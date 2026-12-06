@@ -7,6 +7,7 @@
  *   VITE_MAP_STYLE_URL / VITE_MAP_DETAIL_STYLE_URL   estilos del mapa (OpenFreeMap, sin clave; mismos que proyectoAlquiler).
  *   VITE_MAP_CENTER      "lat,lng,zoom" con que se abre el mapa si aun no hay un punto (por defecto Chile central).
  *   VITE_SITES_BASE_URL   dominio de los sitios, para mostrar la direccion de cada uno mientras se escribe el slug.
+ *   VITE_TEMPLATE_PREVIEW 1 = vistas previas reales de plantillas (por defecto 1 en desarrollo y 0 en produccion).
  */
 const read = (value: string | undefined): string | undefined => (value === undefined ? undefined : value.trim());
 
@@ -18,4 +19,6 @@ export const env = {
   mapDetailStyleUrl: read(import.meta.env.VITE_MAP_DETAIL_STYLE_URL) ?? 'https://tiles.openfreemap.org/styles/liberty',
   mapCenter: read(import.meta.env.VITE_MAP_CENTER) ?? '-33.45,-70.66,10',
   sitesBaseUrl: read(import.meta.env.VITE_SITES_BASE_URL) ?? 'http://localhost:4321',
+  /** Mostrar las plantillas reales (iframe a /preview de apps/sites). Solo donde sites corre con SITES_PREVIEW=1; si no, dibujos. */
+  templatePreview: (read(import.meta.env.VITE_TEMPLATE_PREVIEW) ?? (import.meta.env.PROD ? '0' : '1')) === '1',
 } as const;

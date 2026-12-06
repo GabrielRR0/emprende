@@ -1,0 +1,420 @@
+{
+  "name": "Lazo & Flor",
+  "locales": [
+    "es",
+    "en"
+  ],
+  "theme": {
+    "primary": "#be185d",
+    "accent": "#f97316",
+    "font": "system"
+  },
+  "badge": true,
+  "pages": [
+    {
+      "key": "home",
+      "sections": [
+        {
+          "key": "hero",
+          "content": {
+            "title": {
+              "es": "Regalos que se sienten, recuerdos que se quedan.",
+              "en": "Gifts you can feel, memories that last."
+            },
+            "subtitle": {
+              "es": "Ramos, cajas sorpresa y fotos personalizadas para cada ocasión. Cuéntanos a quién se lo vas a dar.",
+              "en": "Bouquets, surprise boxes and custom photos for every occasion. Tell us who it is for."
+            },
+            "tags": [
+              {
+                "text": {
+                  "es": "Hecho a mano",
+                  "en": "Handmade"
+                }
+              },
+              {
+                "text": {
+                  "es": "Pedidos personalizados",
+                  "en": "Custom orders"
+                }
+              }
+            ],
+            "ctaLabel": {
+              "es": "Ver destacados",
+              "en": "See featured"
+            },
+            "cta2Label": {
+              "es": "Cómo pedir",
+              "en": "How to order"
+            },
+            "badge": {
+              "es": "Nuevo · Fotos magnéticas",
+              "en": "New · Magnetic photos"
+            }
+          }
+        },
+        {
+          "key": "categorias",
+          "content": {
+            "eyebrow": {
+              "es": "Elige tu detalle",
+              "en": "Pick your gift"
+            },
+            "title": {
+              "es": "Tres formas de decir «pensé en ti»",
+              "en": "Three ways to say «I thought of you»"
+            },
+            "items": [
+              {
+                "title": {
+                  "es": "Ramos y arreglos",
+                  "en": "Bouquets"
+                },
+                "text": {
+                  "es": "Flores de listón, tejidas o naturales.",
+                  "en": "Ribbon, crochet or fresh flowers."
+                }
+              },
+              {
+                "title": {
+                  "es": "Regalos personalizados",
+                  "en": "Custom gifts"
+                },
+                "text": {
+                  "es": "Cajas sorpresa, toppers y llaveros con tu mensaje.",
+                  "en": "Surprise boxes, toppers and keychains with your message."
+                }
+              },
+              {
+                "title": {
+                  "es": "Fotos y recuerdos",
+                  "en": "Photos and memories"
+                },
+                "text": {
+                  "es": "Fotos magnéticas, polaroids y álbumes.",
+                  "en": "Magnetic photos, polaroids and albums."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "destacados",
+          "content": {
+            "title": {
+              "es": "Lo más pedido",
+              "en": "Most requested"
+            },
+            "intro": {
+              "es": "Cada pieza se hace por encargo; confirmamos plazos por WhatsApp.",
+              "en": "Every piece is made to order; we confirm timing on WhatsApp."
+            },
+            "items": [
+              {
+                "title": {
+                  "es": "Ramo de flores de listón",
+                  "en": "Ribbon flower bouquet"
+                },
+                "text": {
+                  "es": "Ramos y arreglos",
+                  "en": "Bouquets"
+                },
+                "meta": {
+                  "es": "$25.000"
+                }
+              },
+              {
+                "title": {
+                  "es": "Caja sorpresa personalizada",
+                  "en": "Custom surprise box"
+                },
+                "text": {
+                  "es": "Regalos personalizados",
+                  "en": "Custom gifts"
+                },
+                "meta": {
+                  "es": "$18.000"
+                }
+              },
+              {
+                "title": {
+                  "es": "Fotos magnéticas (set de 9)",
+                  "en": "Magnetic photos (set of 9)"
+                },
+                "text": {
+                  "es": "Fotos y recuerdos",
+                  "en": "Photos and memories"
+                },
+                "meta": {
+                  "es": "$12.000"
+                }
+              },
+              {
+                "title": {
+                  "es": "Topper de cumpleaños con nombre",
+                  "en": "Name birthday topper"
+                },
+                "text": {
+                  "es": "Regalos personalizados",
+                  "en": "Custom gifts"
+                },
+                "meta": {
+                  "es": "$6.000"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "fotos",
+          "content": {
+            "eyebrow": {
+              "es": "Fotos magnéticas",
+              "en": "Magnetic photos"
+            },
+            "title": {
+              "es": "Tus momentos favoritos, siempre contigo.",
+              "en": "Your favorite moments, always with you."
+            },
+            "items": [
+              {
+                "text": {
+                  "es": "100 % personalizadas con tus fotos",
+                  "en": "100% personalized with your photos"
+                }
+              },
+              {
+                "text": {
+                  "es": "Familia, mascotas, viajes y más",
+                  "en": "Family, pets, trips and more"
+                }
+              },
+              {
+                "text": {
+                  "es": "Imán seguro y resistente",
+                  "en": "Safe, strong magnet"
+                }
+              },
+              {
+                "text": {
+                  "es": "Un regalo único y especial",
+                  "en": "A unique, special gift"
+                }
+              }
+            ],
+            "ctaLabel": {
+              "es": "Pedir mis fotos",
+              "en": "Order my photos"
+            }
+          }
+        },
+        {
+          "key": "pasos",
+          "content": {
+            "eyebrow": {
+              "es": "Así de fácil",
+              "en": "It is that easy"
+            },
+            "title": {
+              "es": "Cómo hacer tu pedido",
+              "en": "How to order"
+            },
+            "items": [
+              {
+                "title": {
+                  "es": "Elige",
+                  "en": "Choose"
+                },
+                "text": {
+                  "es": "Mira los destacados y escoge el detalle que más te guste.",
+                  "en": "Browse the featured items and pick what you like."
+                }
+              },
+              {
+                "title": {
+                  "es": "Personaliza",
+                  "en": "Personalize"
+                },
+                "text": {
+                  "es": "Cuéntanos nombre, mensaje o envíanos tus fotos por WhatsApp.",
+                  "en": "Tell us the name, message or send your photos on WhatsApp."
+                }
+              },
+              {
+                "title": {
+                  "es": "Recibe",
+                  "en": "Receive"
+                },
+                "text": {
+                  "es": "Confirmamos precio y día de entrega; lo recibes o lo retiras.",
+                  "en": "We confirm price and delivery day; you get it or pick it up."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "cta",
+          "content": {
+            "title": {
+              "es": "¿Tienes una idea? Hagámosla realidad.",
+              "en": "Got an idea? Let us make it real."
+            },
+            "text": {
+              "es": "Escríbenos y te respondemos con ideas y precio.",
+              "en": "Message us and we will reply with ideas and a price."
+            },
+            "buttonLabel": {
+              "es": "Escribir",
+              "en": "Message us"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "about",
+      "sections": [
+        {
+          "key": "historia",
+          "content": {
+            "title": {
+              "es": "Cómo empezamos",
+              "en": "How we started"
+            },
+            "body": {
+              "es": "Dulce Masa nació en la cocina de la abuela Rosa. Hoy horneamos *cada día* con sus mismas recetas.",
+              "en": "Dulce Masa was born in grandma Rosa's kitchen. Today we bake *every day* with her same recipes."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "contacto",
+      "sections": [
+        {
+          "key": "contacto",
+          "content": {
+            "title": {
+              "es": "Haz tu pedido",
+              "en": "Place your order"
+            },
+            "intro": {
+              "es": "Pedidos por WhatsApp o correo.",
+              "en": "Orders by WhatsApp or email."
+            },
+            "email": "mailto:hola@ejemplo.com",
+            "phone": "tel:+56 9 1234 5678",
+            "whatsapp": "https://wa.me/56912345678",
+            "address": {
+              "es": "Ñuñoa, Santiago"
+            },
+            "hours": {
+              "es": "Martes a sábado, 10:00 a 19:00",
+              "en": "Tuesday to Saturday, 10:00 to 19:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "destacados",
+      "sections": [
+        {
+          "key": "productos",
+          "content": {
+            "title": {
+              "es": "Todos los productos",
+              "en": "All products"
+            },
+            "intro": {
+              "es": "Precios con IVA incluido.",
+              "en": "Prices include tax."
+            },
+            "items": [
+              {
+                "title": {
+                  "es": "Torta de chocolate",
+                  "en": "Chocolate cake"
+                },
+                "meta": {
+                  "es": "$22.000"
+                }
+              },
+              {
+                "title": {
+                  "es": "Torta tres leches",
+                  "en": "Tres leches cake"
+                },
+                "meta": {
+                  "es": "$20.000"
+                }
+              },
+              {
+                "title": {
+                  "es": "Caja de alfajores",
+                  "en": "Alfajores box"
+                },
+                "meta": {
+                  "es": "$9.500"
+                }
+              },
+              {
+                "title": {
+                  "es": "Galletas de avena",
+                  "en": "Oat cookies"
+                },
+                "meta": {
+                  "es": "$6.000"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "testimonios",
+      "sections": [
+        {
+          "key": "testimonios",
+          "content": {
+            "title": {
+              "es": "Lo que dicen",
+              "en": "What people say"
+            },
+            "items": [
+              {
+                "quote": {
+                  "es": "Rápidos, claros y muy atentos. Volvería a trabajar con ellos.",
+                  "en": "Fast, clear and very attentive. I would work with them again."
+                },
+                "author": {
+                  "es": "Carolina Pérez"
+                },
+                "role": {
+                  "es": "Cliente",
+                  "en": "Client"
+                }
+              },
+              {
+                "quote": {
+                  "es": "Superó lo que esperaba. Lo recomiendo a todos mis conocidos.",
+                  "en": "It exceeded my expectations. I recommend it to everyone I know."
+                },
+                "author": {
+                  "es": "Matías Rojas"
+                },
+                "role": {
+                  "es": "Cliente frecuente",
+                  "en": "Regular client"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { originOf, withCspExtra } from '../src/lib/http';
+import { frameOriginFor, originOf, withCspExtra } from '../src/lib/http';
 
 describe('CSP de las respuestas', () => {
   it('agrega frame-ancestors al CSP de Astro sin pisar sus hashes', () => {
@@ -13,4 +13,22 @@ describe('CSP de las respuestas', () => {
   });
   it('originOf da solo el origen y null si no es una URL', () => expect([originOf('https://cdn.x.com/uploads/media'), originOf('nada'), originOf(null)]).toEqual(['https://cdn.x.com', null, null]));
   it('sin CSP previo queda solo frame-ancestors', () => expect(withCspExtra(null)).toBe("frame-ancestors 'none'"));
+
+  describe('quien puede enmarcar una pagina', () => {
+    it('solo el panel puede enmarcar la vista previa de plantillas', () => {
+      expect(frameOriginFor('/preview/productos-regalos', true, 'http://localhost:5173')).toBe('http://localhost:5173');
+      expect(withCspExtra("img-src 'self'", null, 'http://localhost:5173')).toBe("img-src 'self'; frame-ancestors http://localhost:5173");
+    });
+
+    it('un sitio de cliente nunca se enmarca, ni con el panel configurado', () => {
+      expect(frameOriginFor('/', true, 'http://localhost:5173')).toBeNull();
+      expect(frameOriginFor('/productos', true, 'http://localhost:5173')).toBeNull();
+      expect(frameOriginFor('/preview', true, 'http://localhost:5173')).toBeNull();
+      expect(frameOriginFor('/previews/x', true, 'http://localhost:5173')).toBeNull();
+    });
+
+    it('sin SITES_PREVIEW (produccion) nada se enmarca', () => {
+      expect(frameOriginFor('/preview/productos-regalos', false, 'https://app.mitienda.com')).toBeNull();
+    });
+  });
 });

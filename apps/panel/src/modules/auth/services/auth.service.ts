@@ -6,6 +6,14 @@ export interface HumanCheck {
   siteKey: string | null;
 }
 
+/** Espejo de TwoFactorSetupResource del API. */
+export interface TwoFactorSetup {
+  secret: string;
+  otpauthUrl: string;
+  /** Codigo QR como data URL. */
+  qrCode: string;
+}
+
 const withToken = (token?: string): Record<string, string> => (token ? { 'x-turnstile-token': token } : {});
 
 /** Todas las llamadas de /api/auth que usa el panel. Las pantallas no arman rutas ni cabeceras. */
@@ -18,4 +26,9 @@ export const authService = {
   verifyEmail: (email: string, code: string) => api<LoginResponse>('/auth/verify-email', { method: 'POST', json: { email, code } }),
   resendCode: (email: string, humanToken?: string) => api<unknown>('/auth/resend-code', { method: 'POST', json: { email }, headers: withToken(humanToken) }),
   logout: () => api<void>('/auth/logout', { method: 'POST', json: {} }),
+  /** Verificacion en dos pasos (app de autenticacion). Activar: setup -> confirm con el primer codigo. */
+  twoFactorSetup: () => api<TwoFactorSetup>('/auth/2fa/setup', { method: 'POST', json: {} }),
+  twoFactorConfirm: (code: string) => api<{ backupCodes: string[]; accessToken: string }>('/auth/2fa/confirm', { method: 'POST', json: { code } }),
+  twoFactorDisable: (input: { password?: string; code: string }) => api<unknown>('/auth/2fa/disable', { method: 'POST', json: input }),
+  backupCodes: (input: { password?: string; code: string }) => api<{ backupCodes: string[] }>('/auth/2fa/backup-codes', { method: 'POST', json: input }),
 };

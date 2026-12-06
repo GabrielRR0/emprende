@@ -15,7 +15,7 @@ export interface TemplatePage {
 }
 
 /**
- * Manifiesto de una plantilla (`packages/templates/<categoria>/<id>/manifest.ts`). Es lo unico que el API sabe de una
+ * Manifiesto de una plantilla (`templates/<categoria>/<id>/manifest.ts`). Es lo unico que el API sabe de una
  * plantilla: lo carga `pnpm templates:sync` y con el valida el contenido que guarda cada sitio.
  */
 export interface TemplateManifest {

@@ -124,9 +124,9 @@ src/lib/api.ts           # único cliente HTTP
 src/config/env.ts        # único lector de import.meta.env
 ```
 
-**Sitios (`apps/sites`, Astro) y plantillas (`packages/templates/<categoria>/<id>/`)**: estructura fija por
+**Sitios (`apps/sites`, Astro) y plantillas (`templates/<categoria>/<id>/`)**: estructura fija por
 categoría, todo bilingüe (es principal, en segundo), una carpeta por sección, máximo 150 líneas por archivo y las
-primitivas obligatorias de `_ui`. Las reglas completas (y las de seguridad) están en PLAN.md, secciones
+primitivas obligatorias de `_compartido/ui`. Las reglas completas (y las de seguridad) están en PLAN.md, secciones
 «Convención estricta de plantillas por categoría», «Modularidad obligatoria» y «Seguridad de plantillas y sitios».
 
 ## 4. Variables de entorno
@@ -166,7 +166,7 @@ describeCase('auth', {
 - Prettier (`.prettierrc`): comillas simples, punto y coma, 100 columnas. `pnpm format`.
 - Código y nombres de archivos en inglés técnico o español sin tildes; textos para el usuario en español.
 - Imports: ver la regla de `@/` en la sección 2 (Backend).
-- Nombre de la plataforma: **nunca escrito a mano**. API: `config.app.name`. Panel: `brand.name` (`src/config/brand.ts`). Sitios: el distintivo lo pinta `_ui/PoweredBy`.
+- Nombre de la plataforma: **nunca escrito a mano**. API: `config.app.name`. Panel: `brand.name` (`src/config/brand.ts`). Sitios: el distintivo lo pinta `_compartido/ui/PoweredBy`.
 
 ## 8. Migraciones de base de datos
 

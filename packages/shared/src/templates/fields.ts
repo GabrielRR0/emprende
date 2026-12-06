@@ -4,7 +4,7 @@ import type { Locale } from '../i18n/locales';
  * Campos editables de una seccion, tal como los declara el manifiesto de la plantilla. El panel arma el formulario con
  * ellos y el API valida el contenido contra ellos (sectionContentProblems): nada que no este declarado se guarda.
  *   text      texto corto en es/en (max = caracteres)
- *   richtext  texto largo en es/en con markdown basico; solo _ui/RichText lo convierte (lista blanca)
+ *   richtext  texto largo en es/en con markdown basico; solo _compartido/ui/RichText lo convierte (lista blanca)
  *   url       https:, mailto: o tel: (javascript:, data: y similares se rechazan)
  *   image     id de una imagen subida por `media` (fase 3); nunca una URL externa
  *   color     #rrggbb

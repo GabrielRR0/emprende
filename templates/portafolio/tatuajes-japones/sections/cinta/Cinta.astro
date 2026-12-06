@@ -1,0 +1,22 @@
+---
+/** Seccion "cinta": franja de avisos que se desplaza (Reservas abiertas, Solo con cita...). Sin avisos no se pinta. */
+import { items, text, type SectionProps } from '../../../../_compartido/ui';
+
+type Props = SectionProps;
+const { content, ctx } = Astro.props;
+const lines = items(content.items).map((item) => text(item.text, ctx.locale)).filter(Boolean);
+---
+{lines.length > 0 && (
+  <div class="tpl-strip">
+    <ul class="tpl-strip__track">
+      {[0, 1].map(() => lines.map((line) => <li>◆ {line}</li>))}
+    </ul>
+  </div>
+)}
+
+<style>
+.tpl-strip{overflow:hidden;border-block:1px solid var(--tpl-line)}
+.tpl-strip__track{list-style:none;margin:0;padding:.85rem 0;display:flex;width:max-content;font:700 .78rem var(--brand-font);letter-spacing:.28em;text-transform:uppercase;color:var(--tpl-mut);animation:tpl-marquee 40s linear infinite}
+.tpl-strip__track li{padding-right:2.4rem;white-space:nowrap}
+@keyframes tpl-marquee{to{transform:translateX(-50%)}}
+</style>

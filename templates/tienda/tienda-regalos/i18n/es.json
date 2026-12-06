@@ -1,0 +1,24 @@
+{
+  "catalog": {
+    "title": "Catálogo"
+  },
+  "cart": {
+    "pageTitle": "Tu pedido"
+  },
+  "order": {
+    "title": "Seguimiento de tu pedido"
+  },
+  "item": {
+    "back": "← Volver al catálogo",
+    "consult": "Consultar"
+  },
+  "footer": {
+    "rights": "Todos los derechos reservados."
+  },
+  "hero": {
+    "cta": "Escribir"
+  },
+  "mode": {
+    "toggle": "Cambiar entre modo claro y oscuro"
+  }
+}

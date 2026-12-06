@@ -1,5 +1,5 @@
 /**
- * pnpm templates:sync — carga el catalogo de plantillas desde packages/templates/<categoria>/<id>/manifest.ts.
+ * pnpm templates:sync — carga el catalogo de plantillas desde templates/<categoria>/<id>/manifest.ts.
  * Corre en cada despliegue (despues de db:deploy) y en local. Todo o nada: si un manifiesto es invalido, no cambia nada.
  * Sin variables usa la base local de Docker; en produccion toma DATABASE_URL del entorno.
  */
@@ -16,7 +16,7 @@ process.env.JWT_ACCESS_SECRET ??= 'dev-access-secret-change-me-0123456789';
 process.env.JWT_REFRESH_SECRET ??= 'dev-refresh-secret-change-me-0123456789';
 process.env.ENCRYPTION_KEY ??= 'dev-encryption-key-change-me-0123456789abcdef';
 
-const TEMPLATES_ROOT = resolve(__dirname, '../../../packages/templates');
+const TEMPLATES_ROOT = resolve(__dirname, '../../../templates');
 
 async function main() {
   // Se importan despues de fijar el entorno: la configuracion se valida al cargar el modulo.

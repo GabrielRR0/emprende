@@ -1,0 +1,22 @@
+{
+  "hero": {
+    "cta": "Order now",
+    "art": "Illustration of a bouquet of flowers",
+    "polaroid1": "For you",
+    "polaroid2": "With love"
+  },
+  "cat": {
+    "more": "See collection"
+  },
+  "fotos": {
+    "cap1": "My family",
+    "cap2": "Our trip",
+    "cap3": "My pet"
+  },
+  "mode": {
+    "toggle": "Switch between light and dark mode"
+  },
+  "footer": {
+    "rights": "All rights reserved."
+  }
+}

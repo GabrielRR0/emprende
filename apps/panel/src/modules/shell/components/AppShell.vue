@@ -4,7 +4,7 @@ import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 import { brand } from '@/config/brand';
 import { setAccessToken } from '@/lib/api';
-import { applySession, authService, session } from '@/modules/auth';
+import { applySession, authService, isAdmin, session } from '@/modules/auth';
 import { AppearanceMenu } from '@/support/appearance';
 import NavIcon from '@/ui/NavIcon.vue';
 
@@ -12,7 +12,6 @@ const { t } = useI18n();
 const router = useRouter();
 const route = useRoute();
 
-const siteId = computed(() => (typeof route.params.siteId === 'string' ? route.params.siteId : null));
 const initials = computed(() =>
   (session.user?.name ?? '?')
     .split(/\s+/)
@@ -41,7 +40,8 @@ async function logout() {
       <RouterLink to="/" class="brand mb-4"><span class="brand-mark" aria-hidden="true"></span>{{ brand.name }}</RouterLink>
       <RouterLink to="/" class="nav-link" :aria-current="route.name === 'sites' ? 'page' : undefined"><NavIcon name="sites" />{{ t('shell.sites') }}</RouterLink>
       <RouterLink to="/sitios/nuevo" class="nav-link" :aria-current="route.name === 'site-new' ? 'page' : undefined"><NavIcon name="plus" />{{ t('shell.newSite') }}</RouterLink>
-      <RouterLink v-if="siteId" :to="`/sitios/${siteId}/ubicaciones`" class="nav-link" :aria-current="route.name === 'locations' ? 'page' : undefined"><NavIcon name="pin" />{{ t('shell.locations') }}</RouterLink>
+      <RouterLink to="/seguridad" class="nav-link" :aria-current="route.name === 'security' ? 'page' : undefined"><NavIcon name="plus" />{{ t('shell.security') }}</RouterLink>
+      <RouterLink v-if="isAdmin()" to="/admin" class="nav-link" :aria-current="String(route.name ?? '').startsWith('admin-') ? 'page' : undefined"><NavIcon name="sites" />{{ t('shell.admin') }}</RouterLink>
       <div class="mt-auto pt-6 grid gap-2">
         <div class="flex items-center gap-3 p-3 rounded-2xl" style="background: var(--fill)">
           <span class="avatar" aria-hidden="true">{{ initials }}</span>

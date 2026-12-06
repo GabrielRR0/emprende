@@ -5,7 +5,7 @@
 #   ./scripts/test.sh sites         -> apps/sites (rutas, host, render de plantillas)
 #   ./scripts/test.sh panel         -> panel del emprendedor (logica de las pantallas)
 #   ./scripts/test.sh store-kit     -> carrito e islas de la tienda
-#   ./scripts/test.sh templates     -> reglas de template:check y _ui
+#   ./scripts/test.sh templates     -> reglas de template:check y _compartido/ui
 #   ./scripts/test.sh module auth   -> solo un modulo de la API
 #   ./scripts/test.sh e2e           -> end-to-end de la API
 set -e

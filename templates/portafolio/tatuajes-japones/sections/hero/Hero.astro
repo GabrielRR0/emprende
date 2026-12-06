@@ -1,0 +1,33 @@
+---
+/** Seccion "hero": titular grande, botones, chips, marco con foto (o la escena del sol y las montañas), sello y texto vertical. */
+import { Button, Heading, Image, imageId, items, safeUrl, text, type SectionProps } from '../../../../_compartido/ui';
+import Scene from './Scene.astro';
+
+type Props = SectionProps;
+const { content, ctx, site } = Astro.props;
+const t = (value: unknown) => text(value, ctx.locale);
+const contact = ctx.nav.find((item) => item.key === 'contacto')?.href ?? null;
+const tags = items(content.tags).map((tag) => t(tag.text)).filter(Boolean);
+const second = t(content.cta2Label);
+const secondHref = safeUrl(content.cta2Url);
+const seal = t(content.seal).slice(0, 4);
+const vertical = t(content.vertical);
+---
+<header class="tpl-hero">
+  <div class="ui-container tpl-hero__inner">
+    <div class="tpl-hero__text">
+      {tags.length > 0 && <ul class="tpl-chips">{tags.map((tag) => <li>{tag}</li>)}</ul>}
+      <Heading level={1}>{t(content.title) || site.name}</Heading>
+      {t(content.subtitle) && <p class="tpl-hero__subtitle">{t(content.subtitle)}</p>}
+      <div class="tpl-hero__actions">
+        <Button href={safeUrl(content.ctaUrl) ?? contact}>{t(content.ctaLabel) || ctx.t('hero.cta')}</Button>
+        {second && secondHref && <Button href={secondHref} variant="secondary">{second}</Button>}
+      </div>
+    </div>
+    <div class="tpl-frame">
+      <div class="tpl-frame__art">{imageId(content.image) !== null ? <Image id={content.image} alt={site.name} ctx={ctx} ratio="3/4" eager /> : <Scene label={ctx.t('hero.art')} />}</div>
+      {seal && <p class="tpl-seal" aria-hidden="true">{seal}</p>}
+      {vertical && <p class="tpl-vertical" aria-hidden="true">{vertical}</p>}
+    </div>
+  </div>
+</header>

@@ -1,0 +1,35 @@
+---
+/** Seccion "hero": aviso, titular, botones, chips y una tarjeta grande con foto (o la escena ilustrada) con un aviso flotante. */
+import { Button, Heading, Image, imageId, items, safeUrl, text, type SectionProps } from '../../../../_compartido/ui';
+import Scene from './Scene.astro';
+
+type Props = SectionProps;
+const { content, ctx, site } = Astro.props;
+const t = (value: unknown) => text(value, ctx.locale);
+const contact = ctx.nav.find((item) => item.key === 'contacto')?.href ?? null;
+const tags = items(content.tags).map((tag) => t(tag.text)).filter(Boolean);
+const second = t(content.cta2Label);
+const secondHref = safeUrl(content.cta2Url);
+---
+<header class="tpl-hero">
+  <div class="ui-container tpl-hero__inner">
+    <div class="tpl-hero__text">
+      {t(content.badge) && <p class="tpl-pill">{t(content.badge)}</p>}
+      <Heading level={1}>{t(content.title) || site.name}</Heading>
+      {t(content.subtitle) && <p class="tpl-hero__subtitle">{t(content.subtitle)}</p>}
+      <div class="tpl-hero__actions">
+        <Button href={safeUrl(content.ctaUrl) ?? contact}>{t(content.ctaLabel) || ctx.t('hero.cta')}</Button>
+        {second && secondHref && <Button href={secondHref} variant="secondary">{second}</Button>}
+      </div>
+      {tags.length > 0 && <ul class="tpl-chips">{tags.map((tag) => <li>{tag}</li>)}</ul>}
+    </div>
+    <div class="tpl-hero__media">
+      <div class="tpl-media">{imageId(content.image) !== null ? <Image id={content.image} alt={site.name} ctx={ctx} ratio="3/4" eager /> : <Scene label={ctx.t('hero.art')} />}</div>
+      {t(content.chip) && <p class="tpl-float">{t(content.chip)}</p>}
+    </div>
+  </div>
+</header>
+
+<style>
+@keyframes tpl-float{50%{translate:0 -10px}}
+</style>

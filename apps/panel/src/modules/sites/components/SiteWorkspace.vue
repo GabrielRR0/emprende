@@ -1,0 +1,68 @@
+<script setup lang="ts">
+import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { useRoute } from 'vue-router';
+import { errorMessage } from '@/support/i18n';
+import { sitesService, type Site } from '../services/sites.service';
+
+/**
+ * Un solo lugar para administrar un sitio: su nombre y estado arriba y, debajo, las pestanas (textos, plantilla, sedes).
+ * La respuesta de una carga vieja no pisa a la nueva si se cambia de sitio.
+ */
+const { t } = useI18n();
+const route = useRoute();
+const site = ref<Site | null>(null);
+const error = ref('');
+let sequence = 0;
+let alive = true;
+
+async function load(siteId: string) {
+  const mine = ++sequence;
+  site.value = null;
+  error.value = '';
+  try {
+    const found = await sitesService.get(siteId);
+    if (alive && mine === sequence) site.value = found;
+  } catch (e) {
+    if (alive && mine === sequence) error.value = errorMessage(e);
+  }
+}
+const idOf = () => String(route.params.siteId);
+onMounted(() => load(idOf()));
+watch(() => route.params.siteId, (next) => typeof next === 'string' && load(next));
+onBeforeUnmount(() => {
+  alive = false;
+});
+const tabs = [
+  { to: 'content', label: 'workspace.content' },
+  { to: 'products', label: 'workspace.products' },
+  { to: 'orders', label: 'workspace.orders' },
+  { to: 'clients', label: 'workspace.clients' },
+  { to: 'template', label: 'workspace.template' },
+  { to: 'locations', label: 'workspace.locations' },
+  { to: 'payments', label: 'workspace.payments' },
+  { to: 'plan', label: 'workspace.plan' },
+  { to: 'settings', label: 'workspace.settings' },
+] as const;
+</script>
+
+<template>
+  <section class="grid gap-5">
+    <header class="flex flex-wrap items-center justify-between gap-3">
+      <div class="grid gap-1">
+        <RouterLink to="/" class="hint">← {{ t('shell.sites') }}</RouterLink>
+        <div class="flex items-center gap-3 flex-wrap">
+          <h1 class="text-2xl font-extrabold">{{ site?.name ?? '…' }}</h1>
+          <span v-if="site" class="chip" :class="site.suspended ? '' : site.status === 'PUBLISHED' ? 'chip-ok' : ''">● {{ site.suspended ? t('sites.suspended') : site.status === 'PUBLISHED' ? t('sites.published') : t('sites.draft') }}</span>
+        </div>
+        <span v-if="site" class="hint">{{ site.url.replace(/^https?:\/\//, '') }}</span>
+      </div>
+      <a v-if="site && site.status === 'PUBLISHED' && !site.suspended" class="btn btn-quiet" :href="site.url" target="_blank" rel="noopener noreferrer">{{ t('sites.open') }} ↗</a>
+    </header>
+    <p v-if="error" class="alert" role="alert">{{ error }} <button class="btn btn-quiet !py-1" type="button" @click="load(idOf())">{{ t('common.retry') }}</button></p>
+    <nav class="flex gap-1 p-1.5 rounded-2xl self-start flex-wrap" style="background: var(--fill)" :aria-label="t('workspace.label')">
+      <RouterLink v-for="tab in tabs" :key="tab.to" :to="{ name: tab.to, params: { siteId: idOf() } }" class="ws-tab" active-class="on">{{ t(tab.label) }}</RouterLink>
+    </nav>
+    <RouterView />
+  </section>
+</template>

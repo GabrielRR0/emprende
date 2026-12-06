@@ -57,7 +57,7 @@ docker/, docker-compose.yml, eslint.config.mjs, eslint-rules/, scripts/, docs/, 
    - `mitienda.com` → landing;
    - `/s/:slug` → 301 al subdominio.
 2. Pide `GET /api/public/sites/:host` (respuesta `SiteData`: plantilla, tema, secciones, N productos destacados). El endpoint tiene caché en el API (`@HttpCache`, Redis).
-3. Renderiza la plantilla elegida desde el registro (`import.meta.glob` de `packages/templates/*/manifest.ts`). Sin JS por defecto: solo HTML y CSS.
+3. Renderiza la plantilla elegida desde el registro (`import.meta.glob` de `templates/*/manifest.ts`). Sin JS por defecto: solo HTML y CSS.
 4. Responde con `Cache-Control: s-maxage=300, stale-while-revalidate=86400`. El CDN de Vercel guarda por host. Al publicar cambios se sube `site.version` y el caché se renueva solo.
 5. SEO por host:
    - `sitemap.xml` y `robots.txt` dinámicos;
@@ -69,7 +69,7 @@ docker/, docker-compose.yml, eslint.config.mjs, eslint-rules/, scripts/, docs/, 
 
 ### Plantillas (lo que hacen los devs frontend)
 - (La estructura exacta y las reglas por categoría están en la sección siguiente.)
-- `packages/templates/<categoria>/<id>/manifest.ts` define, validado con zod en CI:
+- `templates/<categoria>/<id>/manifest.ts` define, validado con zod en CI:
   - `id`, `nombre`, `kind: 'site'`;
   - páginas que ofrece (`home`, `about`, `servicios`, `contacto`, `portafolio`…);
   - secciones con sus campos editables (texto, imagen, lista, color);
@@ -77,7 +77,7 @@ docker/, docker-compose.yml, eslint.config.mjs, eslint-rules/, scripts/, docs/, 
   - `preview.webp` y `fixtures` de ejemplo.
 - Los componentes `.astro` reciben solo `SiteData` de `@app/shared`. No llaman al API ni leen env.
 - El dev agrega una plantilla así:
-  1. Copia `packages/templates/_base/`.
+  1. Copia `templates/_compartido/base/`.
   2. Prueba con `pnpm template:dev <id>`, que renderiza con sus fixtures.
   3. Abre el PR.
   4. CI corre `template:check` (manifiesto, build, peso máximo de JS/CSS y que no importe nada prohibido).
@@ -99,7 +99,7 @@ docker/, docker-compose.yml, eslint.config.mjs, eslint-rules/, scripts/, docs/, 
 ### Convención estricta de plantillas por categoría
 Todas las plantillas siguen la misma estructura fija y CI rechaza cualquier desviación:
 ```
-packages/templates/<categoria>/<id>/
+templates/<categoria>/<id>/
   manifest.ts          id, categoria, nombre {es,en}, minPlan, paginas, secciones
   pages/               un .astro por pagina que la categoria exige (home.astro, about.astro, ...); solo compone secciones
   sections/<Seccion>/  una carpeta por seccion declarada en el manifiesto (detalle en "Modularidad obligatoria")
@@ -114,7 +114,7 @@ packages/templates/<categoria>/<id>/
                        textos por props desde t(), y entran en el presupuesto de JS de la plantilla
   preview.webp, fixtures/es.json, fixtures/en.json, README.md
 ```
-- **Categorías** (`packages/templates/_categories/<categoria>.ts`). Cada una define su contrato:
+- **Categorías** (`templates/_categories/<categoria>.ts`). Cada una define su contrato:
   - páginas obligatorias y opcionales;
   - secciones obligatorias;
   - qué datos de `SiteData` usa.
@@ -134,7 +134,7 @@ packages/templates/<categoria>/<id>/
 
 ### Modularidad obligatoria (una plantilla nunca es un archivo grande)
 ```
-packages/templates/<categoria>/<id>/
+templates/<categoria>/<id>/
   pages/home.astro                 solo compone secciones (sin markup propio, ~30 lineas)
   sections/<Seccion>/              una carpeta por seccion
     <Seccion>.astro                arma la seccion con sus componentes
@@ -143,31 +143,31 @@ packages/templates/<categoria>/<id>/
     <seccion>.css                  estilos de la seccion con prefijo .tpl-<id>-<seccion>
     index.ts                       unico punto de entrada de la seccion
   layout/{Layout.astro, Header/, Footer/}
-packages/templates/_ui/            primitivas compartidas OBLIGATORIAS: Image, Link, Button, Price, Heading,
+templates/_compartido/ui/            primitivas compartidas OBLIGATORIAS: Image, Link, Button, Price, Heading,
                                    RichText, Icon, LanguageSwitch, WhatsAppButton, MapEmbed (map-kit diferido)
 ```
 - **Topes de tamaño:** `.astro`/`.vue` de máximo 150 líneas, y `pages/*` solo compone (lint `max-lines` por glob).
-- **Fronteras:** cada sección se importa solo por su `index.ts`, con la misma regla `local/no-internal-imports` del API. Una sección no importa a otra: comparten solo lo que está en `_ui`.
-- **Primitivas obligatorias:** enlaces, imágenes, precios y texto enriquecido pasan siempre por `_ui`, y lint prohíbe usar `<img>`, `<a href={...}>` o `set:html` directo. Así toda la seguridad y el rendimiento viven en un solo lugar.
+- **Fronteras:** cada sección se importa solo por su `index.ts`, con la misma regla `local/no-internal-imports` del API. Una sección no importa a otra: comparten solo lo que está en `_compartido/ui`.
+- **Primitivas obligatorias:** enlaces, imágenes, precios y texto enriquecido pasan siempre por `_compartido/ui`, y lint prohíbe usar `<img>`, `<a href={...}>` o `set:html` directo. Así toda la seguridad y el rendimiento viven en un solo lugar.
 
 ### Seguridad de plantillas y sitios
 Las plantillas son código que suben otros devs, y el contenido lo escribe cada cliente. Las dos cosas se tratan como no confiables.
 
 **Al subir una plantilla (CI + revisión)**
-- **Revisión obligatoria:** `CODEOWNERS` exige que un mantenedor apruebe todo PR que toque `packages/templates/**`. Los PR desde forks corren CI sin secretos.
-- **Imports permitidos solo de:** `astro`, `vue`, `@app/shared` (tipos), `_ui`, `_i18n`, `store-kit` y archivos de la misma sección.
+- **Revisión obligatoria:** `CODEOWNERS` exige que un mantenedor apruebe todo PR que toque `templates/**`. Los PR desde forks corren CI sin secretos.
+- **Imports permitidos solo de:** `astro`, `vue`, `@app/shared` (tipos), `_compartido/ui`, `_compartido/textos`, `store-kit` y archivos de la misma sección.
   - Ninguna plantilla tiene `package.json` propio ni agrega dependencias.
 - **Lint lo prohíbe todo esto:**
   - `set:html`, `v-html`, `innerHTML`, `eval`, `new Function`;
-  - `<script is:inline>`, scripts o estilos de URLs externas, `<iframe>` (salvo `MapEmbed` de `_ui`);
+  - `<script is:inline>`, scripts o estilos de URLs externas, `<iframe>` (salvo `MapEmbed` de `_compartido/ui`);
   - `fetch`, `XMLHttpRequest`, `WebSocket`;
   - `import.meta.env`, `process.env`, `localStorage` fuera de `store-kit`;
   - URLs absolutas escritas a mano.
 - **Revisión del build:** `template:check` revisa el HTML generado con los fixtures y falla si aparece un `<script>` no esperado, un handler `on*=` o un dominio externo.
 
 **Al mostrar contenido del cliente**
-- **Escape:** Astro escapa por defecto y `set:html` está prohibido. El texto enriquecido se guarda estructurado (subconjunto de markdown) y solo `_ui/RichText` lo convierte, con lista blanca de etiquetas.
-- **URLs:** las valida el API (DTO) y otra vez `_ui/Link`. Solo `https:`, `mailto:`, `tel:` y `wa.me`; se rechazan `javascript:`, `data:` y similares. Los enlaces externos llevan `rel="noopener noreferrer nofollow ugc"`.
+- **Escape:** Astro escapa por defecto y `set:html` está prohibido. El texto enriquecido se guarda estructurado (subconjunto de markdown) y solo `_compartido/ui/RichText` lo convierte, con lista blanca de etiquetas.
+- **URLs:** las valida el API (DTO) y otra vez `_compartido/ui/Link`. Solo `https:`, `mailto:`, `tel:` y `wa.me`; se rechazan `javascript:`, `data:` y similares. Los enlaces externos llevan `rel="noopener noreferrer nofollow ugc"`.
 - **Imágenes:**
   - solo de nuestro Storage;
   - `media` vuelve a codificar con sharp (quita EXIF y scripts);
@@ -187,7 +187,7 @@ Las plantillas son código que suben otros devs, y el contenido lo escribe cada 
 ### Bilingüe (español principal, inglés segundo)
 - **Rutas:** `/` en español y `/en/...` en inglés (estrategia `prefix_except_default`, `i18n` nativo de Astro).
 - **SEO:** `hreflang` es/en/x-default en cada página, `<html lang>` correcto y sitemap con las dos versiones.
-- **Textos de la plantilla:** salen de `i18n/{es,en}.json` de la plantilla, más un diccionario común en `packages/templates/_i18n/` con textos genéricos («Agregar al carrito», «Contáctanos»…). Si falta una clave en inglés, se usa la del español.
+- **Textos de la plantilla:** salen de `i18n/{es,en}.json` de la plantilla, más un diccionario común en `templates/_compartido/textos/` con textos genéricos («Agregar al carrito», «Contáctanos»…). Si falta una clave en inglés, se usa la del español.
 - **Contenido del cliente:**
   - cada campo de texto se guarda como `{ es, en? }` (JSON en las secciones; columnas `name_es`/`name_en` o JSON en productos);
   - el español es obligatorio y el inglés opcional;
@@ -201,7 +201,7 @@ Las plantillas son código que suben otros devs, y el contenido lo escribe cada 
 - Islas Vue: `ProductFilters`, `ProductGrid` (paginada contra el API), `CartDrawer` y `Checkout`.
 - Las respuestas tardías se descartan con `AbortController` + número de secuencia, como en map-kit.
 - El checkout sigue el flujo de «Pagos por reporte» (sección siguiente).
-- En todo producto, servicio y carrito hay además un botón **WhatsApp** (`_ui/WhatsAppButton`). Arma el mensaje con lo elegido: producto/servicio, variante, cantidad, precio, total, idioma y enlace al producto.
+- En todo producto, servicio y carrito hay además un botón **WhatsApp** (`_compartido/ui/WhatsAppButton`). Arma el mensaje con lo elegido: producto/servicio, variante, cantidad, precio, total, idioma y enlace al producto.
 - El pago en línea queda para después, detrás de una interfaz `PaymentProvider`. El modelo `payments` ya lo admite.
 
 ### Pagos por reporte (para todo: pedidos de compradores y, al terminar la beta, planes de la plataforma)
@@ -275,7 +275,7 @@ Por ahora no hay pasarela: quien paga envía un **reporte de pago** y quien cobr
 - Las claves desconocidas se rechazan.
 
 **Distintivo de la plataforma**
-- Un enlace mínimo al final del footer («hecho con mitienda», texto pequeño y de bajo contraste). Lo pinta `_ui/PoweredBy`, así ninguna plantilla lo maneja.
+- Un enlace mínimo al final del footer («hecho con mitienda», texto pequeño y de bajo contraste). Lo pinta `_compartido/ui/PoweredBy`, así ninguna plantilla lo maneja.
 - Los planes de pago pueden ocultarlo (`limits.hideBadge`).
 
 **Cómo se aplican los límites**
@@ -288,7 +288,7 @@ Por ahora no hay pasarela: quien paga envía un **reporte de pago** y quien cobr
 - **Sedes («dónde estamos»):**
   - un sitio puede tener varias (`site_locations`: nombre `{es,en}`, dirección, `lat`/`lng`, horario, teléfono);
   - en el panel se marcan con `MapKitPicker`;
-  - en el sitio se muestran todas con `MapKitView` (clusters, popup con «Cómo llegar»), cargado de forma diferida con `_ui/MapEmbed`;
+  - en el sitio se muestran todas con `MapKitView` (clusters, popup con «Cómo llegar»), cargado de forma diferida con `_compartido/ui/MapEmbed`;
   - también salen en el JSON-LD `LocalBusiness`.
 - **Zonas de entrega («dónde entregamos»):**
   - varias por sitio (`delivery_zones`: nombre, centro + radio en km, costo de envío, tiempo estimado, activa);
@@ -386,7 +386,7 @@ Desde la raíz, documentados en `README.md` y en `docs/COMANDOS.md`:
 | `pnpm dev` / `dev:db` / `dev:api` / `dev:panel` / `dev:sites` | levanta todo o una parte con Docker (como proyectoAlquiler) |
 | `pnpm templates` | galería local de todas las plantillas con sus fixtures, en es/en, filtrable por categoría |
 | `pnpm template:dev <id>` | abre una plantilla con recarga en vivo y fixtures; `--lang en`, `--fixture <nombre>` |
-| `pnpm template:new <categoria> <id>` | crea la carpeta de una plantilla nueva desde `_base` con la estructura obligatoria |
+| `pnpm template:new <categoria> <id>` | crea la carpeta de una plantilla nueva desde `_compartido/base` con la estructura obligatoria |
 | `pnpm template:check [id]` | valida una o todas (estructura, seguridad, i18n, peso, build) |
 | `pnpm test` | todos los tests (api, panel, sites, plantillas, map-kit) |
 | `pnpm test:api` / `test:panel` / `test:sites` / `test:templates` / `test:map-kit` | una parte |
@@ -450,7 +450,7 @@ Los comandos cortos en Windows también existen como `scripts/*.ps1`, igual que 
   - un archivo de 400 líneas;
   - una sección que importa a otra.
 - Pruebas de contenido malicioso:
-  - un enlace `javascript:alert(1)` se rechaza en el API y `_ui/Link` no lo muestra;
+  - un enlace `javascript:alert(1)` se rechaza en el API y `_compartido/ui/Link` no lo muestra;
   - `<script>` en un texto sale escapado;
   - un SVG o un archivo disfrazado de imagen se rechaza en `media`;
   - el sitio A no puede ver pedidos ni productos del sitio B;

@@ -1,0 +1,34 @@
+---
+/** Seccion "categorias": hasta 4 tarjetas grandes que llevan a la tienda o a una pagina. */
+import { Icon, Link, Section, items, safeUrl, text, type SectionProps } from '../../../../_compartido/ui';
+
+type Props = SectionProps;
+const { content, ctx } = Astro.props;
+const t = (value: unknown) => text(value, ctx.locale);
+const shop = ctx.nav.find((item) => item.key === 'destacados')?.href ?? ctx.nav.find((item) => item.key === 'contacto')?.href ?? null;
+const cards = items(content.items).map((item) => ({ title: t(item.title), text: t(item.text), href: safeUrl(item.url) ?? shop })).filter((card) => card.title !== '');
+---
+{cards.length > 0 && (
+  <Section id="categorias" title={t(content.title)} tone="plain">
+    {t(content.eyebrow) && <p class="tpl-eyebrow">{t(content.eyebrow)}</p>}
+    <ul class="tpl-cats">
+      {cards.map((card, index) => (
+        <li class="tpl-cat">
+          <h3 class="tpl-cat__title">{card.title}</h3>
+          {card.text && <p class="tpl-cat__text">{card.text}</p>}
+          {card.href && <Link href={card.href} class="tpl-cat__link">{ctx.t('cat.more')} <Icon name="arrow" size={16} /></Link>}
+        </li>
+      ))}
+    </ul>
+  </Section>
+)}
+
+<style>
+  .tpl-cats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.5rem; }
+  .tpl-cat { position: relative; display: grid; gap: 0.6rem; align-content: start; padding: 4.5rem 1.75rem 1.75rem; border-radius: 2rem; background: var(--tpl-surf); border: 1px solid var(--tpl-line); transition: transform 0.4s; }
+  .tpl-cat::before { content: ''; position: absolute; left: 1.75rem; top: 1.5rem; width: 2.4rem; height: 2.4rem; border-radius: 0.9rem; background: linear-gradient(135deg, var(--brand-primary), var(--tpl-soft2)); }
+  .tpl-cat:hover { transform: translateY(-6px); }
+  .tpl-cat__title { margin: 0; font-family: var(--tpl-heading-font); font-size: 1.4rem; }
+  .tpl-cat__text { margin: 0; color: var(--tpl-mut); line-height: 1.55; }
+  .tpl-cat :global(.tpl-cat__link) { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.75rem; color: var(--tpl-brand-t); font-weight: 700; text-decoration: none; }
+</style>

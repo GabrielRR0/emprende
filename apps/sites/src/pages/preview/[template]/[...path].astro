@@ -9,6 +9,7 @@ import { sitesEnv } from '../../../config/env';
 import { CACHE } from '../../../lib/http';
 import { renderContext, resolveView } from '../../../lib/render-context';
 import { DEMO_ITEM } from '../../../lib/store-demo';
+import { previewBrand } from '../../../lib/preview-brand';
 import { requestTarget } from '../../../lib/request-target';
 
 const env = sitesEnv();
@@ -17,7 +18,10 @@ const enabled = env.preview && requestTarget(env.sitesBaseUrl, Astro.request.hea
 const id = Astro.params.template ?? '';
 const template = enabled ? getTemplate(id) : null;
 const fixture = Astro.url.searchParams.get('fixture') ?? 'demo';
-const site = template ? demoSite(template, fixture) : null;
+const demo = template ? demoSite(template, fixture) : null;
+// El panel puede pedir el color de marca del sitio (?brand=#rrggbb) para ver la plantilla como quedara.
+const brand = previewBrand(Astro.url.searchParams.get('brand'));
+const site = demo && brand ? { ...demo, theme: { ...demo.theme, primary: brand } } : demo;
 const basePath = `/preview/${id}`;
 const found = site ? resolveView(site, Astro.url.pathname.slice(basePath.length) || '/') : null;
 const Page = found && template ? template.pages[found.page.key] : null;

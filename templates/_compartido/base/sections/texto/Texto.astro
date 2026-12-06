@@ -1,0 +1,9 @@
+---
+/** Seccion "texto": titulo, texto enriquecido y foto. Punto de partida: reemplazala por las secciones de tu plantilla. */
+import { TextImageBlock, text, type SectionProps } from '../../../../_compartido/ui';
+
+type Props = SectionProps;
+const { content, ctx } = Astro.props;
+const t = (value: unknown) => text(value, ctx.locale);
+---
+<TextImageBlock id="texto" title={t(content.title)} body={t(content.body)} image={content.image} ctx={ctx} />

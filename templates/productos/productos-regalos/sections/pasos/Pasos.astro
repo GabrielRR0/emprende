@@ -1,0 +1,24 @@
+---
+/** Seccion "pasos": como pedir, en hasta 4 pasos numerados. */
+import { Section, items, text, type SectionProps } from '../../../../_compartido/ui';
+
+type Props = SectionProps;
+const { content, ctx } = Astro.props;
+const t = (value: unknown) => text(value, ctx.locale);
+const steps = items(content.items).map((item) => ({ title: t(item.title), text: t(item.text) })).filter((step) => step.title !== '');
+---
+{steps.length > 0 && (
+  <Section id="pasos" title={t(content.title)} tone="plain">
+    <ol class="tpl-steps">
+      {steps.map((step) => <li class="tpl-step"><h3 class="tpl-step__title">{step.title}</h3>{step.text && <p class="tpl-step__text">{step.text}</p>}</li>)}
+    </ol>
+  </Section>
+)}
+
+<style>
+  .tpl-steps { list-style: none; counter-reset: paso; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 2rem; }
+  .tpl-step { counter-increment: paso; display: grid; gap: 0.5rem; align-content: start; }
+  .tpl-step::before { content: counter(paso); font-family: var(--tpl-heading-font); font-size: 3.5rem; font-weight: 700; line-height: 1; color: var(--tpl-brand-t); }
+  .tpl-step__title { margin: 0; font-size: 1.2rem; }
+  .tpl-step__text { margin: 0; color: var(--tpl-mut); line-height: 1.55; }
+</style>

@@ -1,0 +1,12 @@
+{
+  "hero": {
+    "cta": "Contáctanos",
+    "art": "Forma decorativa con los colores de tu marca"
+  },
+  "footer": {
+    "rights": "Todos los derechos reservados."
+  },
+  "mode": {
+    "toggle": "Cambiar entre modo claro y oscuro"
+  }
+}

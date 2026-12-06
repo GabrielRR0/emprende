@@ -1,0 +1,48 @@
+---
+/** Seccion "hero": titular grande con palabra resaltada en el color de la marca, dos botones, cifras y foto (o forma de marca). */
+import { Button, Heading, Image, imageId, items, safeUrl, text, type SectionProps } from '../../../../_compartido/ui';
+
+type Props = SectionProps;
+const { content, ctx, site } = Astro.props;
+const t = (value: unknown) => text(value, ctx.locale);
+const contact = ctx.nav.find((item) => item.key === 'contacto')?.href ?? null;
+const stats = items(content.stats).map((stat) => ({ value: t(stat.value), label: t(stat.label) })).filter((stat) => stat.value !== '');
+const second = t(content.cta2Label);
+const secondHref = safeUrl(content.cta2Url);
+---
+<header class="tpl-hero">
+  <div class="ui-container tpl-hero__inner">
+    <div class="tpl-hero__text">
+      {t(content.eyebrow) && <p class="tpl-eyebrow">{t(content.eyebrow)}</p>}
+      <Heading level={1}>{t(content.title) || site.name}</Heading>
+      {t(content.subtitle) && <p class="tpl-hero__subtitle">{t(content.subtitle)}</p>}
+      <div class="tpl-hero__actions">
+        <Button href={safeUrl(content.ctaUrl) ?? contact}>{t(content.ctaLabel) || ctx.t('hero.cta')}</Button>
+        {second && secondHref && <Button href={secondHref} variant="secondary">{second}</Button>}
+      </div>
+    </div>
+    <div class="tpl-hero__media">
+      {imageId(content.image) !== null ? <Image id={content.image} alt={site.name} ctx={ctx} ratio="4/3" eager /> : <div class="tpl-hero__shape" role="img" aria-label={ctx.t('hero.art')}></div>}
+    </div>
+  </div>
+  {stats.length > 0 && (
+    <ul class="ui-container tpl-stats">
+      {stats.map((stat) => <li><strong>{stat.value}</strong><span>{stat.label}</span></li>)}
+    </ul>
+  )}
+</header>
+
+<style>
+  .tpl-hero { padding: 3rem 0 2rem; }
+  .tpl-hero__inner { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 3rem; align-items: center; }
+  .tpl-hero__text { display: grid; gap: 1.25rem; justify-items: start; }
+  .tpl-hero__text :global(.ui-heading) { margin: 0; font-size: clamp(2.5rem, 6.5vw, 4.6rem); line-height: 1; letter-spacing: -0.04em; }
+  .tpl-hero__subtitle { margin: 0; font-size: 1.2rem; line-height: 1.6; max-width: 34rem; color: var(--tpl-mut); }
+  .tpl-hero__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .tpl-hero__media :global(.ui-image) { border-radius: 2rem; aspect-ratio: 4 / 3; box-shadow: 1.2rem 1.2rem 0 var(--tpl-soft2); }
+  .tpl-hero__shape { aspect-ratio: 4 / 3; border-radius: 2rem; background: radial-gradient(circle at 70% 30%, var(--brand-primary) 0 22%, transparent 23%), repeating-linear-gradient(135deg, var(--tpl-soft) 0 0.9rem, var(--tpl-soft2) 0.9rem 1.8rem); box-shadow: 1.2rem 1.2rem 0 var(--tpl-soft2); }
+  .tpl-stats { list-style: none; margin: 3rem auto 0; padding: 1.5rem 0 0; border-top: 1px solid var(--tpl-line); display: flex; flex-wrap: wrap; gap: 1.5rem 4rem; }
+  .tpl-stats li { display: grid; gap: 0.15rem; }
+  .tpl-stats strong { font-size: 2.4rem; letter-spacing: -0.03em; color: var(--tpl-brand-t); line-height: 1; }
+  .tpl-stats span { color: var(--tpl-mut); font-size: 0.95rem; }
+</style>

@@ -23,3 +23,5 @@ export function bootSession(): Promise<void> {
 }
 
 export const isAuthed = () => session.status === 'authed';
+/** El rol ADMIN solo adelanta pantallas en el panel; cada ruta de admin del API vuelve a exigirlo (con 2FA). */
+export const isAdmin = () => session.status === 'authed' && !!session.user?.roles.includes('ADMIN');

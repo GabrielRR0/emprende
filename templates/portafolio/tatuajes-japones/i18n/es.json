@@ -1,0 +1,12 @@
+{
+  "hero": {
+    "cta": "Reservar",
+    "art": "Ilustración de un sol rojo sobre montañas y olas"
+  },
+  "mode": {
+    "toggle": "Cambiar entre modo claro y oscuro"
+  },
+  "footer": {
+    "rights": "Todos los derechos reservados."
+  }
+}

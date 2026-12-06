@@ -48,8 +48,7 @@ async function remove(kind: 'place' | 'zone', id: string) {
 <template>
   <section class="grid gap-6">
     <header class="grid gap-1">
-      <RouterLink to="/" class="hint">← {{ t('shell.sites') }}</RouterLink>
-      <h1 class="text-2xl font-extrabold">{{ t('locations.title') }}<span v-if="site"> · {{ site.name }}</span></h1>
+      <h2 class="text-xl font-bold">{{ t('locations.title') }}</h2>
     </header>
     <p v-if="siteError || error" class="alert" role="alert">{{ siteError || error }} <button class="btn btn-quiet !py-1" type="button" @click="data.load()">{{ t('common.retry') }}</button></p>
     <p v-if="loading" class="hint" role="status">{{ t('common.loading') }}</p>

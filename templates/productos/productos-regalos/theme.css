@@ -1,0 +1,32 @@
+/* Claro u oscuro con light-dark(); todo sale de --brand-primary. */
+.tpl-productos-regalos {
+  color-scheme: light dark;
+  --tpl-bg: light-dark(color-mix(in srgb, var(--brand-primary) 6%, #fff), color-mix(in srgb, var(--brand-primary) 20%, #0d0b0c));
+  --tpl-surf: light-dark(#fff, color-mix(in srgb, var(--brand-primary) 24%, #1b1719));
+  --tpl-ink: light-dark(#241b20, #fbf3f6);
+  --tpl-mut: light-dark(#5c4d56, #d8c9d0);
+  --tpl-line: light-dark(color-mix(in srgb, var(--brand-primary) 24%, transparent), color-mix(in srgb, var(--brand-primary) 40%, transparent));
+  --tpl-soft: light-dark(color-mix(in srgb, var(--brand-primary) 16%, #fff), color-mix(in srgb, var(--brand-primary) 40%, #1b1719));
+  --tpl-soft2: light-dark(color-mix(in srgb, var(--brand-primary) 28%, #fff), color-mix(in srgb, var(--brand-primary) 52%, #1b1719));
+  --tpl-brand-t: light-dark(var(--brand-ink), var(--brand-ink-dark));
+  --tpl-heading-font: ui-serif, Georgia, Cambria, 'Times New Roman', serif;
+  --tpl-heading-weight: 700;
+  --tpl-radius: 1.75rem;
+  --tpl-section-space: 3.5rem;
+  --tpl-soft-bg: var(--tpl-soft);
+  --tpl-card-bg: var(--tpl-surf);
+  --tpl-card-border: 1px solid var(--tpl-line);
+  font-family: var(--brand-font);
+  color: var(--tpl-ink);
+  background: radial-gradient(60rem 32rem at 4% -6%, color-mix(in srgb, var(--brand-primary) 24%, transparent), transparent 70%), radial-gradient(50rem 30rem at 100% 30%, color-mix(in srgb, var(--brand-primary) 14%, transparent), transparent 70%), var(--tpl-bg);
+}
+@media (prefers-color-scheme: dark) { .tpl-productos-regalos:has(.tpl-mode:checked) { color-scheme: light; } }
+@media not (prefers-color-scheme: dark) { .tpl-productos-regalos:has(.tpl-mode:checked) { color-scheme: dark; } }
+@media (prefers-reduced-motion: reduce) { .tpl-productos-regalos * { animation: none !important; transition: none !important; } }
+.tpl-productos-regalos .ui-card { color: var(--tpl-ink); }
+.tpl-productos-regalos .ui-quote { background: var(--tpl-surf); color: var(--tpl-ink); }
+.tpl-productos-regalos .ui-section:not(.ui-section--brand) .ui-section__intro { color: var(--tpl-mut); opacity: 1; }
+.tpl-productos-regalos a:not(.ui-button) { color: var(--tpl-brand-t); }
+.tpl-productos-regalos .tpl-eyebrow { margin: 0 0 0.25rem; color: var(--tpl-brand-t); font-weight: 700; font-style: italic; font-family: var(--tpl-heading-font); }
+.tpl-productos-regalos .ui-card__meta { color: var(--tpl-brand-t); opacity: 1; font-weight: 700; }
+.tpl-productos-regalos .ui-section--brand .ui-button { border-color: currentColor; }

@@ -1,0 +1,16 @@
+---
+/** Seccion "pasos": como reservar, hasta 4 pasos numerados (el numero lo dibuja el CSS). */
+import { Section, items, text, type SectionProps } from '../../../../_compartido/ui';
+
+type Props = SectionProps;
+const { content, ctx } = Astro.props;
+const t = (value: unknown) => text(value, ctx.locale);
+const steps = items(content.items).map((item) => ({ title: t(item.title), text: t(item.text) })).filter((step) => step.title !== '');
+---
+{steps.length > 0 && (
+  <Section id="pasos" title={t(content.title)}>
+    <ol class="tpl-steps">
+      {steps.map((step) => <li class="tpl-step"><h3 class="tpl-step__title">{step.title}</h3>{step.text && <p class="tpl-step__text">{step.text}</p>}</li>)}
+    </ol>
+  </Section>
+)}

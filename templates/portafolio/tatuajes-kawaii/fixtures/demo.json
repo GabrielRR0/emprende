@@ -1,0 +1,363 @@
+{
+  "name": "Pastel Punk",
+  "locales": [
+    "es",
+    "en"
+  ],
+  "theme": {
+    "primary": "#e64a8d",
+    "accent": "#f59e0b",
+    "font": "system"
+  },
+  "badge": true,
+  "pages": [
+    {
+      "key": "home",
+      "sections": [
+        {
+          "key": "hero",
+          "content": {
+            "title": {
+              "es": "Tatuajes tiernos con carácter.",
+              "en": "Cute tattoos with character."
+            },
+            "subtitle": {
+              "es": "Kawaii, anime y flash dibujados a mano y a tu medida. Un estudio privado donde tu idea se vuelve una pieza única.",
+              "en": "Kawaii, anime and flash hand-drawn for you. A private studio where your idea becomes a one-of-a-kind piece."
+            },
+            "tags": [
+              {
+                "text": {
+                  "es": "4.9 en reseñas",
+                  "en": "4.9 reviews"
+                }
+              },
+              {
+                "text": {
+                  "es": "Estudio privado",
+                  "en": "Private studio"
+                }
+              }
+            ],
+            "ctaLabel": {
+              "es": "Reservar mi cita",
+              "en": "Book my session"
+            },
+            "cta2Label": {
+              "es": "Ver trabajos",
+              "en": "See work"
+            },
+            "cta2Url": "https://ejemplo.com",
+            "badge": {
+              "es": "Reservas abiertas · [MES]",
+              "en": "Books open · [MONTH]"
+            },
+            "chip": {
+              "es": "Próxima fecha libre: [FECHA]",
+              "en": "Next free date: [DATE]"
+            }
+          }
+        },
+        {
+          "key": "cinta",
+          "content": {
+            "items": [
+              {
+                "text": {
+                  "es": "Reservas abiertas",
+                  "en": "Books open"
+                }
+              },
+              {
+                "text": {
+                  "es": "Solo con cita",
+                  "en": "By appointment"
+                }
+              },
+              {
+                "text": {
+                  "es": "Sin DMs",
+                  "en": "No DMs"
+                }
+              },
+              {
+                "text": {
+                  "es": "Flash disponible",
+                  "en": "Flash available"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "seleccion",
+          "content": {
+            "title": {
+              "es": "Lo último que salió de la aguja",
+              "en": "Fresh off the needle"
+            },
+            "intro": {
+              "es": "Cada pieza se diseña para una sola persona.",
+              "en": "Every piece is designed for one person."
+            },
+            "items": [
+              {
+                "caption": {
+                  "es": "Conejito vendado",
+                  "en": "Bandaged bunny"
+                }
+              },
+              {
+                "caption": {
+                  "es": "Fantasmita",
+                  "en": "Little ghost"
+                }
+              },
+              {
+                "caption": {
+                  "es": "Máquina feliz",
+                  "en": "Happy machine"
+                }
+              },
+              {
+                "caption": {
+                  "es": "Calavera con lazo",
+                  "en": "Skull with a bow"
+                }
+              },
+              {
+                "caption": {
+                  "es": "Línea fina floral",
+                  "en": "Fine line floral"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "pasos",
+          "content": {
+            "title": {
+              "es": "Cuatro pasos, cero estrés",
+              "en": "Four steps, zero stress"
+            },
+            "items": [
+              {
+                "title": {
+                  "es": "Cuéntame tu idea",
+                  "en": "Tell me your idea"
+                },
+                "text": {
+                  "es": "Escríbeme con tu idea, zona y tamaño.",
+                  "en": "Message me your idea, area and size."
+                }
+              },
+              {
+                "title": {
+                  "es": "Diseñamos",
+                  "en": "We design"
+                },
+                "text": {
+                  "es": "Te envío el boceto y ajustamos juntas.",
+                  "en": "I send you the sketch and we adjust together."
+                }
+              },
+              {
+                "title": {
+                  "es": "Depósito y fecha",
+                  "en": "Deposit and date"
+                },
+                "text": {
+                  "es": "Con el depósito aseguras tu fecha.",
+                  "en": "The deposit secures your date."
+                }
+              },
+              {
+                "title": {
+                  "es": "Sesión y cuidados",
+                  "en": "Session and aftercare"
+                },
+                "text": {
+                  "es": "Te tatúo y te explico cómo cuidarlo.",
+                  "en": "I tattoo you and explain how to care for it."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "faq",
+          "content": {
+            "title": {
+              "es": "Preguntas frecuentes",
+              "en": "FAQ"
+            },
+            "items": [
+              {
+                "title": {
+                  "es": "¿Por qué no atiendes por mensaje directo?",
+                  "en": "Why no direct messages?"
+                },
+                "text": {
+                  "es": "Para no perder ninguna solicitud: escríbeme por el contacto y te respondo.",
+                  "en": "So no request gets lost: use the contact page and I will reply."
+                }
+              },
+              {
+                "title": {
+                  "es": "¿Cuánto cuesta un tatuaje?",
+                  "en": "How much does a tattoo cost?"
+                },
+                "text": {
+                  "es": "Depende del tamaño y el detalle; te doy el precio al ver tu idea.",
+                  "en": "It depends on size and detail; I quote after seeing your idea."
+                }
+              },
+              {
+                "title": {
+                  "es": "¿Duele mucho?",
+                  "en": "Does it hurt?"
+                },
+                "text": {
+                  "es": "Depende de la zona. Hacemos pausas cuando las necesites.",
+                  "en": "It depends on the area. We take breaks whenever you need."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "cta",
+          "content": {
+            "title": {
+              "es": "¿Lista para tu próximo tatuaje?",
+              "en": "Ready for your next tattoo?"
+            },
+            "text": {
+              "es": "Las reservas abren por tandas. Escríbeme tu idea.",
+              "en": "Books open in batches. Send me your idea."
+            },
+            "buttonLabel": {
+              "es": "Reservar ahora",
+              "en": "Book now"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "trabajos",
+      "sections": [
+        {
+          "key": "galeria",
+          "content": {
+            "title": {
+              "es": "Trabajos"
+            },
+            "intro": {
+              "es": "Una muestra de los últimos dos años."
+            },
+            "items": [
+              {
+                "caption": {
+                  "es": "Retrato"
+                },
+                "text": {
+                  "es": "Sesión en luz natural."
+                }
+              },
+              {
+                "caption": {
+                  "es": "Producto"
+                },
+                "text": {
+                  "es": "Fotos para tienda en línea."
+                }
+              },
+              {
+                "caption": {
+                  "es": "Evento"
+                },
+                "text": {
+                  "es": "Lanzamiento de marca."
+                }
+              },
+              {
+                "caption": {
+                  "es": "Paisaje"
+                },
+                "text": {
+                  "es": "Serie personal en el sur."
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "contacto",
+      "sections": [
+        {
+          "key": "contacto",
+          "content": {
+            "title": {
+              "es": "Agenda tu sesión"
+            },
+            "intro": {
+              "es": "Cuéntame qué necesitas y te envío una propuesta."
+            },
+            "email": "mailto:hola@ejemplo.com",
+            "phone": "tel:+56 9 1234 5678",
+            "whatsapp": "https://wa.me/56912345678",
+            "address": {
+              "es": "Valparaíso, Chile"
+            },
+            "hours": {
+              "es": "Con cita previa"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "about",
+      "sections": [
+        {
+          "key": "perfil",
+          "content": {
+            "title": {
+              "es": "Sobre mí"
+            },
+            "body": {
+              "es": "Fotógrafo desde 2015. Me gusta la luz natural y las fotos que **no parecen posadas**."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "testimonios",
+      "sections": [
+        {
+          "key": "testimonios",
+          "content": {
+            "title": {
+              "es": "Clientes"
+            },
+            "items": [
+              {
+                "quote": {
+                  "es": "Las fotos de nuestro matrimonio son un tesoro."
+                },
+                "author": {
+                  "es": "Fernanda y José"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

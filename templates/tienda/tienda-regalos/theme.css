@@ -1,0 +1,56 @@
+/* Claro u oscuro por el equipo del visitante (light-dark); el boton CSS lo invierte. Todo sale de --brand-primary (lo elige el admin). */
+.tpl-tienda-regalos {
+  color-scheme: light dark;
+  --tpl-bg: light-dark(color-mix(in srgb, var(--brand-primary) 6%, #fff), color-mix(in srgb, var(--brand-primary) 20%, #0d0b0c));
+  --tpl-surf: light-dark(#fff, color-mix(in srgb, var(--brand-primary) 24%, #1b1719));
+  --tpl-ink: light-dark(#241b20, #fbf3f6);
+  --tpl-mut: light-dark(#5c4d56, #d8c9d0);
+  --tpl-line: light-dark(color-mix(in srgb, var(--brand-primary) 24%, transparent), color-mix(in srgb, var(--brand-primary) 40%, transparent));
+  --tpl-soft: light-dark(color-mix(in srgb, var(--brand-primary) 16%, #fff), color-mix(in srgb, var(--brand-primary) 40%, #1b1719));
+  --tpl-soft2: light-dark(color-mix(in srgb, var(--brand-primary) 28%, #fff), color-mix(in srgb, var(--brand-primary) 52%, #1b1719));
+  --tpl-brand-t: light-dark(var(--brand-ink), var(--brand-ink-dark));
+  --tpl-heading-font: ui-serif, Georgia, Cambria, 'Times New Roman', serif;
+  --tpl-heading-weight: 700;
+  --tpl-radius: 1.25rem;
+  --tpl-section-space: 3.5rem;
+  --tpl-soft-bg: var(--tpl-soft);
+  --tpl-card-bg: var(--tpl-surf);
+  --tpl-card-border: 1px solid var(--tpl-line);
+  font-family: var(--brand-font);
+  color: var(--tpl-ink);
+  background: radial-gradient(60rem 32rem at 4% -6%, color-mix(in srgb, var(--brand-primary) 24%, transparent), transparent 70%), radial-gradient(50rem 30rem at 100% 30%, color-mix(in srgb, var(--brand-primary) 14%, transparent), transparent 70%), var(--tpl-bg);
+}
+@media (prefers-color-scheme: dark) { .tpl-tienda-regalos:has(.tpl-mode:checked) { color-scheme: light; } }
+@media not (prefers-color-scheme: dark) { .tpl-tienda-regalos:has(.tpl-mode:checked) { color-scheme: dark; } }
+@media (prefers-reduced-motion: reduce) { .tpl-tienda-regalos * { animation: none !important; transition: none !important; } }
+.tpl-tienda-regalos .sk-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+.tpl-tienda-regalos .sk-card { display: flex; flex-direction: column; gap: 0.5rem; }
+.tpl-tienda-regalos .sk-card img, .tpl-tienda-regalos .sk-noimage { aspect-ratio: 4 / 5; }
+
+.tpl-tienda-regalos .sk-filters { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.5rem; }
+.tpl-tienda-regalos .sk-filters input, .tpl-tienda-regalos .sk-filters select, .tpl-tienda-regalos .sk-form input, .tpl-tienda-regalos .sk-form textarea, .tpl-tienda-regalos .sk-form select { font: inherit; padding: 0.55rem 0.75rem; border: 1px solid var(--tpl-line); border-radius: var(--tpl-radius); background: var(--tpl-surf); color: inherit; max-width: 100%; }
+.tpl-tienda-regalos .sk-filters input { flex: 1 1 14rem; }
+.tpl-tienda-regalos .sk-button { font: inherit; font-weight: 700; padding: 0.6rem 1.1rem; border: 0; border-radius: var(--tpl-radius); background: var(--brand-primary); color: var(--brand-on-primary); cursor: pointer; border-radius: 99px; padding: 0.7rem 1.4rem; }
+.tpl-tienda-regalos .sk-button:disabled { opacity: 0.55; cursor: not-allowed; }
+.tpl-tienda-regalos .sk-link { font: inherit; background: none; border: 0; padding: 0; color: var(--tpl-brand-t); text-decoration: underline; cursor: pointer; }
+.tpl-tienda-regalos .sk-error { color: light-dark(#a12b2b, #ffa3a3); }
+.tpl-tienda-regalos .sk-empty, .tpl-tienda-regalos .sk-pager { text-align: center; opacity: 0.8; }
+.tpl-tienda-regalos .sk-pager { display: flex; justify-content: center; align-items: center; gap: 1rem; margin-top: 1.5rem; }
+.tpl-tienda-regalos .sk-card a { color: inherit; text-decoration: none; }
+.tpl-tienda-regalos .sk-card img, .tpl-tienda-regalos .sk-noimage { display: block; width: 100%; object-fit: cover; background: linear-gradient(145deg, var(--tpl-soft), var(--tpl-soft2)); border-radius: var(--tpl-radius); }
+.tpl-tienda-regalos .sk-card h3 { margin: 0.5rem 0 0.25rem; font-size: 1.05rem; }
+.tpl-tienda-regalos .sk-price { font-weight: 700; }
+.tpl-tienda-regalos .sk-old { text-decoration: line-through; opacity: 0.6; margin-left: 0.4rem; font-weight: 400; }
+.tpl-tienda-regalos .tpl-item { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); align-items: start; }
+.tpl-tienda-regalos .tpl-item__name { margin: 0 0 0.5rem; font-size: clamp(1.6rem, 3vw, 2.3rem); line-height: 1.15; }
+.tpl-tienda-regalos .tpl-item__price { font-size: 1.4rem; font-weight: 800; margin: 0 0 1rem; }
+.tpl-tienda-regalos .tpl-item__note { font-size: 0.9rem; opacity: 0.75; }
+.tpl-tienda-regalos .sk-cart, .tpl-tienda-regalos .sk-order { display: grid; gap: 1.5rem; max-width: 46rem; }
+.tpl-tienda-regalos .sk-form { display: grid; gap: 0.75rem; }
+.tpl-tienda-regalos .sk-card { padding: 0.75rem; background: var(--tpl-surf); border: 1px solid var(--tpl-line); border-radius: 1.75rem; transition: transform 0.4s; }
+.tpl-tienda-regalos .sk-card:hover { transform: translateY(-6px); }
+.tpl-tienda-regalos .sk-card h3 { font-family: var(--tpl-heading-font); padding-inline: 0.4rem; }
+.tpl-tienda-regalos .sk-price { color: var(--tpl-brand-t); padding-inline: 0.4rem; }
+.tpl-tienda-regalos a:not(.ui-button) { color: var(--tpl-brand-t); }
+.tpl-tienda-regalos .sk-card a { color: inherit; }
+.tpl-tienda-regalos .tpl-item__name, .tpl-tienda-regalos h1, .tpl-tienda-regalos h2 { font-family: var(--tpl-heading-font); }

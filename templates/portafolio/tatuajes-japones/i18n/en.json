@@ -1,0 +1,12 @@
+{
+  "hero": {
+    "cta": "Book now",
+    "art": "Illustration of a red sun over mountains and waves"
+  },
+  "mode": {
+    "toggle": "Switch between light and dark mode"
+  },
+  "footer": {
+    "rights": "All rights reserved."
+  }
+}

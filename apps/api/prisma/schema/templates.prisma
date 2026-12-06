@@ -1,4 +1,4 @@
-// Catalogo de plantillas (modulo templates). Lo llena `pnpm templates:sync` desde los manifiestos de packages/templates.
+// Catalogo de plantillas (modulo templates). Lo llena `pnpm templates:sync` desde los manifiestos de templates.
 // Un archivo por tema; las migraciones de este tema van en prisma/migrations-src/<tema>/ (ver prisma/README.md).
 
 /// Una plantilla. Los campos del manifiesto los escribe SOLO el sync; `active` y `featured` los decide SOLO el admin

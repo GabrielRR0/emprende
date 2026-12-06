@@ -1,0 +1,28 @@
+---
+/** Ramo ilustrado: se pinta cuando el emprendedor aun no sube su foto de portada. Colores = los de su marca. */
+interface Props {
+  label: string;
+}
+const { label } = Astro.props;
+const flowers = [[150, 120, 46], [84, 168, 38], [216, 164, 40], [118, 70, 32], [190, 66, 34]] as const;
+const petals = [0, 45, 90, 135, 180, 225, 270, 315];
+---
+<svg class="tpl-bouquet" viewBox="0 0 300 340" role="img" aria-label={label}>
+  {flowers.map(([x, y]) => <path class="tpl-bouquet__stem" d={`M${x} ${y + 24} C${x} 250 ${150 + (x - 150) * 0.2} 280 150 320`} />)}
+  <path class="tpl-bouquet__paper" d="M62 210 L150 336 L238 210 Q150 250 62 210z" />
+  {flowers.map(([x, y, r], i) => (
+    <g class={i % 2 === 0 ? 'tpl-bouquet__a' : 'tpl-bouquet__b'}>
+      {petals.map((deg) => <circle cx={x + Math.cos((deg * Math.PI) / 180) * r * 0.62} cy={y + Math.sin((deg * Math.PI) / 180) * r * 0.62} r={r * 0.42} />)}
+      <circle class="tpl-bouquet__core" cx={x} cy={y} r={r * 0.34} />
+    </g>
+  ))}
+</svg>
+
+<style>
+  .tpl-bouquet { width: min(100%, 16rem); height: auto; margin-bottom: 1.5rem; }
+  .tpl-bouquet__stem { fill: none; stroke: #3e8e5e; stroke-width: 5; }
+  .tpl-bouquet__paper { fill: var(--tpl-surf); stroke: var(--tpl-line); stroke-width: 2; }
+  .tpl-bouquet__a circle { fill: var(--brand-primary); }
+  .tpl-bouquet__b circle { fill: color-mix(in srgb, var(--brand-primary) 45%, #ffffff); }
+  .tpl-bouquet .tpl-bouquet__core { fill: #f4b942; }
+</style>

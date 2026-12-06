@@ -1,0 +1,82 @@
+.tpl-tatuajes-kawaii{
+  color-scheme:light dark;
+  --tpl-bg:light-dark(color-mix(in srgb,var(--brand-primary) 6%,#fff),color-mix(in srgb,var(--brand-primary) 14%,#130a18));
+  --tpl-surf:light-dark(#fff,color-mix(in srgb,var(--brand-primary) 12%,#1f1226));
+  --tpl-ink:light-dark(#2a1b2e,#fff3fa);
+  --tpl-mut:light-dark(#66506b,#d9c6de);
+  --tpl-line:light-dark(rgb(42 27 46 / 0.1),rgb(255 255 255 / 0.13));
+  --tpl-soft:light-dark(color-mix(in srgb,var(--brand-primary) 12%,#fff),color-mix(in srgb,var(--brand-primary) 22%,#1f1226));
+  --tpl-soft2:light-dark(color-mix(in srgb,var(--brand-primary) 24%,#fff),color-mix(in srgb,var(--brand-primary) 38%,#1f1226));
+  --tpl-glass:light-dark(rgb(255 255 255 / 0.72),rgb(255 255 255 / 0.07));
+  --tpl-sh:0 28px 60px -32px color-mix(in srgb,var(--brand-primary) 55%,#000);
+  --tpl-brand-t:light-dark(var(--brand-ink),var(--brand-ink-dark));
+  --tpl-radius:1.6rem;
+  --tpl-heading-font:ui-rounded,'Avenir Next','Segoe UI',system-ui,sans-serif;
+  --tpl-heading-weight:700;
+  --tpl-heading-tracking:-0.03em;
+  --tpl-soft-bg:var(--tpl-soft);
+  --tpl-card-bg:var(--tpl-surf);
+  font-family:var(--brand-font);
+  color:var(--tpl-ink);
+  background:radial-gradient(60rem 36rem at 8% -6%,color-mix(in srgb,var(--brand-primary) 22%,transparent),transparent 70%),radial-gradient(50rem 32rem at 100% 28%,color-mix(in srgb,var(--brand-primary) 14%,transparent),transparent 70%),var(--tpl-bg);
+}
+@media (prefers-color-scheme:dark){.tpl-tatuajes-kawaii:has(.tpl-mode:checked){color-scheme:light}}
+@media not (prefers-color-scheme:dark){.tpl-tatuajes-kawaii:has(.tpl-mode:checked){color-scheme:dark}}
+@media (prefers-reduced-motion:reduce){.tpl-tatuajes-kawaii *{animation:none !important;transition:none !important}}
+.tpl-tatuajes-kawaii main a:not(.ui-button){color:var(--tpl-brand-t)}
+.tpl-tatuajes-kawaii .ui-button{min-height:3.1rem;justify-content:center;padding-inline:1.7rem;border:0;border-radius:99px;background:linear-gradient(180deg,rgb(255 255 255/.16),transparent),var(--brand-primary);color:var(--brand-on-primary);box-shadow:0 14px 30px -12px var(--brand-primary);transition:transform .3s,filter .3s}
+.tpl-tatuajes-kawaii .ui-button:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.tpl-tatuajes-kawaii .ui-button--secondary{color:var(--tpl-ink);box-shadow:inset 0 0 0 1px var(--tpl-line)}
+.tpl-tatuajes-kawaii .ui-button--secondary,.tpl-tatuajes-kawaii .tpl-toggle,.tpl-tatuajes-kawaii .tpl-chips li,.tpl-tatuajes-kawaii .tpl-strip,.tpl-tatuajes-kawaii .tpl-footer,.tpl-tatuajes-kawaii .tpl-header__inner{background:var(--tpl-glass);backdrop-filter:blur(16px)}
+.tpl-tatuajes-kawaii .ui-card,.tpl-tatuajes-kawaii .ui-quote,.tpl-tatuajes-kawaii .tpl-faq__item{background:var(--tpl-surf);color:var(--tpl-ink);border:1px solid var(--tpl-line);border-radius:1.5rem;box-shadow:var(--tpl-sh)}
+.tpl-tatuajes-kawaii .ui-section--brand{background:none;color:inherit}
+.tpl-tatuajes-kawaii .ui-section--brand > .ui-container{padding:4.5rem 3.5rem;border-radius:2.4rem;background:radial-gradient(30rem 18rem at 90% 0,rgb(255 255 255/.2),transparent 70%),var(--brand-primary);color:var(--brand-on-primary);box-shadow:0 40px 80px -40px var(--brand-primary)}
+.tpl-tatuajes-kawaii .ui-section--brand .ui-button{background:var(--tpl-surf);color:var(--tpl-ink);box-shadow:0 14px 30px -14px rgb(0 0 0/.5)}
+.tpl-tatuajes-kawaii .ui-gallery{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:15rem;gap:1.2rem}
+.tpl-tatuajes-kawaii .ui-gallery li{position:relative;overflow:hidden;border-radius:1.75rem;border:1px solid var(--tpl-line);background:var(--tpl-soft);box-shadow:var(--tpl-sh)}
+.tpl-tatuajes-kawaii .ui-gallery li:first-child{grid-column:span 2;grid-row:span 2}
+.tpl-tatuajes-kawaii .ui-gallery figure,.tpl-tatuajes-kawaii .ui-gallery .ui-image{height:100%}
+.tpl-tatuajes-kawaii .ui-gallery .ui-image{border-radius:0;aspect-ratio:auto;transition:transform .8s}
+.tpl-tatuajes-kawaii .ui-gallery li:hover .ui-image{transform:scale(1.06)}
+.tpl-tatuajes-kawaii .ui-gallery figcaption{position:absolute;inset:auto 0 0;margin:0;padding:2.6rem 1.2rem 1rem;background:linear-gradient(transparent,rgb(10 6 12/.7));color:#fff;font:700 1rem var(--tpl-heading-font)}
+@media (max-width:60rem){.tpl-tatuajes-kawaii .ui-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tpl-tatuajes-kawaii .tpl-header__inner{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem;padding:.5rem .6rem .5rem 1.5rem;border:1px solid var(--tpl-line);border-radius:99px;background:var(--tpl-glass);backdrop-filter:blur(20px);box-shadow:var(--tpl-sh)}
+.tpl-tatuajes-kawaii .tpl-header__brand{margin-right:auto;display:inline-flex;align-items:center;gap:.6rem;font:700 1.35rem var(--tpl-heading-font);color:inherit;text-decoration:none}
+.tpl-tatuajes-kawaii .tpl-header__nav{list-style:none;display:flex;flex-wrap:wrap;gap:.1rem;margin:0;padding:0}
+.tpl-tatuajes-kawaii .tpl-header__nav a{display:inline-flex;align-items:center;min-height:2.75rem;padding:0 1rem;color:var(--tpl-mut);text-decoration:none;border-radius:99px;font-weight:600;font-size:.9rem}
+.tpl-tatuajes-kawaii .tpl-header__nav a[aria-current='page']{background:var(--tpl-soft);color:var(--tpl-ink)}
+.tpl-tatuajes-kawaii .tpl-mode{position:absolute;width:1px;height:1px;opacity:0}
+.tpl-tatuajes-kawaii .tpl-toggle{width:2.75rem;height:2.75rem;border-radius:99px;border:1px solid var(--tpl-line);cursor:pointer;display:grid;place-items:center}
+.tpl-tatuajes-kawaii .tpl-toggle::before{content:'';width:1.05rem;height:1.05rem;border-radius:99px;border:2px solid var(--tpl-ink);background:linear-gradient(90deg,var(--tpl-ink) 50%,transparent 50%)}
+.tpl-tatuajes-kawaii .tpl-mode:focus-visible + .tpl-toggle{outline:3px solid var(--brand-primary);outline-offset:2px}
+.tpl-tatuajes-kawaii .tpl-steps{list-style:none;counter-reset:paso;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:2.2rem}
+.tpl-tatuajes-kawaii .tpl-step{counter-increment:paso;display:grid;gap:.5rem;align-content:start;padding-top:1.2rem;border-top:1px solid var(--tpl-line)}
+.tpl-tatuajes-kawaii .tpl-step::before{content:'0' counter(paso);font:700 3.8rem/1 var(--tpl-heading-font);color:var(--tpl-brand-t)}
+.tpl-tatuajes-kawaii .tpl-step__title{margin:0;font:700 1.2rem var(--tpl-heading-font)}
+.tpl-tatuajes-kawaii .tpl-step__text{margin:0;line-height:1.7;color:var(--tpl-mut)}
+.tpl-tatuajes-kawaii .tpl-faq{display:grid;gap:.9rem;max-width:52rem}
+.tpl-tatuajes-kawaii .tpl-faq__item{padding:.2rem 1.5rem}
+.tpl-tatuajes-kawaii .tpl-faq__item summary{min-height:3.6rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;cursor:pointer;font:700 1.05rem var(--tpl-heading-font)}
+.tpl-tatuajes-kawaii .tpl-faq__item summary::after{content:'+';display:grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:99px;background:var(--tpl-soft);color:var(--tpl-brand-t);font-size:1.2rem}
+.tpl-tatuajes-kawaii .tpl-faq__item[open] summary::after{content:'−'}
+.tpl-tatuajes-kawaii .tpl-faq__item p{margin:0 0 1.2rem;line-height:1.75;color:var(--tpl-mut)}
+.tpl-tatuajes-kawaii .tpl-footer{margin-top:5rem;padding:3rem 0 1.5rem;border-top:1px solid var(--tpl-line);text-align:center}
+.tpl-tatuajes-kawaii .tpl-footer .tpl-footer__name{font:700 1.35rem var(--tpl-heading-font)}
+.tpl-tatuajes-kawaii .tpl-footer p{margin:.3rem 0;font-size:.85rem}
+
+.tpl-tatuajes-kawaii .tpl-header{padding-top:1.3rem}
+.tpl-tatuajes-kawaii .tpl-hero{padding:3.5rem 0 3rem}
+.tpl-tatuajes-kawaii .tpl-hero__inner{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:3.5rem;align-items:center}
+.tpl-tatuajes-kawaii .tpl-hero__text{display:grid;gap:1.5rem;justify-items:start}
+.tpl-tatuajes-kawaii .tpl-pill{margin:0;display:inline-flex;align-items:center;gap:.55rem;min-height:2.2rem;padding:0 .95rem;border:1px solid var(--tpl-line);border-radius:99px;background:var(--tpl-glass);font-weight:600;font-size:.85rem}
+.tpl-tatuajes-kawaii .tpl-pill::before{content:'';width:.5rem;height:.5rem;border-radius:99px;background:var(--brand-primary);box-shadow:0 0 0 .3rem color-mix(in srgb,var(--brand-primary) 25%,transparent)}
+.tpl-tatuajes-kawaii .tpl-hero__text .ui-heading{margin:0;font-size:clamp(2.6rem,6.5vw,5rem);line-height:1}
+.tpl-tatuajes-kawaii .tpl-hero__subtitle{margin:0;font-size:1.2rem;line-height:1.7;max-width:34rem;color:var(--tpl-mut)}
+.tpl-tatuajes-kawaii .tpl-hero__actions{display:flex;flex-wrap:wrap;gap:.9rem}
+.tpl-tatuajes-kawaii .tpl-chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.tpl-tatuajes-kawaii .tpl-chips li{padding:.3rem .9rem;border:1px solid var(--tpl-line);border-radius:99px;background:var(--tpl-glass);font-size:.85rem;font-weight:600}
+.tpl-tatuajes-kawaii .tpl-hero__media{position:relative}
+.tpl-tatuajes-kawaii .tpl-media{overflow:hidden;border-radius:2rem;border:1px solid var(--tpl-line);box-shadow:var(--tpl-sh);background:linear-gradient(160deg,var(--tpl-soft),var(--tpl-soft2))}
+.tpl-tatuajes-kawaii .tpl-media .ui-image{border-radius:0;aspect-ratio:4/5}
+.tpl-tatuajes-kawaii .tpl-media .tpl-scene{display:block;width:100%;height:auto}
+.tpl-tatuajes-kawaii .tpl-float{position:absolute;left:-1.2rem;top:2.4rem;margin:0;display:flex;align-items:center;gap:.6rem;padding:.8rem 1.1rem;border:1px solid var(--tpl-line);border-radius:1.2rem;background:var(--tpl-glass);backdrop-filter:blur(18px);box-shadow:var(--tpl-sh);font-weight:600;font-size:.9rem;animation:tpl-float 7s ease-in-out infinite}

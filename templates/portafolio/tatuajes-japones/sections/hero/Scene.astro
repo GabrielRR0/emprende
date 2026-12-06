@@ -1,0 +1,19 @@
+---
+/** Escena ilustrada (sol rojo con resplandor, montañas en capas y olas muy suaves) para cuando aun no hay foto. Colores: los de la marca. */
+interface Props {
+  label: string;
+}
+const { label } = Astro.props;
+const rows = [0, 1, 2, 3];
+const cols = [0, 1, 2, 3, 4, 5];
+---
+<svg class="tpl-scene" viewBox="0 0 300 400" role="img" aria-label={label}>
+  <circle cx="150" cy="150" r="128" fill="var(--brand-primary)" opacity=".14" />
+  <circle cx="150" cy="150" r="98" fill="var(--brand-primary)" opacity=".2" />
+  <circle cx="150" cy="150" r="70" fill="var(--brand-primary)" />
+  <path d="M0 250l54-66 40 38 52-86 56 80 38-46 60 80v150H0z" fill="var(--tpl-bg)" opacity=".7" />
+  <path d="M0 292l62-52 48 40 56-60 60 64 42-36 32 40v112H0z" fill="var(--tpl-bg)" opacity=".92" />
+  <g fill="none" stroke="var(--tpl-ink)" stroke-width="1.4" opacity=".4">
+    {rows.map((row) => cols.map((col) => [26, 15].map((r) => <path d={`M${col * 48 + (row % 2) * 24 - r} ${312 + row * 22}a${r} ${r} 0 0 1 ${r * 2} 0`} />)))}
+  </g>
+</svg>

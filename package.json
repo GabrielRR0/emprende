@@ -37,10 +37,10 @@
     "test:store-kit": "pnpm --filter @app/store-kit test",
     "test:map-kit": "pnpm --filter @app/map-kit test",
     "templates:sync": "pnpm --filter @app/api templates:sync",
-    "templates": "node packages/templates/scripts/dev.mjs",
-    "template:dev": "node packages/templates/scripts/dev.mjs",
-    "template:new": "pnpm --filter @app/shared build && node packages/templates/scripts/new.mjs",
-    "template:check": "pnpm --filter @app/shared build && node packages/templates/scripts/check.mjs"
+    "templates": "node templates/scripts/dev.mjs",
+    "template:dev": "node templates/scripts/dev.mjs",
+    "template:new": "pnpm --filter @app/shared build && node templates/scripts/new.mjs",
+    "template:check": "pnpm --filter @app/shared build && node templates/scripts/check.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

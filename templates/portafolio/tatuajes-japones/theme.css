@@ -1,0 +1,82 @@
+.tpl-tatuajes-japones{
+  color-scheme:light dark;
+  --tpl-bg:light-dark(color-mix(in srgb,var(--brand-primary) 4%,#f4f0e8),color-mix(in srgb,var(--brand-primary) 7%,#0a0a0b));
+  --tpl-surf:light-dark(#fbf9f4,color-mix(in srgb,var(--brand-primary) 8%,#111113));
+  --tpl-ink:light-dark(#17120f,#f5f1ea);
+  --tpl-mut:light-dark(#5b534b,#c4bcb1);
+  --tpl-line:light-dark(rgb(23 18 15 / 0.13),rgb(255 255 255 / 0.11));
+  --tpl-soft:light-dark(color-mix(in srgb,var(--brand-primary) 10%,#f4f0e8),color-mix(in srgb,var(--brand-primary) 16%,#111113));
+  --tpl-soft2:light-dark(color-mix(in srgb,var(--brand-primary) 20%,#f4f0e8),color-mix(in srgb,var(--brand-primary) 28%,#111113));
+  --tpl-glass:light-dark(rgb(251 249 244 / 0.75),rgb(255 255 255 / 0.05));
+  --tpl-sh:0 30px 70px -36px light-dark(rgb(23 18 15 / 0.55),#000);
+  --tpl-brand-t:light-dark(var(--brand-ink),var(--brand-ink-dark));
+  --tpl-radius:1.4rem;
+  --tpl-section-space:5rem;
+  --tpl-heading-font:'Hiragino Mincho ProN','Yu Mincho','Noto Serif JP',Georgia,'Times New Roman',serif;
+  --tpl-heading-weight:800;
+  --tpl-heading-tracking:-0.02em;
+  --tpl-soft-bg:var(--tpl-soft);
+  --tpl-card-bg:var(--tpl-surf);
+  font-family:var(--brand-font);
+  color:var(--tpl-ink);
+  background:radial-gradient(56rem 34rem at 88% -8%,color-mix(in srgb,var(--brand-primary) 30%,transparent),transparent 70%),radial-gradient(44rem 30rem at 0% 40%,color-mix(in srgb,var(--brand-primary) 12%,transparent),transparent 70%),var(--tpl-bg);
+}
+@media (prefers-color-scheme:dark){.tpl-tatuajes-japones:has(.tpl-mode:checked){color-scheme:light}}
+@media not (prefers-color-scheme:dark){.tpl-tatuajes-japones:has(.tpl-mode:checked){color-scheme:dark}}
+@media (prefers-reduced-motion:reduce){.tpl-tatuajes-japones *{animation:none !important;transition:none !important}}
+.tpl-tatuajes-japones main a:not(.ui-button){color:var(--tpl-brand-t)}
+.tpl-tatuajes-japones .ui-button{min-height:3.1rem;justify-content:center;padding-inline:1.7rem;border:0;border-radius:99px;background:linear-gradient(180deg,rgb(255 255 255/.16),transparent),var(--brand-primary);color:var(--brand-on-primary);box-shadow:0 14px 30px -12px var(--brand-primary);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;transition:transform .3s,filter .3s}
+.tpl-tatuajes-japones .ui-button:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.tpl-tatuajes-japones .ui-button--secondary{color:var(--tpl-ink);box-shadow:inset 0 0 0 1px var(--tpl-line)}
+.tpl-tatuajes-japones .ui-button--secondary,.tpl-tatuajes-japones .tpl-toggle,.tpl-tatuajes-japones .tpl-chips li,.tpl-tatuajes-japones .tpl-strip,.tpl-tatuajes-japones .tpl-footer,.tpl-tatuajes-japones .tpl-header__inner{background:var(--tpl-glass);backdrop-filter:blur(16px)}
+.tpl-tatuajes-japones .ui-card,.tpl-tatuajes-japones .ui-quote,.tpl-tatuajes-japones .tpl-faq__item{background:var(--tpl-surf);color:var(--tpl-ink);border:1px solid var(--tpl-line);border-radius:1.5rem;box-shadow:var(--tpl-sh)}
+.tpl-tatuajes-japones .ui-section--brand{background:none;color:inherit}
+.tpl-tatuajes-japones .ui-section--brand > .ui-container{padding:4.5rem 3.5rem;border-radius:2.4rem;background:radial-gradient(30rem 18rem at 90% 0,rgb(255 255 255/.2),transparent 70%),var(--brand-primary);color:var(--brand-on-primary);box-shadow:0 40px 80px -40px var(--brand-primary)}
+.tpl-tatuajes-japones .ui-section--brand .ui-button{background:var(--tpl-surf);color:var(--tpl-ink);box-shadow:0 14px 30px -14px rgb(0 0 0/.5)}
+.tpl-tatuajes-japones .ui-gallery{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:15rem;gap:1.2rem}
+.tpl-tatuajes-japones .ui-gallery li{position:relative;overflow:hidden;border-radius:1.4rem;border:1px solid var(--tpl-line);background:var(--tpl-soft);box-shadow:var(--tpl-sh)}
+.tpl-tatuajes-japones .ui-gallery li:first-child{grid-column:span 2;grid-row:span 2}
+.tpl-tatuajes-japones .ui-gallery figure,.tpl-tatuajes-japones .ui-gallery .ui-image{height:100%}
+.tpl-tatuajes-japones .ui-gallery .ui-image{border-radius:0;aspect-ratio:auto;transition:transform .8s}
+.tpl-tatuajes-japones .ui-gallery li:hover .ui-image{transform:scale(1.06)}
+.tpl-tatuajes-japones .ui-gallery figcaption{position:absolute;inset:auto 0 0;margin:0;padding:2.6rem 1.2rem 1rem;background:linear-gradient(transparent,rgb(10 6 12/.7));color:#fff;font:700 1rem var(--tpl-heading-font)}
+@media (max-width:60rem){.tpl-tatuajes-japones .ui-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tpl-tatuajes-japones .tpl-header__inner{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem;padding-block:.4rem}
+.tpl-tatuajes-japones .tpl-header__brand{margin-right:auto;display:inline-flex;align-items:center;gap:.6rem;font:800 1.4rem var(--tpl-heading-font);color:inherit;text-decoration:none}
+.tpl-tatuajes-japones .tpl-header__nav{list-style:none;display:flex;flex-wrap:wrap;gap:.1rem;margin:0;padding:0}
+.tpl-tatuajes-japones .tpl-header__nav a{display:inline-flex;align-items:center;min-height:2.75rem;padding:0 1rem;color:var(--tpl-mut);text-decoration:none;font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.tpl-tatuajes-japones .tpl-header__nav a[aria-current='page']{color:var(--tpl-ink);box-shadow:inset 0 -2px 0 var(--brand-primary)}
+.tpl-tatuajes-japones .tpl-mode{position:absolute;width:1px;height:1px;opacity:0}
+.tpl-tatuajes-japones .tpl-toggle{width:2.75rem;height:2.75rem;border-radius:99px;border:1px solid var(--tpl-line);cursor:pointer;display:grid;place-items:center}
+.tpl-tatuajes-japones .tpl-toggle::before{content:'';width:1.05rem;height:1.05rem;border-radius:99px;border:2px solid var(--tpl-ink);background:linear-gradient(90deg,var(--tpl-ink) 50%,transparent 50%)}
+.tpl-tatuajes-japones .tpl-mode:focus-visible + .tpl-toggle{outline:3px solid var(--brand-primary);outline-offset:2px}
+.tpl-tatuajes-japones .tpl-steps{list-style:none;counter-reset:paso;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:2.2rem}
+.tpl-tatuajes-japones .tpl-step{counter-increment:paso;display:grid;gap:.5rem;align-content:start;padding-top:1.2rem;border-top:1px solid var(--tpl-line)}
+.tpl-tatuajes-japones .tpl-step::before{content:counter(paso,cjk-ideographic);font:700 4.6rem/1 var(--tpl-heading-font);color:var(--tpl-brand-t)}
+.tpl-tatuajes-japones .tpl-step__title{margin:0;font:700 1.2rem var(--tpl-heading-font)}
+.tpl-tatuajes-japones .tpl-step__text{margin:0;line-height:1.7;color:var(--tpl-mut)}
+.tpl-tatuajes-japones .tpl-faq{display:grid;gap:.9rem;max-width:52rem}
+.tpl-tatuajes-japones .tpl-faq__item{padding:.2rem 1.5rem}
+.tpl-tatuajes-japones .tpl-faq__item summary{min-height:3.6rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;cursor:pointer;font:700 1.05rem var(--tpl-heading-font)}
+.tpl-tatuajes-japones .tpl-faq__item summary::after{content:'+';display:grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:99px;background:var(--tpl-soft);color:var(--tpl-brand-t);font-size:1.2rem}
+.tpl-tatuajes-japones .tpl-faq__item[open] summary::after{content:'−'}
+.tpl-tatuajes-japones .tpl-faq__item p{margin:0 0 1.2rem;line-height:1.75;color:var(--tpl-mut)}
+.tpl-tatuajes-japones .tpl-footer{margin-top:5rem;padding:3rem 0 1.5rem;border-top:1px solid var(--tpl-line);text-align:center}
+.tpl-tatuajes-japones .tpl-footer .tpl-footer__name{font:800 1.4rem var(--tpl-heading-font)}
+.tpl-tatuajes-japones .tpl-footer p{margin:.3rem 0;font-size:.85rem}
+
+.tpl-tatuajes-japones .tpl-header__brand::before{content:'';width:1.3rem;height:1.3rem;border-radius:99px;background:var(--brand-primary);box-shadow:0 0 1.4rem var(--brand-primary)}
+.tpl-tatuajes-japones .tpl-hero{padding:3rem 0 4rem}
+.tpl-tatuajes-japones .tpl-hero__inner{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:4rem;align-items:center}
+.tpl-tatuajes-japones .tpl-hero__text{display:grid;gap:1.6rem;justify-items:start}
+.tpl-tatuajes-japones .tpl-hero__text .ui-heading{margin:0;font-size:clamp(2.8rem,7vw,5.8rem);line-height:.98}
+.tpl-tatuajes-japones .tpl-hero__subtitle{margin:0;font-size:1.15rem;line-height:1.9;max-width:32rem;color:var(--tpl-mut)}
+.tpl-tatuajes-japones .tpl-hero__actions{display:flex;flex-wrap:wrap;gap:1rem}
+.tpl-tatuajes-japones .tpl-chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.tpl-tatuajes-japones .tpl-chips li{padding:.35rem .95rem;border:1px solid var(--tpl-line);border-radius:99px;font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.tpl-tatuajes-japones .tpl-frame{position:relative;margin-right:2.6rem}
+.tpl-tatuajes-japones .tpl-frame__art{overflow:hidden;border-radius:1.8rem;border:1px solid var(--tpl-line);box-shadow:var(--tpl-sh);background:var(--tpl-soft)}
+.tpl-tatuajes-japones .tpl-frame__art .ui-image{border-radius:0;aspect-ratio:3/4}
+.tpl-tatuajes-japones .tpl-frame__art .tpl-scene{display:block;width:100%;height:auto}
+.tpl-tatuajes-japones .tpl-seal{position:absolute;left:-1.2rem;bottom:4.5rem;width:4.6rem;height:4.6rem;margin:0;display:grid;place-items:center;border-radius:1rem;background:linear-gradient(180deg,rgb(255 255 255/.16),transparent),var(--brand-primary);color:var(--brand-on-primary);font:800 1.45rem/1.05 var(--tpl-heading-font);text-align:center;padding:.3rem;box-shadow:0 16px 34px -12px var(--brand-primary)}
+.tpl-tatuajes-japones .tpl-vertical{position:absolute;right:-2.6rem;top:.4rem;margin:0;writing-mode:vertical-rl;font:700 2.1rem var(--tpl-heading-font);letter-spacing:.3em;color:var(--tpl-brand-t)}

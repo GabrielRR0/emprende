@@ -1,0 +1,23 @@
+---
+/** Cabecera: nombre, menu, boton claro/oscuro (solo CSS: sin JavaScript), idioma y boton de contacto. */
+import { Button, LanguageSwitch, Link, type TemplatePageProps } from '../../../_compartido/ui';
+
+type Props = TemplatePageProps;
+const { site, ctx } = Astro.props;
+const home = ctx.nav.find((item) => item.key === 'home')?.href ?? '/';
+const contact = ctx.nav.find((item) => item.key === 'contacto')?.href ?? null;
+---
+<div class="tpl-header">
+  <div class="ui-container tpl-header__inner">
+    <Link href={home} class="tpl-header__brand">{site.name}</Link>
+    <nav aria-label={ctx.t('ui.mainNav')}>
+      <ul class="tpl-header__nav">
+        {ctx.nav.map((item) => <li><Link href={item.href} current={item.current}>{ctx.t(`nav.${item.key}`)}</Link></li>)}
+      </ul>
+    </nav>
+    <input id="tpl-mode" class="tpl-mode" type="checkbox" aria-label={ctx.t('mode.toggle')} />
+    <label class="tpl-toggle" for="tpl-mode" aria-hidden="true"></label>
+    <LanguageSwitch ctx={ctx} />
+    {contact && <Button href={contact}>{ctx.t('hero.cta')}</Button>}
+  </div>
+</div>

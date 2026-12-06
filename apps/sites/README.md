@@ -8,7 +8,7 @@ Servidor de los sitios públicos (Astro SSR). Un solo despliegue atiende a todos
 | `<SITES_BASE_URL>/` | la landing de la plataforma |
 | `<SITES_BASE_URL>/s/<slug>` | 301 a `<slug>.<SITES_BASE_URL>` (dirección corta para compartir) |
 | `www.<SITES_BASE_URL>` | 301 al dominio raíz |
-| `<SITES_BASE_URL>/preview[/<id>]` | galería y vista previa de plantillas, solo con `SITES_PREVIEW=1` (nunca en producción) |
+| `<SITES_BASE_URL>/preview[/<id>]` | galería y vista previa de plantillas, solo con `SITES_PREVIEW=1` (nunca en producción); solo el panel (`PANEL_URL`) puede enmarcarla en un iframe, los sitios de clientes nunca |
 | `<slug>.<SITES_BASE_URL>/tienda`, `/tienda/producto/<slug>`, `/tienda/carrito`, `/pedido/<token>` (y `/en/...`) | la tienda del sitio, solo si tiene tienda (si no, 404). La pinta su plantilla de tienda |
 | `<slug>.<SITES_BASE_URL>/store-api/*` | proxy hacia el API para las islas de la tienda (ver abajo) |
 | cualquier otro host | 404 (los dominios propios llegan en la fase 5) |
@@ -53,7 +53,7 @@ Servidor de los sitios públicos (Astro SSR). Un solo despliegue atiende a todos
   `src/middleware.ts`; los colores del sitio van en un `<style>` con su hash (sin estilos en línea).
 - `X-Frame-Options`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, COOP y HSTS (con https).
 - Sin cookies: el middleware borra cualquier `Set-Cookie` (una respuesta del CDN nunca lleva una).
-- El contenido del cliente pasa por `_ui` (ver `packages/templates/README.md`).
+- El contenido del cliente pasa por `_compartido/ui` (ver `templates/README.md`).
 
 ## Entorno
 

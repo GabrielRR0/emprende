@@ -1,0 +1,12 @@
+{
+  "hero": {
+    "cta": "Contact us",
+    "art": "Decorative shape in your brand colors"
+  },
+  "footer": {
+    "rights": "All rights reserved."
+  },
+  "mode": {
+    "toggle": "Switch between light and dark mode"
+  }
+}

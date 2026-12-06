@@ -1,0 +1,10 @@
+---
+/** Seccion "galeria": todos los trabajos. */
+import { GalleryBlock, items, safeUrl, text, type SectionProps } from '../../../../_compartido/ui';
+
+type Props = SectionProps;
+const { content, ctx, site } = Astro.props;
+const t = (value: unknown) => text(value, ctx.locale);
+const photos = items(content.items).map((item) => ({ image: item.image, caption: t(item.caption), text: t(item.text), href: safeUrl(item.url) }));
+---
+<GalleryBlock id="galeria" title={t(content.title)} intro={t(content.intro)} photos={photos} ctx={ctx} ratio="3/4" />

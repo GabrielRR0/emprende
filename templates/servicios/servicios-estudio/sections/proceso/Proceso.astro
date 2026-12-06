@@ -1,0 +1,25 @@
+---
+/** Seccion "proceso": como trabajas, en hasta 4 pasos conectados por una linea. */
+import { Section, items, text, type SectionProps } from '../../../../_compartido/ui';
+
+type Props = SectionProps;
+const { content, ctx } = Astro.props;
+const t = (value: unknown) => text(value, ctx.locale);
+const steps = items(content.items).map((item) => ({ title: t(item.title), text: t(item.text) })).filter((step) => step.title !== '');
+---
+{steps.length > 0 && (
+  <Section id="proceso" title={t(content.title)} tone="soft">
+    {t(content.eyebrow) && <p class="tpl-eyebrow">{t(content.eyebrow)}</p>}
+    <ol class="tpl-steps">
+      {steps.map((step) => <li class="tpl-step"><h3 class="tpl-step__title">{step.title}</h3>{step.text && <p class="tpl-step__text">{step.text}</p>}</li>)}
+    </ol>
+  </Section>
+)}
+
+<style>
+  .tpl-steps { list-style: none; counter-reset: paso; margin: 0; padding: 1.6rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 2rem; }
+  .tpl-step { counter-increment: paso; position: relative; display: grid; gap: 0.4rem; align-content: start; padding-top: 3.2rem; border-top: 3px solid var(--tpl-line); }
+  .tpl-step::before { content: counter(paso); position: absolute; top: -1.2rem; left: 0; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 99px; background: var(--brand-primary); color: var(--brand-on-primary); font-weight: 800; }
+  .tpl-step__title { margin: 0; font-size: 1.2rem; }
+  .tpl-step__text { margin: 0; color: var(--tpl-mut); line-height: 1.55; }
+</style>

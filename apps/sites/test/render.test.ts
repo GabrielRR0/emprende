@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import type { SiteData } from '@app/shared';
 import { demoSite, getTemplate, listTemplates, type RegisteredTemplate } from '@app/templates/registry';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
@@ -27,8 +29,8 @@ const cases = listTemplates().flatMap((template) => {
 });
 
 describe('plantillas: cada pagina con su fixture', () => {
-  it('hay 4 plantillas de sitio (una por categoria) y 2 de tienda', () => {
-    expect(listTemplates().map((t) => t.manifest.category).sort()).toEqual(['local', 'portafolio', 'productos', 'servicios', 'tienda', 'tienda']);
+  it('hay 8 plantillas de sitio y 3 de tienda', () => {
+    expect(listTemplates().map((t) => t.manifest.category).sort()).toEqual(['local', 'portafolio', 'portafolio', 'portafolio', 'productos', 'productos', 'servicios', 'servicios', 'tienda', 'tienda', 'tienda']);
   });
 
   it.each(cases)('%s (%s) %s', async (id, locale, pageKey) => {
@@ -48,6 +50,143 @@ describe('plantillas: cada pagina con su fixture', () => {
     if (site.locales.length > 1) expect(html).toContain('hreflang="x-default"');
     else expect(html).not.toContain('<link rel="alternate"');
     expect(html).toContain('<link rel="canonical"');
+  });
+});
+
+describe('plantillas "regalos": claro/oscuro y color de la marca', () => {
+  const rendered = async (id: string, pageKey: string, tweak?: (site: SiteData) => SiteData) => {
+    const template = getTemplate(id)!;
+    return render(template, tweak ? tweak(demoSite(template)!) : demoSite(template)!, pageKey);
+  };
+
+  it('llevan el boton claro/oscuro (casilla con su etiqueta) y ningun script', async () => {
+    for (const [id, page] of [['productos-regalos', 'home'], ['tienda-regalos', 'catalogo'], ['servicios-estudio', 'home'], ['tatuajes-kawaii', 'home'], ['tatuajes-japones', 'home']] as const) {
+      const html = await rendered(id, page);
+      expect(html).toContain('id="tpl-mode"');
+      expect(html).toContain('aria-label="Cambiar entre modo claro y oscuro"');
+      if (id === 'productos-regalos') expect(html).not.toMatch(/<script\b/);
+    }
+  });
+
+  it('el color que elige el administrador es el de la hoja (--brand-primary), y uno invalido no entra', async () => {
+    const mine = await rendered('productos-regalos', 'home', (site) => ({ ...site, theme: { ...site.theme, primary: '#0e7490' } }));
+    expect(mine).toContain('--brand-primary:#0e7490');
+    const bad = await rendered('productos-regalos', 'home', (site) => ({ ...site, theme: { ...site.theme, primary: 'red;} body{display:none' } }));
+    expect(bad).not.toContain('display:none');
+  });
+
+  it('el color de los enlaces no pisa el de los botones ni la bajada del bloque de color (se leian mal)', () => {
+    for (const file of ['productos/productos-regalos/theme.css', 'tienda/tienda-regalos/theme.css', 'servicios/servicios-estudio/theme.css', 'portafolio/tatuajes-kawaii/theme.css', 'portafolio/tatuajes-japones/theme.css']) {
+      const css = readFileSync(resolve(__dirname, '../../../templates', file), 'utf8');
+      expect(css, file).toMatch(/ a:not\(\.ui-button\) ?\{ ?color:/);
+      expect(css, file).not.toMatch(/\.tpl-[a-z-]+ a \{ color:/);
+      if (!file.startsWith('tienda/') && !file.startsWith('portafolio/')) expect(css, file).toContain('.ui-section:not(.ui-section--brand) .ui-section__intro');
+    }
+  });
+
+  it('la portada sin foto pinta el ramo ilustrado; con foto subida, la foto', async () => {
+    expect(await rendered('productos-regalos', 'home')).toContain('class="tpl-bouquet"');
+    const withPhoto = await rendered('productos-regalos', 'home', (site) => ({
+      ...site,
+      pages: site.pages.map((page) => (page.key !== 'home' ? page : { ...page, sections: page.sections.map((sec) => (sec.key === 'hero' ? { ...sec, content: { ...sec.content, image: '11111111-2222-3333-4444-555555555555' } } : sec)) })),
+    }));
+    expect(withPhoto).not.toContain('class="tpl-bouquet"');
+  });
+});
+
+describe('plantilla "servicios-estudio"', () => {
+  const home = (tweak?: (site: SiteData) => SiteData) => {
+    const template = getTemplate('servicios-estudio')!;
+    const site = demoSite(template)!;
+    return render(template, tweak ? tweak(site) : site, 'home');
+  };
+
+  it('pinta las cifras, los servicios numerados y el proceso', async () => {
+    const html = await home();
+    expect(html).toContain('tpl-stats');
+    expect(html).toContain('+120');
+    expect(html).toContain('tpl-service__title');
+    expect(html).toContain('id="proceso"');
+  });
+
+  it('una cifra sin valor no se pinta (nunca una caja vacia)', async () => {
+    const html = await home((site) => ({
+      ...site,
+      pages: site.pages.map((page) => (page.key !== 'home' ? page : { ...page, sections: page.sections.map((sec) => (sec.key === 'hero' ? { ...sec, content: { ...sec.content, stats: [{ value: { es: '' }, label: { es: 'x' } }] } } : sec)) })),
+    }));
+    expect(html).not.toContain('tpl-stats');
+  });
+});
+
+describe('plantilla "tatuajes-kawaii"', () => {
+  const home = (tweak?: (site: SiteData) => SiteData) => {
+    const template = getTemplate('tatuajes-kawaii')!;
+    const site = demoSite(template)!;
+    return render(template, tweak ? tweak(site) : site, 'home');
+  };
+  const heroContent = (extra: Record<string, unknown>) => (site: SiteData): SiteData => ({
+    ...site,
+    pages: site.pages.map((page) => (page.key !== 'home' ? page : { ...page, sections: page.sections.map((sec) => (sec.key === 'hero' ? { ...sec, content: { ...sec.content, ...extra } } : sec)) })),
+  });
+
+  it('la portada trae el aviso, la tarjeta flotante y la escena ilustrada si no hay foto', async () => {
+    const html = await home();
+    expect(html).toContain('tpl-pill');
+    expect(html).toContain('Reservas abiertas · [MES]');
+    expect(html).toContain('tpl-float');
+    expect(html).toContain('class="tpl-scene"');
+    expect(html).toContain('Ilustración de un conejito dormilón y un fantasma');
+  });
+
+  it('con foto subida no se pinta la escena', async () => {
+    expect(await home(heroContent({ image: '11111111-2222-3333-4444-555555555555' }))).not.toContain('class="tpl-scene"');
+  });
+
+  it('la cinta repite sus avisos para que el desplazamiento no tenga hueco, y sin avisos no se pinta', async () => {
+    const html = await home();
+    expect(html.match(/✦ Reservas abiertas/g)).toHaveLength(2);
+    const empty = await home((site) => ({ ...site, pages: site.pages.map((page) => (page.key !== 'home' ? page : { ...page, sections: page.sections.map((sec) => (sec.key === 'cinta' ? { ...sec, content: {} } : sec)) })) }));
+    expect(empty).not.toContain('tpl-strip');
+  });
+
+  it('un titular vacio usa el nombre del sitio (nunca un h1 vacio)', async () => {
+    const html = await home(heroContent({ title: { es: '' } }));
+    expect(html).toMatch(/<h1[^>]*>Pastel Punk</);
+  });
+});
+
+describe('plantilla "tatuajes-japones"', () => {
+  const home = (tweak?: (site: SiteData) => SiteData) => {
+    const template = getTemplate('tatuajes-japones')!;
+    const site = demoSite(template)!;
+    return render(template, tweak ? tweak(site) : site, 'home');
+  };
+  const heroContent = (extra: Record<string, unknown>) => (site: SiteData): SiteData => ({
+    ...site,
+    pages: site.pages.map((page) => (page.key !== 'home' ? page : { ...page, sections: page.sections.map((sec) => (sec.key === 'hero' ? { ...sec, content: { ...sec.content, ...extra } } : sec)) })),
+  });
+
+  it('pinta el sello y el texto vertical que escribe el cliente (decorativos, ocultos a lectores de pantalla)', async () => {
+    const html = await home();
+    expect(html).toMatch(/class="tpl-seal"[^>]*aria-hidden="true"[^>]*>刺青</);
+    expect(html).toMatch(/class="tpl-vertical"[^>]*aria-hidden="true"[^>]*>和彫り</);
+  });
+
+  it('sin sello ni texto vertical no se pintan, y el sello se corta a 4 caracteres', async () => {
+    const empty = await home(heroContent({ seal: {}, vertical: {} }));
+    expect(empty).not.toContain('tpl-seal');
+    expect(empty).not.toContain('tpl-vertical');
+    expect(await home(heroContent({ seal: { es: '一二三四五六' } }))).toMatch(/tpl-seal[^>]*>一二三四</);
+  });
+
+  it('la portada sin foto trae el sol y las olas; con foto subida, la foto', async () => {
+    expect(await home()).toContain('class="tpl-scene"');
+    expect(await home(heroContent({ image: '11111111-2222-3333-4444-555555555555' }))).not.toContain('class="tpl-scene"');
+  });
+
+  it('el color de marca como texto sale calculado por la plataforma (--brand-ink)', async () => {
+    const html = await home((site) => ({ ...site, theme: { ...site.theme, primary: '#facc15' } }));
+    expect(html).toMatch(/--brand-ink:#[0-9a-f]{6};--brand-ink-dark:#[0-9a-f]{6}/);
   });
 });
 
@@ -134,5 +273,26 @@ describe('plantillas de tienda', () => {
     expect(withStore.nav.at(-1)).toEqual({ key: 'tienda', href: '/tienda', current: false });
     const without = renderContext({ site: { ...site, store: null }, template: vitrina, page, locale: 'es', origin: 'https://x.mitienda.site', mediaBaseUrl: null, platformUrl: 'https://mitienda.site' });
     expect(without.nav.some((item) => item.key === 'tienda')).toBe(false);
+  });
+});
+
+describe('selector de idioma: el dueno puede ofrecer solo espanol', () => {
+  const siteTemplates = listTemplates().filter((template) => template.manifest.kind === 'site');
+  const withLocales = (site: SiteData, locales: SiteData['locales']): SiteData => ({ ...site, locales });
+
+  it.each(siteTemplates.map((template) => [template.manifest.id] as const))('%s: con un solo idioma no hay selector ni enlaces a /en', async (id) => {
+    const template = getTemplate(id)!;
+    const html = await render(template, withLocales(demoSite(template)!, ['es']), 'home');
+    expect(html).not.toContain('ui-lang');
+    expect(html).not.toContain('hreflang=');
+    expect(html).not.toContain('/en"');
+  });
+
+  it.each(siteTemplates.map((template) => [template.manifest.id] as const))('%s: con ingles hay una pastilla ES | EN con el idioma actual marcado', async (id) => {
+    const template = getTemplate(id)!;
+    const html = await render(template, withLocales(demoSite(template)!, ['es', 'en']), 'home');
+    expect(html).toContain('ui-lang');
+    expect(html).toMatch(/aria-current="true"[^>]*>ES</);
+    expect(html).toMatch(/hreflang="en"[^>]*>EN</);
   });
 });

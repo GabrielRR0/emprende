@@ -1,5 +1,5 @@
 # templates
-Catálogo de plantillas. La fuente de verdad son los manifiestos de `packages/templates/<categoria>/<id>/manifest.ts` (fase 2); `pnpm templates:sync` los carga en la tabla `Template`.
+Catálogo de plantillas. La fuente de verdad son los manifiestos de `templates/<categoria>/<id>/manifest.ts` (fase 2); `pnpm templates:sync` los carga en la tabla `Template`.
 
 - **Sync todo o nada:** valida todos los manifiestos (`manifestProblems` de `@app/shared`: forma, campos y el contrato de su categoría) y que su `minPlan` exista. Si uno falla no se escribe ninguno. Una lista vacía se rechaza (retiraría todo).
 - **Automático contra manual:** el sync solo escribe lo que viene del manifiesto. `active` y `featured` son del admin y nunca se pisan.

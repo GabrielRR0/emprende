@@ -1,0 +1,32 @@
+/* Claro u oscuro con light-dark(); todo sale de --brand-primary. */
+.tpl-servicios-estudio {
+  color-scheme: light dark;
+  --tpl-bg: light-dark(color-mix(in srgb, var(--brand-primary) 4%, #fff), color-mix(in srgb, var(--brand-primary) 16%, #0b0d12));
+  --tpl-surf: light-dark(#fff, color-mix(in srgb, var(--brand-primary) 20%, #14171d));
+  --tpl-ink: light-dark(#0f172a, #f1f5f9);
+  --tpl-mut: light-dark(#475569, #cbd5e1);
+  --tpl-line: light-dark(color-mix(in srgb, var(--brand-primary) 20%, transparent), color-mix(in srgb, var(--brand-primary) 38%, transparent));
+  --tpl-soft: light-dark(color-mix(in srgb, var(--brand-primary) 10%, #fff), color-mix(in srgb, var(--brand-primary) 30%, #14171d));
+  --tpl-soft2: light-dark(color-mix(in srgb, var(--brand-primary) 22%, #fff), color-mix(in srgb, var(--brand-primary) 46%, #14171d));
+  --tpl-brand-t: light-dark(var(--brand-ink), var(--brand-ink-dark));
+  --tpl-radius: 1rem;
+  --tpl-section-space: 4rem;
+  --tpl-heading-weight: 800;
+  --tpl-heading-tracking: -0.03em;
+  --tpl-soft-bg: var(--tpl-soft);
+  --tpl-card-bg: var(--tpl-surf);
+  --tpl-card-border: 1px solid var(--tpl-line);
+  font-family: var(--brand-font);
+  color: var(--tpl-ink);
+  background: radial-gradient(55rem 28rem at 90% -8%, color-mix(in srgb, var(--brand-primary) 20%, transparent), transparent 70%), var(--tpl-bg);
+}
+@media (prefers-color-scheme: dark) { .tpl-servicios-estudio:has(.tpl-mode:checked) { color-scheme: light; } }
+@media not (prefers-color-scheme: dark) { .tpl-servicios-estudio:has(.tpl-mode:checked) { color-scheme: dark; } }
+@media (prefers-reduced-motion: reduce) { .tpl-servicios-estudio * { animation: none !important; transition: none !important; } }
+.tpl-servicios-estudio .ui-card { color: var(--tpl-ink); }
+.tpl-servicios-estudio .ui-card__meta { color: var(--tpl-brand-t); opacity: 1; font-weight: 700; }
+.tpl-servicios-estudio .ui-quote { background: var(--tpl-surf); color: var(--tpl-ink); }
+.tpl-servicios-estudio .ui-section:not(.ui-section--brand) .ui-section__intro { color: var(--tpl-mut); opacity: 1; }
+.tpl-servicios-estudio a:not(.ui-button) { color: var(--tpl-brand-t); }
+.tpl-servicios-estudio .ui-section--brand .ui-button { border-color: currentColor; }
+.tpl-servicios-estudio .tpl-eyebrow { margin: 0 0 0.5rem; color: var(--tpl-brand-t); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; font-size: 0.8rem; }

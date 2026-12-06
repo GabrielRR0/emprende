@@ -1,0 +1,27 @@
+---
+/** Escena ilustrada (conejito dormilon y fantasma, formas planas y suaves) para cuando aun no hay foto. Colores: los de la marca. */
+interface Props {
+  label: string;
+}
+const { label } = Astro.props;
+const sparks = [[56, 70, 16], [346, 120, 22], [330, 400, 12]] as const;
+---
+<svg class="tpl-scene" viewBox="0 0 400 500" role="img" aria-label={label}>
+  <circle cx="200" cy="270" r="170" fill="var(--brand-primary)" opacity=".18" />
+  <circle cx="200" cy="270" r="118" fill="var(--brand-primary)" opacity=".16" />
+  <ellipse cx="200" cy="440" rx="120" ry="14" fill="#000" opacity=".12" />
+  <ellipse cx="152" cy="170" rx="30" ry="76" fill="#fff" transform="rotate(-10 152 170)" />
+  <ellipse cx="152" cy="180" rx="14" ry="52" fill="var(--brand-primary)" opacity=".5" transform="rotate(-10 152 170)" />
+  <ellipse cx="248" cy="166" rx="30" ry="76" fill="#fff" transform="rotate(12 248 166)" />
+  <ellipse cx="248" cy="176" rx="14" ry="52" fill="var(--brand-primary)" opacity=".5" transform="rotate(12 248 166)" />
+  <ellipse cx="200" cy="320" rx="130" ry="112" fill="#fff" />
+  <ellipse cx="132" cy="346" rx="22" ry="13" fill="var(--brand-primary)" opacity=".55" />
+  <ellipse cx="268" cy="346" rx="22" ry="13" fill="var(--brand-primary)" opacity=".55" />
+  <path d="M148 316q14 12 28 0M224 316q14 12 28 0" fill="none" stroke="#3a2540" stroke-width="6" stroke-linecap="round" />
+  <path d="M188 346q12 11 24 0" fill="none" stroke="#3a2540" stroke-width="5" stroke-linecap="round" />
+  <path d="M200 264l-10-10q-6-9 2-11 6-2 8 4 2-6 8-4 8 2 2 11z" fill="var(--brand-primary)" />
+  <g transform="rotate(-18 290 270)"><rect x="252" y="258" width="76" height="26" rx="7" fill="#ffd3bf" /><path d="M278 258v26M296 258v26" stroke="#fff" stroke-width="3" opacity=".6" /></g>
+  <path d="M30 470C30 430 50 400 76 400s46 30 46 70v36l-12-11-12 11-11-11-11 11-12-11-12 11z" fill="#c9a7ff" />
+  <circle cx="62" cy="446" r="5" fill="#3a2540" /><circle cx="90" cy="446" r="5" fill="#3a2540" />
+  {sparks.map(([x, y, r]) => <path d={`M${x} ${y - r}L${x + r * 0.28} ${y - r * 0.28} ${x + r} ${y} ${x + r * 0.28} ${y + r * 0.28} ${x} ${y + r} ${x - r * 0.28} ${y + r * 0.28} ${x - r} ${y} ${x - r * 0.28} ${y - r * 0.28}Z`} fill="var(--brand-primary)" />)}
+</svg>
