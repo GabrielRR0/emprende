@@ -11,5 +11,6 @@ export { default as RichText } from './RichText.astro';
 export { default as Section } from './Section.astro';
 export { default as WhatsAppButton } from './WhatsAppButton.astro';
 export * from './blocks';
+export { featuredCards } from './featured';
 export { imageId, items, num, safeUrl, sectionReader, text, whatsappNumber } from './content';
 export type { RenderContext, SectionContent, SectionProps, TemplatePageProps, Translate } from './types';

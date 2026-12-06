@@ -89,7 +89,9 @@ onBeforeRouteLeave(() => !anyDirty.value || window.confirm(t('content.leave')));
             @save="view.save(page.key, section.key)"
             @focus="focus = $event"
             @blur="focus = ''"
-          />
+          >
+            <template #extra="{ section: current }"><slot name="section-extra" :section="current" /></template>
+          </SectionEditor>
         </div>
 
         <aside v-if="openSection" class="grid gap-3 min-w-0 flex-[1.2_1_380px] lg:sticky lg:top-5" :aria-label="t('content.previewLabel')">

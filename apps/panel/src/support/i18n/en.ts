@@ -173,6 +173,12 @@ export default {
     pages: { home: 'Home', about: 'About us', servicios: 'Services', contacto: 'Contact', portafolio: 'Portfolio', testimonios: 'Testimonials', destacados: 'Featured', trabajos: 'Work', menu: 'Menu', ubicacion: 'Location', galeria: 'Gallery' },
     fields: { title: 'Title', subtitle: 'Subtitle', intro: 'Introduction', eyebrow: 'Small text above the title', body: 'Text', text: 'Text', description: 'Description', caption: 'Caption', name: 'Name', role: 'Role', quote: 'Quote', author: 'Author', meta: 'Detail', hours: 'Opening hours', address: 'Address', phone: 'Phone', email: 'Email', whatsapp: 'WhatsApp', image: 'Image', url: 'Link', ctaLabel: 'Button text', ctaUrl: 'Button link', cta2Label: 'Second button text', cta2Url: 'Second button link', buttonLabel: 'Button text', buttonUrl: 'Button link', mapUrl: 'Map link', items: 'Items', stats: 'Figures', value: 'Value', label: 'Label', price: 'Price', tags: 'Tags', badge: 'Badge', chip: 'Label', group: 'Group', seal: 'Seal', reference: 'Reference', vertical: 'Vertical' },
   },
+  featuredPicker: {
+    title: 'Your products',
+    help: 'Tick the ones you want to show here. If you pick any, your site shows these products (with photo and price) instead of the items below. Saved as you tick.',
+    empty: 'You have no products yet. Add the first one to show it here.',
+    full: 'You already have {max} featured, the maximum. Remove one to pick another.',
+  },
   products: {
     title: 'Products & services',
     help: 'What you sell or offer. Mark your best ones as featured and they show first on your home page.',

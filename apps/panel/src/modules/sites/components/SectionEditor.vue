@@ -65,6 +65,7 @@ const message = () => {
       </span>
     </button>
     <div v-if="open" class="grid gap-5 p-4 pt-0">
+      <slot name="extra" :section="section" />
       <fieldset class="grid gap-5 border-0 p-0 m-0 min-w-0" :disabled="locked">
         <template v-for="[key, spec] in sorted(section.fields)" :key="key">
           <div v-if="spec.type === 'list'" class="grid gap-3">

@@ -5,7 +5,7 @@ import type { AdminPlan } from '../services/admin.service';
 const plan = {
   code: 'free',
   name: { es: 'Gratis', en: 'Free' },
-  limits: { sites: 1, pages: 5, items: 20, storageMb: 100, locations: 1, deliveryZones: 1, customDomain: false, hideBadge: false },
+  limits: { sites: 1, pages: null, items: 20, storageMb: 100, locations: 5, deliveryZones: 5, customDomain: false, hideBadge: false },
   prices: { monthly: null, semiannual: null, yearly: null },
   currency: 'USD',
   rank: 0,

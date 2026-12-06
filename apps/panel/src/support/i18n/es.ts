@@ -173,6 +173,12 @@ export default {
     pages: { home: 'Inicio', about: 'Sobre nosotros', servicios: 'Servicios', contacto: 'Contacto', portafolio: 'Portafolio', testimonios: 'Testimonios', destacados: 'Destacados', trabajos: 'Trabajos', menu: 'Menú', ubicacion: 'Ubicación', galeria: 'Galería' },
     fields: { title: 'Título', subtitle: 'Subtítulo', intro: 'Introducción', eyebrow: 'Texto pequeño sobre el título', body: 'Texto', text: 'Texto', description: 'Descripción', caption: 'Pie de foto', name: 'Nombre', role: 'Cargo o rol', quote: 'Frase', author: 'Autor', meta: 'Detalle', hours: 'Horario', address: 'Dirección', phone: 'Teléfono', email: 'Correo', whatsapp: 'WhatsApp', image: 'Imagen', url: 'Enlace', ctaLabel: 'Texto del botón', ctaUrl: 'Enlace del botón', cta2Label: 'Texto del segundo botón', cta2Url: 'Enlace del segundo botón', buttonLabel: 'Texto del botón', buttonUrl: 'Enlace del botón', mapUrl: 'Enlace del mapa', items: 'Elementos', stats: 'Cifras', value: 'Valor', label: 'Etiqueta', price: 'Precio', tags: 'Etiquetas', badge: 'Insignia', chip: 'Etiqueta', group: 'Grupo', seal: 'Sello', reference: 'Referencia', vertical: 'Vertical' },
   },
+  featuredPicker: {
+    title: 'Tus productos',
+    help: 'Marca los que quieres mostrar aquí. Si eliges alguno, tu sitio muestra estos productos (con foto y precio) en vez de los elementos de abajo. Se guarda al marcar.',
+    empty: 'Aún no tienes productos. Agrega el primero para mostrarlo aquí.',
+    full: 'Ya tienes {max} destacados, el máximo. Quita uno para elegir otro.',
+  },
   products: {
     title: 'Productos y servicios',
     help: 'Lo que vendes u ofreces. Marca los mejores como destacados y aparecen primero en tu inicio.',

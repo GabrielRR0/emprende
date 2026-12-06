@@ -24,7 +24,7 @@ export const routes: RouteRecordRaw[] = [
     meta: { auth: true },
     children: [
       { path: '', redirect: (to) => ({ name: 'content', params: to.params }) },
-      { path: 'contenido', name: 'content', component: sitesPages.content },
+      { path: 'contenido', name: 'content', component: catalogPages.content },
       {
         path: 'productos',
         children: [

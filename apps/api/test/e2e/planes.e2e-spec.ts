@@ -7,7 +7,7 @@ import { createTestApp, type TestApp } from '../support/test-app';
 /** Planes: lo que se ofrece al publico y la edicion del admin (limites sin deploy, con auditoria). */
 let t: TestApp;
 let admin: Session;
-const LIMITES_GRATIS = { sites: 1, pages: 5, items: 20, storageMb: 100, locations: 1, deliveryZones: 1, customDomain: false, hideBadge: false };
+const LIMITES_GRATIS = { sites: 1, pages: null, items: 20, storageMb: 100, locations: 5, deliveryZones: 5, customDomain: false, hideBadge: false };
 
 beforeAll(async () => {
   t = await createTestApp();
