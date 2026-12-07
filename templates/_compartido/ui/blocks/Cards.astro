@@ -1,5 +1,6 @@
 ---
 /** Grilla o lista de tarjetas (servicios, productos destacados, trabajos). Sin elementos no se pinta. */
+import Button from '../Button.astro';
 import Image from '../Image.astro';
 import Link from '../Link.astro';
 import Section from '../Section.astro';
@@ -11,30 +12,42 @@ export interface Card {
   meta?: string;
   image?: unknown;
   href?: string | null;
+  /** Etiqueta sobre la foto (solo en la variante vitrina). */
+  badge?: string;
 }
 interface Props {
   id: string;
   title?: string;
   intro?: string;
+  eyebrow?: string;
   cards: Card[];
   ctx: RenderContext;
   layout?: 'grid' | 'list';
   images?: boolean;
   tone?: 'plain' | 'soft';
+  /** Vitrina: sin caja, foto alta con etiqueta, el texto es la marca (rotulo pequeno) y un boton lleva a `actionHref`. */
+  showcase?: { action: string; href: string | null };
 }
-const { id, title, intro, cards, ctx, layout = 'grid', images = false, tone = 'plain' } = Astro.props;
+const { id, title, intro, eyebrow, cards, ctx, layout = 'grid', images = false, tone = 'plain', showcase } = Astro.props;
 const shown = cards.filter((card) => card.title !== '');
 ---
 {shown.length > 0 && (
-  <Section id={id} title={title} intro={intro} tone={tone}>
-    <ul class:list={['ui-cards', `ui-cards--${layout}`]}>
+  <Section id={id} title={title} intro={intro} eyebrow={eyebrow} tone={tone} align={showcase ? 'center' : 'start'}>
+    <ul class:list={['ui-cards', `ui-cards--${layout}`, showcase && 'ui-cards--showcase']}>
       {shown.map((card) => (
         <li class="ui-card">
-          {images && <Image id={card.image} alt={card.title} ctx={ctx} />}
+          {images && (
+            <div class="ui-card__photo">
+              <Image id={card.image} alt={card.title} ctx={ctx} ratio={showcase ? '3/4' : '4/3'} />
+              {showcase && card.badge && <span class="ui-card__badge">{card.badge}</span>}
+            </div>
+          )}
           <div class="ui-card__body">
+            {showcase && card.text && <p class="ui-card__brand">{card.text}</p>}
             <h3 class="ui-card__title">{card.href ? <Link href={card.href}>{card.title}</Link> : card.title}</h3>
-            {card.text && <p class="ui-card__text">{card.text}</p>}
+            {!showcase && card.text && <p class="ui-card__text">{card.text}</p>}
             {card.meta && <p class="ui-card__meta">{card.meta}</p>}
+            {showcase && (card.href ?? showcase.href) && <Button href={card.href ?? showcase.href} variant="secondary">{showcase.action}</Button>}
           </div>
         </li>
       ))}
@@ -52,4 +65,13 @@ const shown = cards.filter((card) => card.title !== '');
   .ui-card__title :global(a) { color: inherit; }
   .ui-card__text { margin: 0; opacity: 0.8; line-height: 1.55; }
   .ui-card__meta { margin: 0.75rem 0 0; font-weight: 700; color: var(--brand-primary); }
+  .ui-card__photo { position: relative; }
+  .ui-cards--showcase { gap: 2rem 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+  .ui-cards--showcase .ui-card { background: none; border: 0; border-radius: 0; overflow: visible; }
+  .ui-cards--showcase .ui-card__body { padding: 0.9rem 0 0; display: grid; gap: 0.25rem; justify-items: stretch; }
+  .ui-cards--showcase .ui-card__title { margin: 0; font-size: 1rem; font-weight: 500; }
+  .ui-cards--showcase .ui-card__meta { margin: 0 0 0.6rem; color: inherit; font-size: 1.35rem; }
+  .ui-cards--showcase :global(.ui-button) { justify-content: center; padding: 0.65rem 1rem; font-weight: 500; border-color: currentColor; }
+  .ui-card__brand { margin: 0; font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.65; }
+  .ui-card__badge { position: absolute; top: 0.6rem; left: 0.6rem; padding: 0.25rem 0.7rem; border-radius: 99px; background: #ffffff; color: #1a1a1a; font-size: 0.72rem; font-weight: 600; }
 </style>

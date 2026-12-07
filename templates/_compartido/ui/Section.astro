@@ -6,15 +6,24 @@ interface Props {
   id: string;
   title?: string;
   intro?: string;
+  /** Rotulo corto sobre el titulo (opcional). */
+  eyebrow?: string;
   tone?: 'plain' | 'soft' | 'brand';
+  /** Titulo, rotulo y texto de apoyo centrados, o (split) el titulo grande a la izquierda y el texto de apoyo a la derecha. */
+  align?: 'start' | 'center' | 'split';
 }
-const { id, title, intro, tone = 'plain' } = Astro.props;
+const { id, title, intro, eyebrow, tone = 'plain', align = 'start' } = Astro.props;
 const headingId = `${id}-titulo`;
 ---
-<section id={id} class:list={['ui-section', `ui-section--${tone}`]} aria-labelledby={title ? headingId : undefined}>
+<section id={id} class:list={['ui-section', `ui-section--${tone}`, align === 'center' && 'ui-section--center']} aria-labelledby={title ? headingId : undefined}>
   <div class="ui-container">
-    {title && <Heading id={headingId}>{title}</Heading>}
-    {intro && <p class="ui-section__intro">{intro}</p>}
+    <div class="ui-section__head">
+      <div>
+        {eyebrow && title && <p class="ui-section__eyebrow">{eyebrow}</p>}
+        {title && <Heading id={headingId}>{title}</Heading>}
+      </div>
+      {intro && <p class="ui-section__intro">{intro}</p>}
+    </div>
     <slot />
   </div>
 </section>
@@ -24,5 +33,11 @@ const headingId = `${id}-titulo`;
   .ui-section--soft { background: var(--tpl-soft-bg, color-mix(in srgb, var(--brand-primary) 6%, #ffffff)); }
   .ui-section--brand { background: var(--brand-primary); color: var(--brand-on-primary); }
   :global(.ui-container) { width: min(100% - 2.5rem, var(--tpl-max-width, 72rem)); margin-inline: auto; }
+  .ui-section__eyebrow { margin: 0 0 0.5rem; color: var(--tpl-brand-t, var(--brand-primary)); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; }
   .ui-section__intro { margin: 0 0 2rem; max-width: 60ch; opacity: 0.85; font-size: 1.05rem; }
+  .ui-section--center :global(.ui-heading), .ui-section--center .ui-section__eyebrow, .ui-section--center .ui-section__intro { text-align: center; margin-inline: auto; }
+  .ui-section--split .ui-section__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.5rem 4rem; margin-bottom: 3.5rem; }
+  .ui-section--split .ui-section__head > div { flex: 1 1 28rem; }
+  .ui-section--split :global(.ui-heading) { margin: 0; font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.02; }
+  .ui-section--split .ui-section__intro { flex: 1 1 20rem; max-width: none; margin: 0 0 0.4rem; font-size: 1.15rem; line-height: 1.7; }
 </style>

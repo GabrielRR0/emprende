@@ -1,12 +1,12 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import type { CurrencyCode, Locale, SiteData, SiteStore, SiteTheme, TemplateCategory } from '@app/shared';
+import type { CurrencyCode, Locale, SiteData, SiteStore, TemplateCategory } from '@app/shared';
 import { AppConfig } from '@/config';
 import { PrismaService } from '@/common/prisma';
 import { CatalogService } from '@/modules/catalog';
 import { LocationsService } from '@/modules/locations';
 import { limitsOf } from '@/modules/plans';
 import { pageLayout } from '@/modules/site-content';
-import { publicSiteCacheKey, slugFromHost } from '@/modules/sites';
+import { completeTheme, publicSiteCacheKey, slugFromHost } from '@/modules/sites';
 import { pagesOf } from '@/modules/templates';
 import { CacheSupport } from '@/support/cache';
 import { DbSupport } from '@/support/db';
@@ -50,7 +50,7 @@ export class PublicSitesService {
       name: site.name,
       category: site.category as TemplateCategory,
       templateId: site.templateId,
-      theme: site.theme as unknown as SiteTheme,
+      theme: completeTheme(site.theme),
       locales: site.locales as Locale[],
       pages: layout
         .filter((page) => page.enabled)

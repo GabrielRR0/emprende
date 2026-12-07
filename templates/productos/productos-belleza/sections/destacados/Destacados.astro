@@ -1,0 +1,13 @@
+---
+/** Seccion "destacados": hasta 8 productos con foto y precio. */
+import { CardsBlock, featuredCards, items, safeUrl, text, type SectionProps } from '../../../../_compartido/ui';
+
+type Props = SectionProps;
+const { content, ctx, site } = Astro.props;
+const t = (value: unknown) => text(value, ctx.locale);
+// Los productos que el emprendedor marco como destacados mandan; sin ellos se usan los elementos escritos a mano.
+const marked = featuredCards(site, ctx).map((card) => ({ ...card, badge: ctx.t('card.badge') }));
+const shop = ctx.nav.find((item) => item.key === 'tienda')?.href ?? ctx.nav.find((item) => item.key === 'contacto')?.href ?? null;
+const cards = marked.length > 0 ? marked : items(content.items).map((item) => ({ title: t(item.title), text: t(item.text), meta: t(item.meta), image: item.image, href: safeUrl(item.url), badge: ctx.t('card.badge') }));
+---
+<CardsBlock id="destacados" title={t(content.title)} eyebrow={t(content.eyebrow)} intro={t(content.intro)} cards={cards} ctx={ctx} layout="grid" images={true} tone="plain" showcase={{ action: ctx.t('card.action'), href: shop }} />

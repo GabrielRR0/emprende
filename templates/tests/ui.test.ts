@@ -69,6 +69,20 @@ describe('_compartido/ui/theme: colores del sitio', () => {
     expect(themeCss(null)).toContain('--brand-font:system-ui');
   });
 
+  it('animacion entre paginas: la elegida va en el CSS, "none" no pone nada y un valor raro cae a la de la plataforma', () => {
+    const base = { primary: '#112233', accent: '#ffffff', font: 'serif' as const };
+    expect(themeCss({ ...base, transition: 'slide' })).toContain('translateX');
+    expect(themeCss({ ...base, transition: 'blur' })).toContain('blur(14px)');
+    expect(themeCss({ ...base, transition: 'none' })).not.toContain('view-transition');
+    // Sin el campo (sitio guardado antes) y con un valor inventado: la animacion por defecto, nunca texto del cliente.
+    for (const css of [themeCss(base), themeCss({ ...base, transition: 'x;}body{display:none' as never })]) {
+      expect(css).toContain('@view-transition{navigation:auto}');
+      expect(css).not.toContain('display:none');
+    }
+    // Quien pide menos movimiento no ve ninguna.
+    expect(themeCss({ ...base, transition: 'zoom' })).toContain('prefers-reduced-motion:reduce');
+  });
+
   it('el color de marca como TEXTO se lee con cualquier color (claro u oscuro), con margen para fondos teñidos', () => {
     for (const hex of ['#c8261c', '#d6247f', '#2563eb', '#15803d', '#7c3aed', '#a3e635', '#38bdf8', '#facc15', '#f97316', '#ffffff', '#000000', '#808080']) {
       expect(contrastRatio(brandInk(hex, '#ffffff', 6.5), '#ffffff'), `${hex} sobre claro`).toBeGreaterThanOrEqual(6.5);

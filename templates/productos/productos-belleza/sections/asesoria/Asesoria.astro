@@ -1,0 +1,15 @@
+---
+/** Seccion "asesoria": tarjeta oscura con la invitacion a recibir ayuda y lo que se ofrece. */
+import { AdviceBlock, items, safeUrl, text, type SectionProps } from '../../../../_compartido/ui';
+
+type Props = SectionProps;
+const { content, ctx } = Astro.props;
+const t = (value: unknown) => text(value, ctx.locale);
+const contact = ctx.nav.find((item) => item.key === 'contacto')?.href ?? null;
+const points = items(content.items).map((item) => t(item.text)).filter(Boolean);
+---
+<AdviceBlock id="asesoria" title={t(content.title)} eyebrow={t(content.eyebrow)} text={t(content.text)} points={points} label={t(content.buttonLabel) || ctx.t('hero.cta')} href={safeUrl(content.buttonUrl) ?? contact} />
+
+<style>
+  :global(#asesoria) { padding-block: 3.5rem 6rem; }
+</style>

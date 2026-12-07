@@ -1,12 +1,17 @@
 <script setup lang="ts">
+import { watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useSiteBrand } from '../composables/useSiteBrand';
 import TemplateFrame from './TemplateFrame.vue';
 
 const props = defineProps<{ siteId: string }>();
+const emit = defineEmits<{ changed: [primary: string] }>();
 const { t } = useI18n();
 const { site, color, loading, saving, error, saved, valid, dirty, pick, load, save } = useSiteBrand(props.siteId);
-const COLORS = ['#7c3aed', '#4f46e5', '#2563eb', '#0891b2', '#059669', '#65a30d', '#ca8a04', '#ea580c', '#dc2626', '#db2777', '#be123c', '#171717'];
+// Avisa a la pagina que lo muestra para que las miniaturas cambien al color nuevo sin recargar.
+watch(() => site.value?.theme.primary, (primary) => primary && emit('changed', primary));
+// Los primeros seis son la paleta crema y bronce de la plantilla «Belleza y accesorios» (bronce, dorado, cobre, café, café oscuro y nude).
+const COLORS = ['#7e5319', '#b8894a', '#a8754a', '#5a4330', '#2b211a', '#d9bc9b', '#7c3aed', '#4f46e5', '#2563eb', '#0891b2', '#059669', '#65a30d', '#ca8a04', '#ea580c', '#dc2626', '#db2777', '#be123c', '#171717'];
 </script>
 
 <template>

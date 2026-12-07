@@ -179,6 +179,31 @@ export default {
     empty: 'You have no products yet. Add the first one to show it here.',
     full: 'You already have {max} featured, the maximum. Remove one to pick another.',
   },
+  colorMode: {
+    title: 'Light or dark mode',
+    help: 'Choose how your site looks: let each visitor pick light or dark, or lock it to just one.',
+    saved: 'Done: your site uses this mode.',
+    kinds: {
+      both: { name: 'Light and dark', text: 'Visitors choose, and their choice stays when they change page.' },
+      light: { name: 'Light only', text: 'Everyone sees light mode; the button is not shown.' },
+      dark: { name: 'Dark only', text: 'Everyone sees dark mode; the button is not shown.' },
+    },
+  },
+  transition: {
+    title: 'Page transition',
+    help: 'How a page appears when your visitors go from one to another (for example from Home to About).',
+    active: 'In use',
+    hover: 'Hover an option to see how it moves.',
+    saved: 'Done: your site uses this animation.',
+    note: 'Visitors with «reduce motion» turned on never see one. Older browsers switch pages directly.',
+    kinds: {
+      none: { name: 'No animation', text: 'Pages switch directly, no effects.' },
+      fade: { name: 'Fade', text: 'One page melts softly into the next.' },
+      slide: { name: 'Slide', text: 'The new page comes in from the side.' },
+      zoom: { name: 'Zoom', text: 'The new page appears with a light zoom.' },
+      blur: { name: 'Blur', text: 'One blurs out while the next comes into focus.' },
+    },
+  },
   products: {
     title: 'Products & services',
     help: 'What you sell or offer. Mark your best ones as featured and they show first on your home page.',

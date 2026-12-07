@@ -1,0 +1,51 @@
+---
+/** Razones para confiar: tarjetas con icono en circulo y, debajo, una franja de cifras entre dos lineas. Sin elementos no se pinta. */
+import Icon from '../Icon.astro';
+import Section from '../Section.astro';
+
+type IconName = 'shield' | 'truck' | 'card' | 'chat' | 'clock' | 'pin' | 'globe' | 'phone' | 'mail';
+interface Props {
+  id: string;
+  title?: string;
+  intro?: string;
+  eyebrow?: string;
+  items: Array<{ title: string; text?: string; icon?: IconName }>;
+  stats?: Array<{ value: string; label?: string }>;
+  tone?: 'plain' | 'soft';
+}
+const { id, title, intro, eyebrow, items, stats = [], tone = 'soft' } = Astro.props;
+const reasons = items.filter((item) => item.title !== '');
+const figures = stats.filter((stat) => stat.value !== '');
+---
+{(reasons.length > 0 || figures.length > 0) && (
+  <Section id={id} title={title} intro={intro} eyebrow={eyebrow} tone={tone} align="split">
+    {reasons.length > 0 && (
+      <ul class="ui-features">
+        {reasons.map((item) => (
+          <li class="ui-feature">
+            <span class="ui-feature__icon"><Icon name={item.icon ?? 'shield'} size={24} /></span>
+            <h3 class="ui-feature__title">{item.title}</h3>
+            {item.text && <p class="ui-feature__text">{item.text}</p>}
+          </li>
+        ))}
+      </ul>
+    )}
+    {figures.length > 0 && (
+      <dl class="ui-figures">
+        {figures.map((stat) => <div class="ui-figure"><dt>{stat.label}</dt><dd>{stat.value}</dd></div>)}
+      </dl>
+    )}
+  </Section>
+)}
+
+<style>
+  .ui-features { list-style: none; margin: 0 0 4rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr)); gap: 1.25rem; }
+  .ui-feature { display: flex; flex-direction: column; gap: 0.85rem; padding: 1.75rem; border-radius: 1.6rem; background: var(--tpl-card-bg, #ffffff); }
+  .ui-feature__icon { display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border-radius: 99px; background: var(--tpl-soft-bg, #f1f1f1); }
+  .ui-feature__title { margin: 0; font-family: var(--tpl-heading-font, inherit); font-size: 1.6rem; font-weight: 600; }
+  .ui-feature__text { margin: 0; font-size: 0.95rem; line-height: 1.6; opacity: 0.8; }
+  .ui-figures { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); border-block: 1px solid color-mix(in srgb, currentColor 20%, transparent); }
+  .ui-figure { display: flex; flex-direction: column-reverse; gap: 0.4rem; padding: 1.9rem 0.75rem; text-align: center; }
+  .ui-figure dd { margin: 0; font-family: var(--tpl-heading-font, inherit); font-size: 3.25rem; font-weight: 600; line-height: 1; color: var(--tpl-brand-t, var(--brand-primary)); }
+  .ui-figure dt { font-size: 0.9rem; letter-spacing: 0.06em; opacity: 0.8; }
+</style>

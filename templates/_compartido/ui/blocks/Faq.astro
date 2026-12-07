@@ -1,0 +1,29 @@
+---
+/** Preguntas frecuentes desplegables (details nativo, sin JavaScript), en una columna angosta con lineas entre ellas. */
+import Section from '../Section.astro';
+
+interface Props {
+  id: string;
+  title?: string;
+  faqs: Array<{ q: string; a: string }>;
+}
+const { id, title, faqs } = Astro.props;
+const shown = faqs.filter((faq) => faq.q !== '');
+---
+{shown.length > 0 && (
+  <Section id={id} title={title} align="center">
+    <div class="ui-faq">
+      {shown.map((faq) => <details class="ui-faq__item"><summary><span>{faq.q}</span></summary><p>{faq.a}</p></details>)}
+    </div>
+  </Section>
+)}
+
+<style>
+  .ui-faq { max-width: 52rem; margin: 0 auto; text-align: left; border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent); }
+  .ui-faq__item { padding: 1.4rem 0.25rem; border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent); }
+  .ui-faq__item summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; cursor: pointer; list-style: none; font-size: 1.2rem; font-weight: 500; }
+  .ui-faq__item summary::-webkit-details-marker { display: none; }
+  .ui-faq__item summary::after { content: '+'; flex: none; font-size: 1.75rem; line-height: 1; color: var(--tpl-brand-t, var(--brand-primary)); transition: transform 0.25s; }
+  .ui-faq__item[open] summary::after { transform: rotate(45deg); }
+  .ui-faq__item p { margin: 0.9rem 0 0; max-width: 70ch; line-height: 1.7; opacity: 0.85; }
+</style>

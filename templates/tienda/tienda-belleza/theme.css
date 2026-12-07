@@ -1,0 +1,111 @@
+/* Crema elegante, claro u oscuro (light-dark). El color de la marca (--brand-primary) tiñe botones, detalles y acentos. */
+.tpl-tienda-belleza {
+  color-scheme: light dark;
+  --tpl-bg: light-dark(#f5ede0, #1c1612);
+  --tpl-surf: light-dark(#fbf7f0, #281f19);
+  --tpl-deep: light-dark(#ebdfcb, #231b15);
+  --tpl-ink: light-dark(#2b211a, #f3e9da);
+  --tpl-dark: light-dark(#2b211a, #130e0a);
+  --tpl-on-dark: #f5ede0;
+  --tpl-gold: light-dark(#b8894a, #d9b77e);
+  --tpl-gold-on-dark: #d9b77e;
+  --tpl-mut: light-dark(#5e5145, #cdbfae);
+  --tpl-line: light-dark(rgb(43 33 26 / 0.14), rgb(243 233 218 / 0.18));
+  --tpl-soft: color-mix(in srgb, var(--brand-primary) 14%, var(--tpl-surf));
+  --tpl-soft2: color-mix(in srgb, var(--brand-primary) 30%, var(--tpl-deep));
+  --tpl-brand-t: light-dark(var(--brand-ink), var(--brand-ink-dark));
+  --tpl-heading-font: 'Cormorant Garamond', ui-serif, Georgia, serif;
+  --tpl-heading-weight: 600;
+  --tpl-heading-tracking: -0.015em;
+  --tpl-radius: 1.5rem;
+  --tpl-section-space: 4.5rem;
+  --tpl-max-width: 76rem;
+  --tpl-soft-bg: var(--tpl-deep);
+  --tpl-card-bg: var(--tpl-surf);
+  --tpl-card-border: 1px solid var(--tpl-line);
+  font-family: 'Jost', var(--brand-font);
+  color: var(--tpl-ink);
+  background: var(--tpl-bg);
+}
+@media (prefers-color-scheme: dark) { .tpl-tienda-belleza:has(.tpl-mode:checked) { color-scheme: light; } }
+@media not (prefers-color-scheme: dark) { .tpl-tienda-belleza:has(.tpl-mode:checked) { color-scheme: dark; } }
+@media (prefers-reduced-motion: reduce) { .tpl-tienda-belleza * { animation: none !important; transition: none !important; } }
+.tpl-tienda-belleza a:not(.ui-button) { color: var(--tpl-brand-t); }
+.tpl-tienda-belleza h1, .tpl-tienda-belleza h2, .tpl-tienda-belleza h3, .tpl-tienda-belleza .tpl-item__name { font-family: var(--tpl-heading-font); font-weight: var(--tpl-heading-weight); letter-spacing: var(--tpl-heading-tracking); }
+.tpl-tienda-belleza .sk-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.75rem 1.25rem; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); }
+.tpl-tienda-belleza .sk-card { display: flex; flex-direction: column; gap: 0.35rem; }
+.tpl-tienda-belleza .sk-card a { color: inherit; text-decoration: none; }
+.tpl-tienda-belleza .sk-card img, .tpl-tienda-belleza .sk-noimage { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 12rem 12rem 1rem 1rem; background: linear-gradient(160deg, var(--tpl-soft), var(--tpl-soft2)); }
+.tpl-tienda-belleza .sk-card h3 { margin: 0.6rem 0 0; font-size: 1.35rem; line-height: 1.2; }
+.tpl-tienda-belleza .sk-price { font-weight: 600; }
+.tpl-tienda-belleza .sk-old { text-decoration: line-through; opacity: 0.6; margin-left: 0.4rem; font-weight: 400; }
+.tpl-tienda-belleza .sk-filters { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 2rem; }
+.tpl-tienda-belleza .sk-filters input { flex: 1 1 14rem; }
+.tpl-tienda-belleza input:not([type='radio']):not([type='checkbox']), .tpl-tienda-belleza select, .tpl-tienda-belleza textarea { font: inherit; padding: 0.7rem 1rem; border: 1px solid var(--tpl-line); border-radius: 99px; background: var(--tpl-surf); color: inherit; max-width: 100%; }
+.tpl-tienda-belleza textarea { border-radius: 1.25rem; }
+.tpl-tienda-belleza .sk-button { font: inherit; font-weight: 600; padding: 0.95rem 1.6rem; border: 1px solid var(--tpl-dark); border-radius: 99px; background: var(--tpl-dark); color: var(--tpl-on-dark); cursor: pointer; }
+.tpl-tienda-belleza .sk-button:disabled { opacity: 0.55; cursor: not-allowed; }
+.tpl-tienda-belleza .sk-link { font: inherit; font-size: 0.85rem; background: none; border: 0; padding: 0; color: var(--tpl-mut); text-decoration: underline; cursor: pointer; }
+.tpl-tienda-belleza .sk-error { color: light-dark(#a12b2b, #ffa3a3); }
+.tpl-tienda-belleza .sk-ok { color: light-dark(#2f6b3d, #9fd8ad); }
+.tpl-tienda-belleza .sk-empty, .tpl-tienda-belleza .sk-pager { text-align: center; color: var(--tpl-mut); }
+.tpl-tienda-belleza .sk-pager { display: flex; justify-content: center; align-items: center; gap: 1rem; margin-top: 2rem; }
+.tpl-tienda-belleza .tpl-item { display: grid; gap: 2.5rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); align-items: start; }
+.tpl-tienda-belleza .tpl-item__name { margin: 0 0 0.5rem; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; }
+.tpl-tienda-belleza .tpl-item__price { font-size: 1.5rem; font-weight: 600; margin: 0 0 1rem; }
+.tpl-tienda-belleza .tpl-item__note { font-size: 0.9rem; color: var(--tpl-mut); }
+.tpl-tienda-belleza .sk-cart, .tpl-tienda-belleza .sk-order { display: grid; gap: 1.25rem; max-width: 42rem; }
+.tpl-tienda-belleza .sk-cart > h2 { display: none; }
+.tpl-tienda-belleza .sk-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem; }
+.tpl-tienda-belleza .sk-lines li { display: grid; grid-template-columns: 5.5rem 1fr auto; gap: 0.5rem 1rem; align-items: center; padding: 1rem; background: var(--tpl-surf); border-radius: 1.25rem; }
+.tpl-tienda-belleza .sk-lines img { grid-row: 1 / 4; width: 5.5rem; height: 6.5rem; object-fit: cover; border-radius: 0.9rem; background: linear-gradient(160deg, var(--tpl-soft), var(--tpl-soft2)); }
+.tpl-tienda-belleza .sk-name { font-family: var(--tpl-heading-font); font-size: 1.25rem; font-weight: 600; grid-column: 2 / 4; }
+.tpl-tienda-belleza .sk-lines input[type='number'] { width: 5.5rem; padding: 0.4rem 0.8rem; text-align: center; }
+.tpl-tienda-belleza .sk-lines li > span:not(.sk-name) { font-weight: 600; justify-self: end; }
+.tpl-tienda-belleza .sk-lines .sk-link { justify-self: end; grid-column: 3; }
+.tpl-tienda-belleza .sk-checkout { display: grid; gap: 1rem; }
+.tpl-tienda-belleza fieldset { display: grid; gap: 0.8rem; margin: 0; padding: 0; border: 0; }
+.tpl-tienda-belleza legend { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--tpl-mut); padding: 0 0 0.6rem; }
+.tpl-tienda-belleza fieldset label { display: grid; gap: 0.3rem; font-size: 0.9rem; color: var(--tpl-mut); }
+.tpl-tienda-belleza .sk-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.tpl-tienda-belleza fieldset .sk-choice label { display: flex; align-items: center; justify-content: center; gap: 0.4rem; padding: 0.85rem 1rem; border: 1px solid var(--tpl-line); border-radius: 1.1rem; color: var(--tpl-ink); font-weight: 600; cursor: pointer; text-align: center; }
+.tpl-tienda-belleza .sk-choice label:has(:checked) { background: var(--tpl-dark); border-color: var(--tpl-dark); color: var(--tpl-on-dark); }
+.tpl-tienda-belleza .sk-choice input { accent-color: var(--tpl-gold); }
+.tpl-tienda-belleza .sk-totals { display: grid; grid-template-columns: 1fr auto; gap: 0.4rem 1rem; margin: 0; padding: 1.1rem 0 0.4rem; border-top: 1px solid var(--tpl-line); }
+.tpl-tienda-belleza .sk-totals dt { color: var(--tpl-mut); }
+.tpl-tienda-belleza .sk-totals dd { margin: 0; text-align: right; }
+.tpl-tienda-belleza .sk-totals dt:last-of-type { color: var(--tpl-ink); font-weight: 600; }
+.tpl-tienda-belleza .sk-totals dd:last-of-type { font-family: var(--tpl-heading-font); font-size: 1.9rem; font-weight: 700; }
+.tpl-tienda-belleza .sk-done { padding: 1.5rem; border-radius: 1.25rem; background: var(--tpl-surf); display: grid; gap: 0.75rem; justify-items: start; }
+.tpl-tienda-belleza .sk-bag { position: relative; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 99px; border: 1px solid var(--tpl-line); background: var(--tpl-surf); color: var(--tpl-ink); }
+.tpl-tienda-belleza .sk-bag__count { position: absolute; top: -0.3rem; right: -0.3rem; min-width: 1.35rem; height: 1.35rem; padding: 0 0.3rem; display: grid; place-items: center; border-radius: 99px; background: var(--tpl-dark); color: var(--tpl-on-dark); font-size: 0.75rem; font-weight: 600; }
+.tpl-tienda-belleza .sk-qty { display: inline-flex; align-items: center; gap: 0.2rem; border: 1px solid var(--tpl-line); border-radius: 99px; padding: 0.15rem; justify-self: start; }
+.tpl-tienda-belleza .sk-qty button { width: 2rem; height: 2rem; border: 0; border-radius: 99px; background: none; color: inherit; font: inherit; font-size: 1.1rem; cursor: pointer; }
+.tpl-tienda-belleza .sk-qty button:disabled { opacity: 0.4; cursor: not-allowed; }
+.tpl-tienda-belleza .sk-qty output { min-width: 1.6rem; text-align: center; font-weight: 600; }
+.tpl-tienda-belleza .sk-how { display: grid; gap: 0.7rem; }
+.tpl-tienda-belleza .sk-how h3 { margin: 0; font-family: inherit; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--tpl-mut); }
+.tpl-tienda-belleza fieldset .sk-choice label, .tpl-tienda-belleza .sk-how .sk-choice label { display: grid; justify-items: center; gap: 0.1rem; padding: 0.85rem 1rem; border: 1px solid var(--tpl-line); border-radius: 1.4rem; color: var(--tpl-ink); cursor: pointer; text-align: center; font-size: 1rem; }
+.tpl-tienda-belleza .sk-choice small { font-size: 0.78rem; opacity: 0.75; }
+.tpl-tienda-belleza .sk-choice input { position: absolute; opacity: 0; pointer-events: none; }
+.tpl-tienda-belleza .sk-choice label:has(:focus-visible) { outline: 3px solid var(--brand-primary); outline-offset: 2px; }
+.tpl-tienda-belleza .sk-notice { margin: 0; padding: 1rem 1.1rem; border-radius: 1rem; background: var(--tpl-deep); color: var(--tpl-mut); font-size: 0.9rem; line-height: 1.5; }
+.tpl-tienda-belleza .sk-choice label { position: relative; }
+.tpl-tienda-belleza .sk-how .sk-choice label:has(:checked) { background: var(--tpl-dark); border-color: var(--tpl-dark); color: var(--tpl-on-dark); }
+.tpl-tienda-belleza .sk-name { text-align: left; }
+.tpl-tienda-belleza .sk-lines li:not(:has(img)) { grid-template-columns: auto 1fr auto; } .tpl-tienda-belleza .sk-lines li:not(:has(img)) .sk-name { grid-column: 1 / -1; }
+.tpl-tienda-belleza .sk-cart { max-width: none; }
+.tpl-tienda-belleza .sk-checkout { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); align-items: start; }
+.tpl-tienda-belleza .sk-main { display: grid; gap: 1.25rem; min-width: 0; }
+.tpl-tienda-belleza .sk-summary { display: grid; gap: 1rem; padding: 1.25rem; background: var(--tpl-surf); border-radius: 1.5rem; position: sticky; bottom: 0; box-shadow: 0 -0.5rem 1.5rem rgb(43 33 26 / 0.08); }
+.tpl-tienda-belleza .sk-summary .sk-totals { padding-top: 0; border-top: 0; }
+@media (min-width: 62rem) {
+  .tpl-tienda-belleza .sk-checkout { grid-template-columns: minmax(0, 1fr) 24rem; gap: 2.5rem; }
+  .tpl-tienda-belleza .sk-summary { top: 1.5rem; bottom: auto; box-shadow: none; border: 1px solid var(--tpl-line); }
+  .tpl-tienda-belleza .sk-summary::before { content: ''; }
+}
+.tpl-tienda-belleza .sk-cart { grid-template-columns: minmax(0, 1fr); }
+.tpl-tienda-belleza fieldset { min-width: 0; }
+.tpl-tienda-belleza select, .tpl-tienda-belleza input:not([type='radio']):not([type='checkbox']), .tpl-tienda-belleza textarea { width: 100%; box-sizing: border-box; text-overflow: ellipsis; }
+.tpl-tienda-belleza .sk-qty button, .tpl-tienda-belleza .sk-lines input { width: auto; }
+.tpl-tienda-belleza .sk-qty button { width: 2rem; }

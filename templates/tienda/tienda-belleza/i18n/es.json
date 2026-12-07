@@ -1,0 +1,32 @@
+{
+  "catalog": {
+    "title": "Catálogo"
+  },
+  "cart": {
+    "pageTitle": "Tu pedido"
+  },
+  "order": {
+    "title": "Seguimiento de tu pedido"
+  },
+  "item": {
+    "back": "← Volver al catálogo",
+    "consult": "Consultar"
+  },
+  "footer": {
+    "rights": "Todos los derechos reservados.",
+    "explore": "Explora",
+    "contact": "Escríbenos",
+    "shop": "Tienda",
+    "help": "Ayuda",
+    "faq": "Preguntas frecuentes",
+    "returns": "Cambios y devoluciones",
+    "phone": "Teléfono",
+    "email": "Correo"
+  },
+  "hero": {
+    "cta": "Pedir ahora"
+  },
+  "mode": {
+    "toggle": "Cambiar entre modo claro y oscuro"
+  }
+}

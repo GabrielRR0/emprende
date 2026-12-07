@@ -1,0 +1,14 @@
+---
+/** Seccion "opiniones": hasta 6 citas de clientes en tarjetas con comillas grandes. */
+import { QuotesBlock, items, text, type SectionProps } from '../../../../_compartido/ui';
+
+type Props = SectionProps;
+const { content, ctx } = Astro.props;
+const t = (value: unknown) => text(value, ctx.locale);
+const quotes = items(content.items).map((item) => ({ quote: t(item.quote), author: t(item.author), role: t(item.role) }));
+---
+<QuotesBlock id="opiniones" title={t(content.title)} eyebrow={t(content.eyebrow)} align="center" showcase={true} quotes={quotes} />
+
+<style>
+  :global(#opiniones) { background: var(--tpl-surf); border-block: 1px solid var(--tpl-line); }
+</style>

@@ -10,6 +10,23 @@ export function resolveView(site: SiteData, pathname: string): { locale: Locale;
   return page ? { locale: parsed.locale, page } : null;
 }
 
+/**
+ * Una seccion que el dueno aun no escribio (sin contenido guardado) muestra el texto de ejemplo de la plantilla (su
+ * fixtures/demo.json), el mismo de la vista previa: asi el sitio nunca sale en blanco. Una seccion con algo guardado no se toca.
+ */
+export function withExampleContent(page: SiteDataPage, template: RegisteredTemplate): SiteDataPage {
+  const example = template.fixtures.demo?.pages.find((p) => p.key === page.key);
+  if (!example) return page;
+  const isEmpty = (content: unknown) => typeof content !== 'object' || content === null || Object.keys(content).length === 0;
+  return {
+    ...page,
+    sections: page.sections.map((section) => {
+      const sample = example.sections.find((s) => s.key === section.key);
+      return sample && isEmpty(section.content) ? { ...section, content: sample.content } : section;
+    }),
+  };
+}
+
 export interface ContextInput {
   site: SiteData;
   page: SiteDataPage;

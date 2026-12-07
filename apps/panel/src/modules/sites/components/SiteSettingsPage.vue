@@ -3,7 +3,6 @@ import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';
 import { SITE_CURRENCIES, useSiteCurrency } from '../composables/useSiteCurrency';
 import { useSiteLanguages } from '../composables/useSiteLanguages';
-import BrandColorCard from './BrandColorCard.vue';
 
 const { t } = useI18n();
 const route = useRoute();
@@ -17,7 +16,6 @@ const money = useSiteCurrency(String(route.params.siteId));
       <h2 class="text-xl font-bold">{{ t('settings.title') }}</h2>
       <p class="hint">{{ t('settings.help') }}</p>
     </header>
-    <BrandColorCard :site-id="String(route.params.siteId)" />
     <p v-if="loading" class="hint" role="status">{{ t('common.loading') }}</p>
     <p v-if="error" class="alert" role="alert">{{ error }} <button class="btn btn-quiet !py-1" type="button" @click="load">{{ t('common.retry') }}</button></p>
 

@@ -145,6 +145,36 @@ describe('Sitios (e2e)', () => {
   });
 
   describeCase('sitios (e2e)', {
+    que: 'elegir la animacion entre paginas sin pisar el color (y al reves): el tema se mezcla; una animacion inventada se rechaza',
+    espera: 'zoom guardado con el color intacto; luego otro color conserva el zoom; "x" da 400',
+    ejecutar: async () => {
+      const animacion = await ana.as('patch')(`/api/sites/${anaSite}`).send({ theme: { transition: 'zoom' } });
+      const color = await ana.as('patch')(`/api/sites/${anaSite}`).send({ theme: { primary: '#aa0000' } });
+      const raro = await ana.as('patch')(`/api/sites/${anaSite}`).send({ theme: { transition: 'x' } });
+      return { animacion, color, raro: raro.status };
+    },
+    verificar: ({ animacion, color, raro }) => {
+      expect(animacion.body.theme).toMatchObject({ primary: '#112233', transition: 'zoom' });
+      expect(color.body.theme).toMatchObject({ primary: '#aa0000', transition: 'zoom' });
+      expect(raro).toBe(400);
+    },
+  });
+
+  describeCase('sitios (e2e)', {
+    que: 'el modo de color (claro, oscuro o ambos) se mezcla con el tema y uno inventado se rechaza',
+    espera: 'solo claro guardado con el color y la animacion intactos; "gris" da 400',
+    ejecutar: async () => {
+      const claro = await ana.as('patch')(`/api/sites/${anaSite}`).send({ theme: { mode: 'light' } });
+      const raro = await ana.as('patch')(`/api/sites/${anaSite}`).send({ theme: { mode: 'gris' } });
+      return { claro, raro: raro.status };
+    },
+    verificar: ({ claro, raro }) => {
+      expect(claro.body.theme).toMatchObject({ primary: '#aa0000', transition: 'zoom', mode: 'light' });
+      expect(raro).toBe(400);
+    },
+  });
+
+  describeCase('sitios (e2e)', {
     que: 'publicar y volver a borrador',
     espera: 'PUBLISHED con fecha; luego DRAFT; mis sitios lista solo el de Ana',
     ejecutar: async () => {

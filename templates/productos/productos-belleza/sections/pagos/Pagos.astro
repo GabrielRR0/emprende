@@ -1,0 +1,18 @@
+---
+/** Seccion "pagos": dos paneles, formas de pago (etiquetas) y cambios y devoluciones (con enlace a las preguntas). */
+import { PanelsBlock, items, text, type SectionProps } from '../../../../_compartido/ui';
+
+type Props = SectionProps;
+const { content, ctx } = Astro.props;
+const t = (value: unknown) => text(value, ctx.locale);
+const methods = items(content.items).map((item) => t(item.text)).filter(Boolean);
+const panels = [
+  { title: t(content.title), text: t(content.text), tags: methods },
+  { title: t(content.policyTitle), text: t(content.policyText), link: { label: ctx.t('pay.conditions'), href: '#faq' } },
+];
+---
+<PanelsBlock id="pagos" panels={panels} />
+
+<style>
+  :global(#pagos) { padding-block: 6rem 2.5rem; }
+</style>

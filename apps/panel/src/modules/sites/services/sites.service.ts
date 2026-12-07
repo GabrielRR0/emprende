@@ -52,8 +52,8 @@ export const sitesService = {
   create: (input: CreateSiteInput) => api<Site>('/sites', { method: 'POST', json: input }),
   /** Otra plantilla de la MISMA categoria: el contenido se conserva. */
   changeTemplate: (id: string, templateId: string) => api<Site>(`/sites/${encodeURIComponent(id)}`, { method: 'PATCH', json: { templateId } }),
-  /** Tema del sitio (color de marca, acento y letra). El API pide los tres valores juntos. */
-  changeTheme: (id: string, theme: SiteTheme) => api<Site>(`/sites/${encodeURIComponent(id)}`, { method: 'PATCH', json: { theme } }),
+  /** Tema del sitio: se manda SOLO lo que cambia (color, acento, letra o animacion); el API lo mezcla con lo guardado. */
+  changeTheme: (id: string, theme: Partial<SiteTheme>) => api<Site>(`/sites/${encodeURIComponent(id)}`, { method: 'PATCH', json: { theme } }),
   /** Idiomas del sitio: ['es'] (solo espanol) o ['es', 'en'] (el selector de idioma aparece solo con mas de uno). */
   changeLocales: (id: string, locales: Locale[]) => api<Site>(`/sites/${encodeURIComponent(id)}`, { method: 'PATCH', json: { locales } }),
   /** Moneda de los precios (no convierte los precios ya escritos; el API la rechaza con pedidos abiertos). */

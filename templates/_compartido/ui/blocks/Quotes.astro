@@ -5,18 +5,27 @@ import Section from '../Section.astro';
 interface Props {
   id: string;
   title?: string;
+  eyebrow?: string;
+  align?: 'start' | 'center';
+  /** Tarjetas con comillas grandes y un circulo junto al autor, sobre fondo claro. */
+  showcase?: boolean;
   quotes: Array<{ quote: string; author: string; role?: string }>;
 }
-const { id, title, quotes } = Astro.props;
+const { id, title, eyebrow, quotes, align, showcase = false } = Astro.props;
 const shown = quotes.filter((q) => q.quote !== '' && q.author !== '');
 ---
 {shown.length > 0 && (
-  <Section id={id} title={title} tone="soft">
-    <div class="ui-quotes">
+  <Section id={id} title={title} eyebrow={eyebrow} tone={showcase ? 'plain' : 'soft'} align={align}>
+    <div class:list={['ui-quotes', showcase && 'ui-quotes--showcase']}>
       {shown.map((q) => (
         <figure class="ui-quote">
+          {showcase && <span class="ui-quote__mark" aria-hidden="true">“</span>}
           <blockquote>{q.quote}</blockquote>
-          <figcaption><strong>{q.author}</strong>{q.role && <span> · {q.role}</span>}</figcaption>
+          {showcase ? (
+            <figcaption class="ui-quote__who"><span class="ui-quote__avatar"></span><span><strong>{q.author}</strong>{q.role && <small>{q.role}</small>}</span></figcaption>
+          ) : (
+            <figcaption><strong>{q.author}</strong>{q.role && <span> · {q.role}</span>}</figcaption>
+          )}
         </figure>
       ))}
     </div>
@@ -28,4 +37,11 @@ const shown = quotes.filter((q) => q.quote !== '' && q.author !== '');
   .ui-quote { margin: 0; padding: 1.5rem; background: #ffffff; color: #1a1a1a; border-radius: var(--tpl-radius, 0.5rem); border-left: 4px solid var(--brand-accent); }
   .ui-quote blockquote { margin: 0 0 1rem; font-size: 1.05rem; line-height: 1.6; }
   .ui-quote figcaption { font-size: 0.9rem; opacity: 0.8; }
+  .ui-quotes--showcase { grid-template-columns: repeat(auto-fit, minmax(min(100%, 18.75rem), 1fr)); }
+  .ui-quotes--showcase .ui-quote { display: flex; flex-direction: column; gap: 1.1rem; padding: 1.9rem; border: 0; border-radius: 1.6rem; background: var(--tpl-bg, #ffffff); color: inherit; }
+  .ui-quotes--showcase blockquote { margin: 0; font-size: 1.05rem; line-height: 1.65; opacity: 0.85; }
+  .ui-quote__mark { font-family: var(--tpl-heading-font, inherit); font-size: 4rem; line-height: 0.6; color: var(--tpl-gold, var(--brand-primary)); }
+  .ui-quote__who { display: flex; align-items: center; gap: 0.75rem; opacity: 1; }
+  .ui-quote__who small { display: block; font-size: 0.82rem; opacity: 0.75; }
+  .ui-quote__avatar { width: 2.75rem; height: 2.75rem; border-radius: 99px; background: var(--tpl-soft2, var(--brand-primary)); }
 </style>

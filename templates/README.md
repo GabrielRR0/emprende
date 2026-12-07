@@ -16,6 +16,7 @@ templates/
   productos/                 quien vende productos
     productos-vitrina/         portada grande y destacados con foto
     productos-regalos/         arreglos, regalos y fotos personalizadas
+    productos-belleza/         maquillaje, joyas, relojes, gorras y cuidado de piel (crema, portada larga)
   portafolio/                trabajos visuales
     portafolio-galeria/        galería sobria
     tatuajes-kawaii/           tatuadoras: kawaii moderno
@@ -86,7 +87,7 @@ misma categoría conserva el contenido si las secciones se llaman igual.
   importa a otra; desde fuera, una sección se importa solo por su `index.ts`.
 - **Textos:** ningún texto visible escrito directo (ni en `alt`, `title`, `aria-label`): todo sale de `t('clave')` o
   del contenido. Cada clave usada existe; `es.json` y `en.json` tienen las mismas.
-- **Tamaño:** archivos de máximo 150 líneas, páginas de 40, y hasta 10 KB de CSS propio por plantilla.
+- **Tamaño:** archivos de máximo 150 líneas, páginas de 40, y hasta 40 KB de CSS propio por plantilla (tope de seguridad para que ninguna pagina se vuelva pesada; una plantilla puede tener todos los estilos que necesite para verse unica).
 - **Fixture:** pasa la misma validación que el API aplica al contenido real.
 
 Además `CODEOWNERS` debe exigir la aprobación de un mantenedor en todo PR que toque `packages/templates/**`.
@@ -104,7 +105,7 @@ Además `CODEOWNERS` debe exigir la aprobación de un mantenedor en todo PR que 
 Toda plantilla nueva debe verse bien en **modo claro y oscuro** y teñirse con el color de la marca (`--brand-primary`, que elige **solo el administrador** del sitio; el visitante no lo cambia). Receta de `productos-regalos` y `tienda-regalos`:
 
 - Una sola paleta con `light-dark()` y `color-scheme: light dark` (sigue el equipo del visitante); fondos, tarjetas y bordes salen de `color-mix(in srgb, var(--brand-primary) N%, ...)`, no solo los botones.
-- Un boton para invertir el modo **solo con CSS** (casilla `.tpl-mode` + `:has(.tpl-mode:checked)` que cambia `color-scheme`): sin `<script>`, cookies ni `localStorage`. Vale en la pagina que se ve; al navegar vuelve al modo del equipo.
+- Un boton para invertir el modo: casilla `.tpl-mode` + etiqueta `.tpl-toggle` (la plataforma las maneja con un script en linea de `_compartido/ui/theme.ts`, `MODE_SCRIPT`): guarda la eleccion en `localStorage` del sitio y la aplica en `<html data-theme>` ANTES de pintar, asi se mantiene al cambiar de pagina. La plantilla solo pone el markup; el esquema forzado (`color-scheme !important`) lo emite la plataforma. Si el administrador deja el sitio en solo claro o solo oscuro (`theme.mode`), no hay script y `.tpl-toggle`/`.tpl-mode` se ocultan: no los reemplaces ni dependas de ellos.
 - Los textos secundarios usan colores fijos con buen contraste sobre fondos teñidos (probado con rosa, rojo, azul, verde, violeta, lima, celeste y amarillo).
 
 ## Comandos

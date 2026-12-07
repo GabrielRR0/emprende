@@ -1,20 +1,31 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { IsIn, IsOptional, IsString, Matches, MaxLength, MinLength, ValidateIf, ValidateNested } from 'class-validator';
-import { CURRENCIES, THEME_FONTS, type CurrencyCode, type Locale, type ThemeFont } from '@app/shared';
+import { CURRENCIES, THEME_FONTS, THEME_MODES, THEME_TRANSITIONS, type CurrencyCode, type Locale, type ThemeFont, type ThemeMode, type ThemeTransition } from '@app/shared';
 import { IsSiteLocales, Trim } from './site-fields';
 
 const HEX = /^#[0-9a-fA-F]{6}$/;
 
 class SiteThemeDto {
+  @IsOptional()
   @Matches(HEX, { message: 'primary debe ser un color #rrggbb' })
-  primary: string;
+  primary?: string;
 
+  @IsOptional()
   @Matches(HEX, { message: 'accent debe ser un color #rrggbb' })
-  accent: string;
+  accent?: string;
 
+  @IsOptional()
   @IsIn(THEME_FONTS)
-  font: ThemeFont;
+  font?: ThemeFont;
+
+  @IsOptional()
+  @IsIn(THEME_TRANSITIONS)
+  transition?: ThemeTransition;
+
+  @IsOptional()
+  @IsIn(THEME_MODES)
+  mode?: ThemeMode;
 }
 
 /** Cambios al sitio. El slug y la categoria no se cambian aqui (cambiar de categoria es otro sitio). */

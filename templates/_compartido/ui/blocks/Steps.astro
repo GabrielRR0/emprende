@@ -1,0 +1,29 @@
+---
+/** Pasos numerados (01, 02...) con una linea arriba de cada uno. Sin pasos no se pinta. */
+import Section from '../Section.astro';
+
+interface Props {
+  id: string;
+  title?: string;
+  eyebrow?: string;
+  steps: Array<{ title: string; text?: string }>;
+  tone?: 'plain' | 'soft';
+}
+const { id, title, eyebrow, steps, tone = 'plain' } = Astro.props;
+const shown = steps.filter((step) => step.title !== '');
+---
+{shown.length > 0 && (
+  <Section id={id} title={title} eyebrow={eyebrow} tone={tone} align="center">
+    <ol class="ui-steps">
+      {shown.map((step) => <li class="ui-step"><h3 class="ui-step__title">{step.title}</h3>{step.text && <p class="ui-step__text">{step.text}</p>}</li>)}
+    </ol>
+  </Section>
+)}
+
+<style>
+  .ui-steps { list-style: none; counter-reset: paso; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.5rem; text-align: left; }
+  .ui-step { counter-increment: paso; display: flex; flex-direction: column; gap: 0.75rem; padding-top: 1.25rem; border-top: 2px solid var(--tpl-ink, currentColor); }
+  .ui-step::before { content: counter(paso, decimal-leading-zero); font-family: var(--tpl-heading-font, inherit); font-size: 2.75rem; font-weight: 600; line-height: 1; color: var(--tpl-gold, var(--brand-primary)); }
+  .ui-step__title { margin: 0; font-size: 1.2rem; font-weight: 600; }
+  .ui-step__text { margin: 0; font-size: 0.95rem; line-height: 1.6; opacity: 0.8; }
+</style>

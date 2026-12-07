@@ -1,0 +1,52 @@
+---
+/** Visitanos: a la izquierda rotulo, titulo, direccion, referencia, horario y "Como llegar"; a la derecha un panel de mapa con el enlace. */
+import Button from '../Button.astro';
+import Heading from '../Heading.astro';
+import Icon from '../Icon.astro';
+import Link from '../Link.astro';
+import Section from '../Section.astro';
+import type { RenderContext } from '../types';
+
+interface Props {
+  id: string;
+  title?: string;
+  eyebrow?: string;
+  address: string;
+  reference?: string;
+  hours?: string;
+  mapUrl?: string | null;
+  ctx: RenderContext;
+}
+const { id, title, eyebrow, address, reference, hours, mapUrl, ctx } = Astro.props;
+const directions = mapUrl ?? (address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}` : null);
+---
+{address && (
+  <Section id={id} tone="soft">
+    <div class="ui-visit">
+      <div class="ui-visit__text">
+        {eyebrow && <p class="ui-visit__eyebrow">{eyebrow}</p>}
+        {title && <Heading level={2}>{title}</Heading>}
+        <p class="ui-visit__address">{address}</p>
+        {reference && <p>{reference}</p>}
+        {hours && <p class="ui-visit__hours">{hours}</p>}
+        {directions && <div><Button href={directions}>{ctx.t('ui.directions')}</Button></div>}
+      </div>
+      <div class="ui-visit__map">
+        {directions && <Link href={directions} class="ui-visit__pin"><Icon name="pin" /> {ctx.t('ui.directions')}</Link>}
+      </div>
+    </div>
+  </Section>
+)}
+
+<style>
+  .ui-visit { display: flex; flex-wrap: wrap; gap: 3rem; align-items: stretch; }
+  .ui-visit__text { flex: 1 1 24rem; display: flex; flex-direction: column; justify-content: center; gap: 1.1rem; }
+  .ui-visit__text p { margin: 0; line-height: 1.7; opacity: 0.85; }
+  .ui-visit__text :global(.ui-heading) { margin: 0; font-size: clamp(2rem, 4.2vw, 2.9rem); line-height: 1.04; }
+  .ui-visit__text :global(.ui-button) { border-radius: 99px; padding: 0.85rem 1.7rem; background: var(--tpl-ink, var(--brand-primary)); border-color: var(--tpl-ink, var(--brand-primary)); color: var(--tpl-bg, var(--brand-on-primary)); }
+  .ui-visit__eyebrow { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--tpl-brand-t, var(--brand-primary)); opacity: 1 !important; }
+  .ui-visit__address { font-size: 1.15rem; }
+  .ui-visit__hours { white-space: pre-line; }
+  .ui-visit__map { flex: 1 1 28rem; min-height: 21rem; display: grid; place-items: center; border-radius: 1.75rem; background: repeating-linear-gradient(45deg, color-mix(in srgb, currentColor 7%, transparent), color-mix(in srgb, currentColor 7%, transparent) 0.9rem, color-mix(in srgb, currentColor 2%, transparent) 0.9rem, color-mix(in srgb, currentColor 2%, transparent) 1.75rem); }
+  .ui-visit :global(.ui-visit__pin) { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.65rem 1.2rem; border-radius: 99px; background: var(--tpl-card-bg, #ffffff); color: inherit; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; }
+</style>

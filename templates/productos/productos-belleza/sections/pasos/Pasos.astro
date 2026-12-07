@@ -1,0 +1,14 @@
+---
+/** Seccion "pasos": como pedir, en hasta 4 pasos numerados. */
+import { StepsBlock, items, text, type SectionProps } from '../../../../_compartido/ui';
+
+type Props = SectionProps;
+const { content, ctx } = Astro.props;
+const t = (value: unknown) => text(value, ctx.locale);
+const steps = items(content.items).map((item) => ({ title: t(item.title), text: t(item.text) }));
+---
+<StepsBlock id="pasos" title={t(content.title)} eyebrow={t(content.eyebrow)} steps={steps} />
+
+<style>
+  :global(#pasos) { padding-bottom: 2.5rem; }
+</style>

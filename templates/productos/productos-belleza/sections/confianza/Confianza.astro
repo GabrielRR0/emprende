@@ -1,0 +1,12 @@
+---
+/** Seccion "confianza": por que comprar con nosotros (hasta 4 razones con icono) y una franja de cifras. */
+import { FeaturesBlock, items, text, type SectionProps } from '../../../../_compartido/ui';
+
+type Props = SectionProps;
+const { content, ctx } = Astro.props;
+const t = (value: unknown) => text(value, ctx.locale);
+const icons = ['shield', 'truck', 'card', 'chat'] as const;
+const reasons = items(content.items).map((item, index) => ({ title: t(item.title), text: t(item.text), icon: icons[index % icons.length] }));
+const stats = items(content.stats).map((item) => ({ value: t(item.value), label: t(item.label) }));
+---
+<FeaturesBlock id="confianza" title={t(content.title)} intro={t(content.intro)} eyebrow={t(content.eyebrow)} items={reasons} stats={stats} />

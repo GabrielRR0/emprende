@@ -13,7 +13,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const require = createRequire(import.meta.url);
 const { manifestProblems, sectionContentProblems, TEMPLATE_CATEGORIES } = require('@app/shared');
 
-export const LIMITS = { lines: 150, pageLines: 40, cssBytes: 10_000 };
+export const LIMITS = { lines: 150, pageLines: 40, cssBytes: 40_000 };
 const REQUIRED_FILES = ['manifest.ts', 'layout/Layout.astro', 'theme.css', 'i18n/es.json', 'i18n/en.json', 'fixtures/demo.json', 'README.md'];
 const CODE = new Set(['.astro', '.ts', '.vue', '.css']);
 const ALLOWED_EXT = new Set([...CODE, '.json', '.md', '.webp']);

@@ -17,7 +17,7 @@ const deferred = <T>() => {
 beforeEach(() => vi.clearAllMocks());
 
 describe('color de marca del sitio', () => {
-  it('guarda el color nuevo conservando el acento y la letra', async () => {
+  it('guarda solo el color nuevo (el API conserva el acento, la letra y la animacion)', async () => {
     service.get.mockResolvedValue(site('#1f6feb'));
     service.changeTheme.mockResolvedValue(site('#c4155f'));
     const view = useSiteBrand('s1');
@@ -25,7 +25,7 @@ describe('color de marca del sitio', () => {
     view.pick('#C4155F');
     expect(view.dirty.value).toBe(true);
     await view.save();
-    expect(service.changeTheme).toHaveBeenCalledWith('s1', { primary: '#c4155f', accent: '#f59e0b', font: 'system' });
+    expect(service.changeTheme).toHaveBeenCalledWith('s1', { primary: '#c4155f' });
     expect(view.dirty.value).toBe(false);
     expect(view.saved.value).toBe(true);
   });

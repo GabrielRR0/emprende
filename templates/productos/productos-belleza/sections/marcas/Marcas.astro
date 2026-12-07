@@ -1,0 +1,24 @@
+---
+/** Seccion "marcas": franja con los nombres de las marcas que vende la tienda. */
+import { items, text, type SectionProps } from '../../../../_compartido/ui';
+
+type Props = SectionProps;
+const { content, ctx } = Astro.props;
+const t = (value: unknown) => text(value, ctx.locale);
+const brands = items(content.items).map((item) => t(item.name)).filter(Boolean);
+---
+{brands.length > 0 && (
+  <section class="tpl-brands" aria-label={t(content.eyebrow) || undefined}>
+    <div class="ui-container">
+      {t(content.eyebrow) && <p class="tpl-brands__label">{t(content.eyebrow)}</p>}
+      <ul class="tpl-brands__list">{brands.map((name) => <li>{name}</li>)}</ul>
+    </div>
+  </section>
+)}
+
+<style>
+  .tpl-brands { padding: 2rem 0; background: var(--tpl-surf); border-block: 1px solid var(--tpl-line); text-align: center; }
+  .tpl-brands__label { margin: 0 0 1rem; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; }
+  .tpl-brands__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 3rem; }
+  .tpl-brands__list li { font-family: var(--tpl-heading-font); font-size: 1.5rem; font-weight: 600; letter-spacing: 0.14em; color: var(--tpl-mut); }
+</style>

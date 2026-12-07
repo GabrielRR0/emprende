@@ -1,0 +1,29 @@
+{
+  "hero": {
+    "cta": "Pedir ahora"
+  },
+  "cat": {
+    "more": "Ver colección"
+  },
+  "mode": {
+    "toggle": "Cambiar entre modo claro y oscuro"
+  },
+  "footer": {
+    "rights": "Todos los derechos reservados.",
+    "explore": "Explora",
+    "contact": "Escríbenos",
+    "shop": "Tienda",
+    "help": "Ayuda",
+    "faq": "Preguntas frecuentes",
+    "returns": "Cambios y devoluciones",
+    "phone": "Teléfono",
+    "email": "Correo"
+  },
+  "card": {
+    "badge": "Destacado",
+    "action": "Pedir este producto"
+  },
+  "pay": {
+    "conditions": "Leer las condiciones →"
+  }
+}

@@ -12,6 +12,7 @@ import type { CreateSiteDto } from '../../contracts/dto/create-site.dto';
 import type { UpdateSiteDto } from '../../contracts/dto/update-site.dto';
 import type { SiteResource } from '../../contracts/resources';
 import { publicSiteCacheKey } from '../../utils/site-address';
+import { mergeTheme } from '../../utils/site-mapper';
 import { SitePolicy } from '../access/site.policy';
 import { SiteCatalogService } from '../catalog/site-catalog.service';
 
@@ -82,7 +83,8 @@ export class SiteWriteService {
         data: {
           name: dto.name,
           templateId: dto.templateId,
-          theme: dto.theme ? { ...dto.theme } : undefined,
+          // Se mezcla con el tema guardado: quien cambia solo el color no pisa la animacion (ni al reves) con una copia vieja.
+          theme: dto.theme ? { ...mergeTheme(current.theme, dto.theme) } : undefined,
           locales: dto.locales,
           currency: dto.currency,
           storeTemplateId: dto.storeTemplateId,

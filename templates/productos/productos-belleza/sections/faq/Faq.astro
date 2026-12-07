@@ -1,0 +1,14 @@
+---
+/** Seccion "faq": preguntas frecuentes desplegables. */
+import { FaqBlock, items, text, type SectionProps } from '../../../../_compartido/ui';
+
+type Props = SectionProps;
+const { content, ctx } = Astro.props;
+const t = (value: unknown) => text(value, ctx.locale);
+const faqs = items(content.items).map((item) => ({ q: t(item.q), a: t(item.a) }));
+---
+<FaqBlock id="faq" title={t(content.title)} faqs={faqs} />
+
+<style>
+  :global(#faq) { padding-block: 3.5rem 6rem; }
+</style>

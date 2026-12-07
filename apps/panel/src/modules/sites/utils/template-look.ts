@@ -28,6 +28,8 @@ const DARK: Base = { bg: '#0f1115', ink: '#f4f5f7', mut: '#aab0bd', card: '#1a1d
 const BY_TEMPLATE: Record<string, Partial<Base> & { dark?: boolean }> = {
   'productos-regalos': { bg: '#fff7fa', ink: '#2a1220', mut: '#5c3347', card: '#fde9f1', radius: '18px', image: 'linear-gradient(135deg,#f9a8c9,#fcd9a8)' },
   'tienda-regalos': { bg: '#fff7fa', ink: '#2a1220', mut: '#5c3347', card: '#fde9f1', radius: '18px', image: 'linear-gradient(135deg,#f9a8c9,#fcd9a8)' },
+  'productos-belleza': { bg: '#f5ede0', ink: '#2b211a', mut: '#5e5145', card: '#fbf7f0', radius: '24px', image: 'linear-gradient(160deg,#ebd5bd,#d9bc9b)' },
+  'tienda-belleza': { bg: '#f5ede0', ink: '#2b211a', mut: '#5e5145', card: '#fbf7f0', radius: '24px', image: 'linear-gradient(160deg,#ebd5bd,#d9bc9b)' },
   'servicios-estudio': { dark: true },
   'tatuajes-kawaii': { bg: '#fff5fb', ink: '#2b1233', mut: '#6a4577', card: '#fde4f4', radius: '22px', image: 'linear-gradient(135deg,#ffc2e6,#c9b6ff)' },
   'tatuajes-japones': { dark: true, bg: '#120d0d', ink: '#f6ede4', mut: '#cbb9a8', card: '#1d1414', radius: '2px', pill: '2px', font: SERIF, image: 'linear-gradient(135deg,#3a1218,#0c0707)' },

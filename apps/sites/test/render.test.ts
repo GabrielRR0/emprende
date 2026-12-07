@@ -29,8 +29,8 @@ const cases = listTemplates().flatMap((template) => {
 });
 
 describe('plantillas: cada pagina con su fixture', () => {
-  it('hay 8 plantillas de sitio y 3 de tienda', () => {
-    expect(listTemplates().map((t) => t.manifest.category).sort()).toEqual(['local', 'portafolio', 'portafolio', 'portafolio', 'productos', 'productos', 'servicios', 'servicios', 'tienda', 'tienda', 'tienda']);
+  it('hay 9 plantillas de sitio y 4 de tienda', () => {
+    expect(listTemplates().map((t) => t.manifest.category).sort()).toEqual(['local', 'portafolio', 'portafolio', 'portafolio', 'productos', 'productos', 'productos', 'servicios', 'servicios', 'tienda', 'tienda', 'tienda', 'tienda']);
   });
 
   it.each(cases)('%s (%s) %s', async (id, locale, pageKey) => {
@@ -40,8 +40,13 @@ describe('plantillas: cada pagina con su fixture', () => {
     expect(html).toContain(`<html lang="${locale}"`);
     expect(html).toContain('<main id="contenido">');
     expect(html).toContain(site.name.replace('&', '&amp;'));
-    // Solo las plantillas de tienda llevan islas (su script de hidratacion); las de sitio, ningun <script>.
-    if (template.manifest.kind === 'site') expect(html).not.toMatch(/<script\b/);
+    // Solo las plantillas de tienda llevan islas (su script de hidratacion); las de sitio, como mucho el script en linea que
+    // recuerda la eleccion claro/oscuro de la visita.
+    if (template.manifest.kind === 'site') {
+      expect(html).not.toMatch(/<script\b[^>]*\bsrc=/);
+      expect(html.match(/<script\b/g) ?? []).toHaveLength(1);
+      expect(html).toContain("localStorage.getItem(k)");
+    }
     expect(html).not.toMatch(/\sstyle="/);
     expect(html.replace(/<astro-island[^>]*>/g, '')).not.toMatch(/\son[a-z]+=/);
     // Ninguna clave de traduccion sin resolver (t() devuelve la clave si no la encuentra).
@@ -59,13 +64,28 @@ describe('plantillas "regalos": claro/oscuro y color de la marca', () => {
     return render(template, tweak ? tweak(demoSite(template)!) : demoSite(template)!, pageKey);
   };
 
-  it('llevan el boton claro/oscuro (casilla con su etiqueta) y ningun script', async () => {
+  it('llevan el boton claro/oscuro (casilla con su etiqueta) y, como unico script, el que recuerda la eleccion de la visita', async () => {
     for (const [id, page] of [['productos-regalos', 'home'], ['tienda-regalos', 'catalogo'], ['servicios-estudio', 'home'], ['tatuajes-kawaii', 'home'], ['tatuajes-japones', 'home']] as const) {
       const html = await rendered(id, page);
       expect(html).toContain('id="tpl-mode"');
       expect(html).toContain('aria-label="Cambiar entre modo claro y oscuro"');
-      if (id === 'productos-regalos') expect(html).not.toMatch(/<script\b/);
+      if (id === 'productos-regalos') expect(html.match(/<script\b/g)).toHaveLength(1);
     }
+  });
+
+  it('si el dueno fija el modo claro u oscuro no hay boton visible, ni script, y el esquema queda fijo', async () => {
+    for (const mode of ['light', 'dark'] as const) {
+      const html = await rendered('productos-regalos', 'home', (site) => ({ ...site, theme: { ...site.theme, mode } }));
+      expect(html).not.toMatch(/<script\b/);
+      expect(html).toContain(`color-scheme:${mode}!important`);
+      expect(html).toContain('.tpl-toggle,.tpl-mode{display:none!important}');
+    }
+  });
+
+  it('con ambos modos la eleccion guardada de la visita se aplica sobre el sistema', async () => {
+    const html = await rendered('productos-regalos', 'home');
+    expect(html).toContain(":root[data-theme=dark]");
+    expect(html).not.toContain('.tpl-toggle,.tpl-mode{display:none!important}');
   });
 
   it('el color que elige el administrador es el de la hoja (--brand-primary), y uno invalido no entra', async () => {

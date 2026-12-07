@@ -1,0 +1,32 @@
+{
+  "catalog": {
+    "title": "Catalog"
+  },
+  "cart": {
+    "pageTitle": "Your order"
+  },
+  "order": {
+    "title": "Track your order"
+  },
+  "item": {
+    "back": "← Back to the catalog",
+    "consult": "Ask for price"
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "explore": "Explore",
+    "contact": "Write to us",
+    "shop": "Shop",
+    "help": "Help",
+    "faq": "FAQ",
+    "returns": "Returns and exchanges",
+    "phone": "Phone",
+    "email": "Email"
+  },
+  "hero": {
+    "cta": "Order now"
+  },
+  "mode": {
+    "toggle": "Switch between light and dark mode"
+  }
+}

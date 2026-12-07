@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { formatMoney, type CurrencyCode, type Locale, type StoreLocation } from '@app/shared';
 import { createStoreApi, type StoreApiError } from '../api';
 import { cartFor } from '../cart-store';
@@ -28,8 +28,13 @@ const props = defineProps<{
 
 const api = createStoreApi();
 const cart = cartFor(props.slug);
-const lines = useStore(cart.$lines);
-const subtotal = useStore(cart.$subtotal);
+// El carrito vive en el navegador: hasta montar se pinta vacio, igual que el HTML del servidor (si no, la hidratacion no coincide).
+const ready = ref(false);
+onMounted(() => (ready.value = true));
+const storedLines = useStore(cart.$lines);
+const storedSubtotal = useStore(cart.$subtotal);
+const lines = computed(() => (ready.value ? storedLines.value : []));
+const subtotal = computed(() => (ready.value ? storedSubtotal.value : null));
 
 const name = ref('');
 const phone = ref('');
@@ -101,26 +106,34 @@ async function submit() {
     <template v-else>
       <h2>{{ tr(locale, 'cart.title') }}</h2>
       <p v-if="lines.length === 0" class="sk-empty">{{ tr(locale, 'cart.empty') }}</p>
-      <ul v-else class="sk-lines">
-        <li v-for="l in lines" :key="lineKey(l)">
-          <img v-if="mediaUrl(mediaBaseUrl, l.image, 'thumb')" :src="mediaUrl(mediaBaseUrl, l.image, 'thumb')!" :alt="l.name" width="60" height="40" />
-          <span class="sk-name">{{ l.name }}<small v-if="l.variantName"> · {{ l.variantName }}</small></span>
-          <input type="number" min="1" max="99" :value="l.quantity" :aria-label="tr(locale, 'cart.quantity')" :disabled="submitting" @change="cart.setQuantity(lineKey(l), Number(($event.target as HTMLInputElement).value))" />
-          <span>{{ l.unitPrice === null ? tr(locale, 'cart.consult') : money(l.unitPrice * l.quantity) }}</span>
-          <button type="button" class="sk-link" :disabled="submitting" @click="cart.remove(lineKey(l))">{{ tr(locale, 'cart.remove') }}</button>
-        </li>
-      </ul>
-
-      <form v-if="lines.length" class="sk-checkout" @submit.prevent="submit">
+      <form v-else class="sk-checkout" @submit.prevent="submit">
+        <div class="sk-main">
+        <ul class="sk-lines">
+          <li v-for="l in lines" :key="lineKey(l)">
+            <img v-if="mediaUrl(mediaBaseUrl, l.image, 'thumb')" :src="mediaUrl(mediaBaseUrl, l.image, 'thumb')!" :alt="l.name" width="60" height="40" />
+            <span class="sk-name">{{ l.name }}<small v-if="l.variantName"> · {{ l.variantName }}</small></span>
+            <span class="sk-qty" role="group" :aria-label="tr(locale, 'cart.quantity')">
+              <button type="button" :disabled="submitting" :aria-label="tr(locale, 'cart.less')" @click="cart.setQuantity(lineKey(l), l.quantity - 1)">−</button>
+              <output>{{ l.quantity }}</output>
+              <button type="button" :disabled="submitting || l.quantity >= 99" :aria-label="tr(locale, 'cart.more')" @click="cart.setQuantity(lineKey(l), l.quantity + 1)">+</button>
+            </span>
+            <span>{{ l.unitPrice === null ? tr(locale, 'cart.consult') : money(l.unitPrice * l.quantity) }}</span>
+            <button type="button" class="sk-link" :disabled="submitting" @click="cart.remove(lineKey(l))">{{ tr(locale, 'cart.remove') }}</button>
+          </li>
+        </ul>
+        <div v-if="locations.length > 0 && canDeliver" class="sk-how">
+          <h3>{{ tr(locale, 'checkout.how') }}</h3>
+          <div class="sk-choice">
+            <label><input v-model="fulfillment" type="radio" value="PICKUP" /><strong>{{ tr(locale, 'checkout.pickup') }}</strong><small>{{ tr(locale, 'checkout.pickupHint') }}</small></label>
+            <label><input v-model="fulfillment" type="radio" value="DELIVERY" /><strong>{{ tr(locale, 'checkout.delivery') }}</strong><small>{{ tr(locale, 'checkout.deliveryHint') }}</small></label>
+          </div>
+        </div>
+        <p class="sk-notice">{{ tr(locale, 'checkout.noPay') }}</p>
         <fieldset :disabled="submitting">
           <legend>{{ tr(locale, 'checkout.title') }}</legend>
           <label>{{ tr(locale, 'checkout.name') }}<input v-model="name" required minlength="2" maxlength="80" autocomplete="name" /></label>
           <label>{{ tr(locale, 'checkout.phone') }}<input v-model="phone" required type="tel" maxlength="20" autocomplete="tel" /></label>
           <label>{{ tr(locale, 'checkout.email') }}<input v-model="email" type="email" maxlength="160" autocomplete="email" /></label>
-          <div v-if="locations.length > 0 && canDeliver" class="sk-choice">
-            <label><input v-model="fulfillment" type="radio" value="PICKUP" /> {{ tr(locale, 'checkout.pickup') }}</label>
-            <label><input v-model="fulfillment" type="radio" value="DELIVERY" /> {{ tr(locale, 'checkout.delivery') }}</label>
-          </div>
           <label v-if="fulfillment === 'PICKUP'">{{ tr(locale, 'checkout.location') }}
             <select v-model="locationId" required><option v-for="p in locations" :key="p.id" :value="p.id">{{ props.locale === 'en' && p.name.en ? p.name.en : p.name.es }} — {{ p.address }}</option></select>
           </label>
@@ -133,6 +146,8 @@ async function submit() {
           </template>
           <label>{{ tr(locale, 'checkout.note') }}<textarea v-model="note" maxlength="500" rows="2"></textarea></label>
         </fieldset>
+        </div>
+        <div class="sk-summary">
         <dl class="sk-totals">
           <dt>{{ tr(locale, 'cart.subtotal') }}</dt><dd>{{ subtotal === null ? tr(locale, 'cart.consult') : money(subtotal) }}</dd>
           <template v-if="fulfillment === 'DELIVERY'"><dt>{{ tr(locale, 'cart.delivery') }}</dt><dd>{{ money(fee) }}</dd></template>
@@ -141,6 +156,7 @@ async function submit() {
         <Turnstile ref="turnstile" :site-key="turnstileSiteKey" @token="token = $event" />
         <p v-if="error" role="alert" class="sk-error">{{ error }}</p>
         <button type="submit" class="sk-button" :disabled="!canSend">{{ submitting ? tr(locale, 'checkout.submitting') : tr(locale, 'checkout.submit') }}</button>
+        </div>
       </form>
     </template>
   </section>

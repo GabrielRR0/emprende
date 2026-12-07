@@ -6,8 +6,11 @@ import { env } from '@/config/env';
 import { useChangeTemplate } from '../composables/useChangeTemplate';
 import type { TemplateSummary } from '../services/sites.service';
 import { templateLook } from '../utils/template-look';
+import BrandColorCard from './BrandColorCard.vue';
+import ColorModeCard from './ColorModeCard.vue';
 import TemplateThumb from './TemplateThumb.vue';
 import TemplatePreview from './TemplatePreview.vue';
+import TransitionCard from './TransitionCard.vue';
 
 const { t, locale } = useI18n();
 const route = useRoute();
@@ -19,6 +22,10 @@ const appliedName = computed(() => {
   const found = visible.value.find((tpl) => tpl.id === applied.value);
   return found ? label(found.name) : '';
 });
+
+function recolor(primary: string) {
+  if (site.value) site.value = { ...site.value, theme: { ...site.value.theme, primary } };
+}
 
 /** La plantilla que se mira en grande y si ya se pidio confirmar el cambio. */
 const selectedId = ref('');
@@ -45,6 +52,11 @@ async function confirmApply() {
       <h2 class="text-xl font-bold">{{ t('template.heading') }}</h2>
       <p class="hint">{{ t('template.help') }}</p>
     </header>
+    <!-- El color de la marca se elige junto al diseño: las miniaturas de abajo se tiñen con el color elegido. -->
+    <BrandColorCard :site-id="String(route.params.siteId)" @changed="recolor" />
+    <ColorModeCard :site-id="String(route.params.siteId)" />
+    <!-- La animacion entre paginas es parte del diseño: va aqui, junto a la plantilla, para encontrarla a primera vista. -->
+    <TransitionCard :site-id="String(route.params.siteId)" />
 
     <p v-if="loading" class="hint" role="status">{{ t('common.loading') }}</p>
     <p v-if="error" class="alert" role="alert">{{ error }} <button class="btn btn-quiet !py-1" type="button" @click="load">{{ t('common.retry') }}</button></p>

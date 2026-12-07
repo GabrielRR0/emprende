@@ -179,6 +179,31 @@ export default {
     empty: 'Aún no tienes productos. Agrega el primero para mostrarlo aquí.',
     full: 'Ya tienes {max} destacados, el máximo. Quita uno para elegir otro.',
   },
+  colorMode: {
+    title: 'Modo claro u oscuro',
+    help: 'Elige cómo se ve tu sitio: que cada visita escoja entre claro y oscuro, o dejarlo fijo en uno solo.',
+    saved: 'Listo: tu sitio usa este modo.',
+    kinds: {
+      both: { name: 'Claro y oscuro', text: 'Quien visita tu sitio elige, y su elección se mantiene al cambiar de página.' },
+      light: { name: 'Solo claro', text: 'Todas las visitas ven el modo claro; no se muestra el botón.' },
+      dark: { name: 'Solo oscuro', text: 'Todas las visitas ven el modo oscuro; no se muestra el botón.' },
+    },
+  },
+  transition: {
+    title: 'Animación entre páginas',
+    help: 'Cómo aparece una página cuando tus visitas pasan de una a otra (por ejemplo de Inicio a Nosotros).',
+    active: 'En uso',
+    hover: 'Pasa el mouse sobre una opción para ver cómo se mueve.',
+    saved: 'Listo: tu sitio usa esta animación.',
+    note: 'Quien tiene activado «reducir movimiento» en su equipo no ve ninguna. En navegadores antiguos el cambio es directo.',
+    kinds: {
+      none: { name: 'Sin animación', text: 'El cambio es directo, sin efectos.' },
+      fade: { name: 'Desvanecer', text: 'Una página se funde suavemente en la otra.' },
+      slide: { name: 'Deslizar', text: 'La nueva página entra desde el lado.' },
+      zoom: { name: 'Acercar', text: 'La nueva página aparece con un leve zoom.' },
+      blur: { name: 'Difuminar', text: 'Se desenfoca una y se enfoca la siguiente.' },
+    },
+  },
   products: {
     title: 'Productos y servicios',
     help: 'Lo que vendes u ofreces. Marca los mejores como destacados y aparecen primero en tu inicio.',

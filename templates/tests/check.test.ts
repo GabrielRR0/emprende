@@ -31,7 +31,7 @@ describe('template:check', () => {
     const { general, results } = await checkAll(PKG);
     expect(general).toEqual([]);
     expect(results.filter((r: { problems: string[] }) => r.problems.length > 0)).toEqual([]);
-    expect(results).toHaveLength(11);
+    expect(results).toHaveLength(13);
   });
 
   it('una copia sin cambios pasa (control de las pruebas de abajo)', async () => {

@@ -1,0 +1,42 @@
+---
+/** Tarjeta oscura de invitacion: rotulo, titulo, texto y boton a la izquierda; a la derecha lo que se ofrece, con un visto. */
+import Button from '../Button.astro';
+import Heading from '../Heading.astro';
+import Section from '../Section.astro';
+
+interface Props {
+  id: string;
+  title: string;
+  eyebrow?: string;
+  text?: string;
+  points?: string[];
+  label: string;
+  href: string | null;
+}
+const { id, title, eyebrow, text, points = [], label, href } = Astro.props;
+---
+{title && (
+  <Section id={id}>
+    <div class="ui-advice">
+      <div class="ui-advice__main">
+        {eyebrow && <p class="ui-advice__eyebrow">{eyebrow}</p>}
+        <Heading level={2}>{title}</Heading>
+        {text && <p class="ui-advice__text">{text}</p>}
+        <div><Button href={href}>{label}</Button></div>
+      </div>
+      {points.length > 0 && <ul class="ui-advice__list">{points.map((point) => <li>{point}</li>)}</ul>}
+    </div>
+  </Section>
+)}
+
+<style>
+  .ui-advice { display: flex; flex-wrap: wrap; gap: 2.5rem 4rem; align-items: center; padding: clamp(1.75rem, 5vw, 3.5rem); border-radius: 2.25rem; background: var(--tpl-dark, var(--tpl-ink, #1a1a1a)); color: var(--tpl-on-dark, var(--tpl-bg, #ffffff)); }
+  .ui-advice__main { flex: 1 1 26rem; display: grid; gap: 1.1rem; }
+  .ui-advice__main :global(.ui-heading) { margin: 0; font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.04; }
+  .ui-advice__main :global(.ui-button) { border-radius: 99px; padding: 0.9rem 1.9rem; background: var(--tpl-on-dark, var(--tpl-bg, #ffffff)); border-color: var(--tpl-on-dark, var(--tpl-bg, #ffffff)); color: var(--tpl-dark, var(--tpl-ink, #1a1a1a)); }
+  .ui-advice__eyebrow { margin: 0; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--tpl-gold-on-dark, var(--brand-primary)); }
+  .ui-advice__text { margin: 0; font-size: 1.05rem; line-height: 1.7; opacity: 0.85; }
+  .ui-advice__list { flex: 1 1 22rem; list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem; }
+  .ui-advice__list li { display: flex; gap: 0.9rem; align-items: flex-start; padding: 1.1rem 1.25rem; border-radius: 1.25rem; background: color-mix(in srgb, var(--tpl-on-dark, #ffffff) 10%, transparent); line-height: 1.5; }
+  .ui-advice__list li::before { content: '✓'; flex: none; display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 99px; background: var(--tpl-gold-on-dark, var(--brand-primary)); color: var(--tpl-dark, #1a1a1a); font-size: 0.85rem; font-weight: 700; }
+</style>

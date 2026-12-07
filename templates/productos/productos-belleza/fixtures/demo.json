@@ -1,0 +1,966 @@
+{
+  "name": "AUREA",
+  "locales": [
+    "es",
+    "en"
+  ],
+  "theme": {
+    "primary": "#a8754a",
+    "accent": "#7e5319",
+    "font": "system"
+  },
+  "badge": true,
+  "pages": [
+    {
+      "key": "home",
+      "sections": [
+        {
+          "key": "hero",
+          "content": {
+            "eyebrow": {
+              "es": "Belleza · Joyas · Accesorios",
+              "en": "Beauty · Jewelry · Accessories"
+            },
+            "title": {
+              "es": "Elegancia para cada día",
+              "en": "Everyday elegance"
+            },
+            "subtitle": {
+              "es": "Maquillaje de tus marcas favoritas, joyas, relojes, gorras y cuidado de piel, elegidos uno a uno para ti.",
+              "en": "Makeup from your favorite brands, jewelry, watches, caps and skincare, picked one by one for you."
+            },
+            "tags": [
+              {
+                "text": {
+                  "es": "Marcas originales",
+                  "en": "Original brands"
+                }
+              },
+              {
+                "text": {
+                  "es": "Envíos a todo el país",
+                  "en": "Nationwide shipping"
+                }
+              },
+              {
+                "text": {
+                  "es": "Asesoría personalizada",
+                  "en": "Personal advice"
+                }
+              }
+            ],
+            "ctaLabel": {
+              "es": "Ver destacados",
+              "en": "See featured"
+            },
+            "cta2Label": {
+              "es": "Cómo comprar",
+              "en": "How to buy"
+            }
+          }
+        },
+        {
+          "key": "marcas",
+          "content": {
+            "eyebrow": {
+              "es": "Trabajamos con las mejores marcas",
+              "en": "We work with the best brands"
+            },
+            "items": [
+              {
+                "name": {
+                  "es": "MAISON",
+                  "en": "MAISON"
+                }
+              },
+              {
+                "name": {
+                  "es": "LUMIÈRE",
+                  "en": "LUMIÈRE"
+                }
+              },
+              {
+                "name": {
+                  "es": "VELOUR",
+                  "en": "VELOUR"
+                }
+              },
+              {
+                "name": {
+                  "es": "ORO&CO",
+                  "en": "ORO&CO"
+                }
+              },
+              {
+                "name": {
+                  "es": "CHRONOS",
+                  "en": "CHRONOS"
+                }
+              },
+              {
+                "name": {
+                  "es": "ÉCLAT",
+                  "en": "ÉCLAT"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "categorias",
+          "content": {
+            "eyebrow": {
+              "es": "Explora",
+              "en": "Explore"
+            },
+            "title": {
+              "es": "Todo lo que buscas, en un solo lugar",
+              "en": "Everything you need, in one place"
+            },
+            "items": [
+              {
+                "title": {
+                  "es": "Maquillaje",
+                  "en": "Makeup"
+                },
+                "text": {
+                  "es": "Labiales, bases y paletas de las marcas que amas.",
+                  "en": "Lipsticks, foundations and palettes from brands you love."
+                }
+              },
+              {
+                "title": {
+                  "es": "Joyas y accesorios",
+                  "en": "Jewelry & accessories"
+                },
+                "text": {
+                  "es": "Pulseras, cadenas y collares para toda ocasión.",
+                  "en": "Bracelets, chains and necklaces for any occasion."
+                }
+              },
+              {
+                "title": {
+                  "es": "Relojes",
+                  "en": "Watches"
+                },
+                "text": {
+                  "es": "Clásicos y modernos con garantía.",
+                  "en": "Classic and modern, with warranty."
+                }
+              },
+              {
+                "title": {
+                  "es": "Gorras",
+                  "en": "Caps"
+                },
+                "text": {
+                  "es": "Estilo y comodidad para el día a día.",
+                  "en": "Style and comfort for every day."
+                }
+              },
+              {
+                "title": {
+                  "es": "Cuidado de piel",
+                  "en": "Skincare"
+                },
+                "text": {
+                  "es": "Rutinas simples que se notan.",
+                  "en": "Simple routines you can see."
+                }
+              },
+              {
+                "title": {
+                  "es": "Marcas",
+                  "en": "Brands"
+                },
+                "text": {
+                  "es": "Descubre las marcas que representamos.",
+                  "en": "Discover the brands we carry."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "destacados",
+          "content": {
+            "eyebrow": {
+              "es": "Selección de la casa",
+              "en": "House picks"
+            },
+            "title": {
+              "es": "Productos destacados",
+              "en": "Featured products"
+            },
+            "intro": {
+              "es": "Los favoritos de nuestras clientas esta temporada.",
+              "en": "Our customers' favorites this season."
+            },
+            "items": [
+              {
+                "title": {
+                  "es": "Labial mate de larga duración",
+                  "en": "Long-wear matte lipstick"
+                },
+                "text": {
+                  "es": "MAISON",
+                  "en": "MAISON"
+                },
+                "meta": {
+                  "es": "$12.990",
+                  "en": "$12.990"
+                }
+              },
+              {
+                "title": {
+                  "es": "Paleta de sombras tonos neutros",
+                  "en": "Neutral eyeshadow palette"
+                },
+                "text": {
+                  "es": "LUMIÈRE",
+                  "en": "LUMIÈRE"
+                },
+                "meta": {
+                  "es": "$24.990",
+                  "en": "$24.990"
+                }
+              },
+              {
+                "title": {
+                  "es": "Pulsera dorada con dijes",
+                  "en": "Gold charm bracelet"
+                },
+                "text": {
+                  "es": "ORO&CO",
+                  "en": "ORO&CO"
+                },
+                "meta": {
+                  "es": "$18.990",
+                  "en": "$18.990"
+                }
+              },
+              {
+                "title": {
+                  "es": "Collar de perlas cultivadas",
+                  "en": "Cultured pearl necklace"
+                },
+                "text": {
+                  "es": "ORO&CO",
+                  "en": "ORO&CO"
+                },
+                "meta": {
+                  "es": "$29.990",
+                  "en": "$29.990"
+                }
+              },
+              {
+                "title": {
+                  "es": "Reloj clásico correa de cuero",
+                  "en": "Classic leather-strap watch"
+                },
+                "text": {
+                  "es": "CHRONOS",
+                  "en": "CHRONOS"
+                },
+                "meta": {
+                  "es": "$49.990",
+                  "en": "$49.990"
+                }
+              },
+              {
+                "title": {
+                  "es": "Gorra bordada unisex",
+                  "en": "Embroidered unisex cap"
+                },
+                "text": {
+                  "es": "VELOUR",
+                  "en": "VELOUR"
+                },
+                "meta": {
+                  "es": "$14.990",
+                  "en": "$14.990"
+                }
+              },
+              {
+                "title": {
+                  "es": "Sérum hidratante con vitamina C",
+                  "en": "Hydrating vitamin C serum"
+                },
+                "text": {
+                  "es": "ÉCLAT",
+                  "en": "ÉCLAT"
+                },
+                "meta": {
+                  "es": "$21.990",
+                  "en": "$21.990"
+                }
+              },
+              {
+                "title": {
+                  "es": "Crema facial con protector solar",
+                  "en": "Face cream with SPF"
+                },
+                "text": {
+                  "es": "ÉCLAT",
+                  "en": "ÉCLAT"
+                },
+                "meta": {
+                  "es": "$16.990",
+                  "en": "$16.990"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "confianza",
+          "content": {
+            "eyebrow": {
+              "es": "Por qué comprar con nosotros",
+              "en": "Why buy from us"
+            },
+            "title": {
+              "es": "Compra con la tranquilidad de saber con quién estás tratando.",
+              "en": "Shop with the peace of mind of knowing who you are dealing with."
+            },
+            "intro": {
+              "es": "Detrás de cada pedido hay una persona real que responde tus mensajes, revisa tu producto antes de enviarlo y te acompaña si necesitas ayuda. Así trabajamos desde el primer día.",
+              "en": "Behind every order there is a real person who answers your messages, checks your product before shipping and helps you if you need it. That is how we work from day one."
+            },
+            "items": [
+              {
+                "title": {
+                  "es": "Productos originales",
+                  "en": "Original products"
+                },
+                "text": {
+                  "es": "Trabajamos con marcas y proveedores confiables. Si algo no es lo que esperabas, lo resolvemos.",
+                  "en": "We work with trusted brands and suppliers. If something is not what you expected, we fix it."
+                }
+              },
+              {
+                "title": {
+                  "es": "Envíos cuidados",
+                  "en": "Careful shipping"
+                },
+                "text": {
+                  "es": "Empacamos cada pedido con esmero y te avisamos cuando sale. Envíos a todo el país y retiro en tienda.",
+                  "en": "We pack every order with care and tell you when it ships. Nationwide shipping and in-store pickup."
+                }
+              },
+              {
+                "title": {
+                  "es": "Pago claro y seguro",
+                  "en": "Clear, safe payment"
+                },
+                "text": {
+                  "es": "Primero confirmamos tu pedido y disponibilidad; recién entonces te enviamos los datos para pagar.",
+                  "en": "We first confirm your order and availability; only then do we send you the payment details."
+                }
+              },
+              {
+                "title": {
+                  "es": "Atención personal",
+                  "en": "Personal attention"
+                },
+                "text": {
+                  "es": "Te asesoramos por WhatsApp para elegir el tono, el tamaño o el regalo ideal. Sin bots, sin prisa.",
+                  "en": "We advise you on WhatsApp to pick the shade, size or the ideal gift. No bots, no rush."
+                }
+              }
+            ],
+            "stats": [
+              {
+                "value": {
+                  "es": "+2.500",
+                  "en": "+2.500"
+                },
+                "label": {
+                  "es": "Clientes atendidos",
+                  "en": "Customers served"
+                }
+              },
+              {
+                "value": {
+                  "es": "6",
+                  "en": "6"
+                },
+                "label": {
+                  "es": "Años en el rubro",
+                  "en": "Years in the business"
+                }
+              },
+              {
+                "value": {
+                  "es": "+40",
+                  "en": "+40"
+                },
+                "label": {
+                  "es": "Marcas disponibles",
+                  "en": "Brands available"
+                }
+              },
+              {
+                "value": {
+                  "es": "98%",
+                  "en": "98%"
+                },
+                "label": {
+                  "es": "Pedidos entregados sin problemas",
+                  "en": "Orders delivered with no issues"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "nosotros",
+          "content": {
+            "eyebrow": {
+              "es": "Nuestra historia",
+              "en": "Our story"
+            },
+            "title": {
+              "es": "Empezamos hace seis años con una idea sencilla: que comprar belleza y accesorios fuera fácil y de confianza.",
+              "en": "We started six years ago with a simple idea: buying beauty and accessories should be easy and trustworthy."
+            },
+            "body": {
+              "es": "Empezamos vendiendo a amigas y hoy acompañamos a miles de clientas. Elegimos cada producto probándolo, porque creemos que la belleza también es confianza.\n\nPrometemos responder el mismo día, revisar cada pedido antes de enviarlo y atender cualquier reclamo con respeto.",
+              "en": "We started by selling to friends and now serve thousands of customers. We pick each product by trying it, because beauty is also confidence.\n\nWe promise to reply the same day, check every order before shipping and handle any complaint with respect."
+            },
+            "author": {
+              "es": "Valentina Rojas",
+              "en": "Valentina Rojas"
+            },
+            "role": {
+              "es": "Fundadora de AUREA",
+              "en": "Founder of AUREA"
+            }
+          }
+        },
+        {
+          "key": "pasos",
+          "content": {
+            "eyebrow": {
+              "es": "Así de fácil",
+              "en": "As easy as it gets"
+            },
+            "title": {
+              "es": "Compra en cuatro pasos",
+              "en": "Buy in four steps"
+            },
+            "items": [
+              {
+                "title": {
+                  "es": "Elige tus productos",
+                  "en": "Pick your products"
+                },
+                "text": {
+                  "es": "Explora el catálogo, agrega al carrito o escríbenos por WhatsApp.",
+                  "en": "Browse the catalog, add to cart or write to us on WhatsApp."
+                }
+              },
+              {
+                "title": {
+                  "es": "Envía tu pedido",
+                  "en": "Send your order"
+                },
+                "text": {
+                  "es": "Dinos cómo lo quieres recibir: retiro en tienda o envío a domicilio.",
+                  "en": "Tell us how you want it: in-store pickup or home delivery."
+                }
+              },
+              {
+                "title": {
+                  "es": "Confirmamos y pagas",
+                  "en": "We confirm, you pay"
+                },
+                "text": {
+                  "es": "Revisamos disponibilidad y te enviamos los datos de pago. Tú reportas tu pago con el comprobante.",
+                  "en": "We check availability and send you the payment details. You report your payment with the receipt."
+                }
+              },
+              {
+                "title": {
+                  "es": "Recíbelo",
+                  "en": "Receive it"
+                },
+                "text": {
+                  "es": "Preparamos tu pedido con cariño y lo sigues con tu enlace de pedido.",
+                  "en": "We prepare your order with care and you follow it with your order link."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "asesoria",
+          "content": {
+            "eyebrow": {
+              "es": "Asesoría personalizada",
+              "en": "Personal advice"
+            },
+            "title": {
+              "es": "¿No sabes qué elegir? Te ayudamos.",
+              "en": "Not sure what to pick? We help."
+            },
+            "text": {
+              "es": "Escríbenos por WhatsApp y cuéntanos qué buscas. Respondemos con recomendaciones reales, sin compromiso.",
+              "en": "Write to us on WhatsApp and tell us what you are looking for. We reply with real recommendations, no strings attached."
+            },
+            "items": [
+              {
+                "text": {
+                  "es": "Elegir el tono de base o de labial que va con tu piel.",
+                  "en": "Pick the foundation or lipstick shade that suits your skin."
+                }
+              },
+              {
+                "text": {
+                  "es": "Armar una rutina de cuidado según tu tipo de piel.",
+                  "en": "Build a skincare routine for your skin type."
+                }
+              },
+              {
+                "text": {
+                  "es": "Encontrar el regalo ideal según la ocasión y el presupuesto.",
+                  "en": "Find the ideal gift for the occasion and budget."
+                }
+              },
+              {
+                "text": {
+                  "es": "Combinar joyas, reloj y accesorios para completar tu look.",
+                  "en": "Mix jewelry, watch and accessories to complete your look."
+                }
+              }
+            ],
+            "buttonLabel": {
+              "es": "Escribir por WhatsApp",
+              "en": "Write on WhatsApp"
+            }
+          }
+        },
+        {
+          "key": "opiniones",
+          "content": {
+            "eyebrow": {
+              "es": "Lo que dicen nuestras clientas y clientes",
+              "en": "What our customers say"
+            },
+            "title": {
+              "es": "Confianza que se construye pedido a pedido",
+              "en": "Trust built one order at a time"
+            },
+            "items": [
+              {
+                "quote": {
+                  "es": "Todo original y llegó perfecto. Me ayudaron a elegir mi tono ideal de base y quedé feliz.",
+                  "en": "Everything original and arrived perfectly. They helped me pick my ideal foundation shade and I am delighted."
+                },
+                "author": {
+                  "es": "Camila P.",
+                  "en": "Camila P."
+                },
+                "role": {
+                  "es": "Santiago · Base y labial",
+                  "en": "Santiago · Foundation and lipstick"
+                }
+              },
+              {
+                "quote": {
+                  "es": "Compré un reloj de regalo y lo enviaron muy bien empacado. La atención fue rápida y amable.",
+                  "en": "I bought a watch as a gift and it shipped very well packed. Fast, friendly service."
+                },
+                "author": {
+                  "es": "Andrés M.",
+                  "en": "Andrés M."
+                },
+                "role": {
+                  "es": "Valparaíso · Reloj clásico",
+                  "en": "Valparaíso · Classic watch"
+                }
+              },
+              {
+                "quote": {
+                  "es": "Me asesoraron para armar mi rutina de piel. Se nota el cuidado en cada detalle del pedido.",
+                  "en": "They advised me on building my skincare routine. The care shows in every detail of the order."
+                },
+                "author": {
+                  "es": "Daniela S.",
+                  "en": "Daniela S."
+                },
+                "role": {
+                  "es": "Concepción · Cuidado de piel",
+                  "en": "Concepción · Skincare"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "pagos",
+          "content": {
+            "title": {
+              "es": "Formas de pago",
+              "en": "Payment methods"
+            },
+            "text": {
+              "es": "Elige la que te quede más cómoda. Los datos de pago te llegan solo cuando confirmamos tu pedido.",
+              "en": "Pick the one that suits you. The payment details reach you only once we confirm your order."
+            },
+            "items": [
+              {
+                "text": {
+                  "es": "Transferencia bancaria",
+                  "en": "Bank transfer"
+                }
+              },
+              {
+                "text": {
+                  "es": "Pago móvil",
+                  "en": "Mobile payment"
+                }
+              },
+              {
+                "text": {
+                  "es": "Zelle",
+                  "en": "Zelle"
+                }
+              },
+              {
+                "text": {
+                  "es": "PayPal",
+                  "en": "PayPal"
+                }
+              },
+              {
+                "text": {
+                  "es": "Efectivo al retirar",
+                  "en": "Cash on pickup"
+                }
+              }
+            ],
+            "policyTitle": {
+              "es": "Cambios y devoluciones",
+              "en": "Returns and exchanges"
+            },
+            "policyText": {
+              "es": "Aceptamos cambios dentro de 10 días si el producto está sin usar y en su empaque. Los productos de higiene y cuidado de piel abiertos no tienen cambio.",
+              "en": "We accept exchanges within 10 days if the product is unused and in its packaging. Opened hygiene and skincare products cannot be exchanged."
+            }
+          }
+        },
+        {
+          "key": "faq",
+          "content": {
+            "title": {
+              "es": "Preguntas frecuentes",
+              "en": "Frequently asked questions"
+            },
+            "items": [
+              {
+                "q": {
+                  "es": "¿Los productos son originales?",
+                  "en": "Are the products original?"
+                },
+                "a": {
+                  "es": "Sí. Compramos directo a distribuidores autorizados y revisamos cada producto antes de enviarlo.",
+                  "en": "Yes. We buy straight from authorized distributors and check every product before shipping."
+                }
+              },
+              {
+                "q": {
+                  "es": "¿Cómo hago un pedido?",
+                  "en": "How do I place an order?"
+                },
+                "a": {
+                  "es": "Agrega los productos al carrito y envía tu solicitud, o escríbenos por WhatsApp. Revisamos la disponibilidad y te confirmamos antes de que pagues.",
+                  "en": "Add products to the cart and send your request, or write to us on WhatsApp. We check availability and confirm before you pay."
+                }
+              },
+              {
+                "q": {
+                  "es": "¿Qué formas de pago aceptan?",
+                  "en": "Which payment methods do you accept?"
+                },
+                "a": {
+                  "es": "Aceptamos transferencia, pago móvil, Zelle y otros métodos. Cuando aceptamos tu pedido, te mostramos los datos para pagar y tú nos reportas el pago.",
+                  "en": "We accept bank transfer, mobile payment, Zelle and more. When we accept your order we show you the payment details and you report the payment to us."
+                }
+              },
+              {
+                "q": {
+                  "es": "¿Hacen envíos a todo el país?",
+                  "en": "Do you ship nationwide?"
+                },
+                "a": {
+                  "es": "Sí, enviamos a todo el país. El plazo y el costo dependen de tu zona, y también puedes retirar en tienda.",
+                  "en": "Yes, nationwide. Time and cost depend on your area, and you can also pick up in store."
+                }
+              },
+              {
+                "q": {
+                  "es": "¿Puedo cambiar o devolver un producto?",
+                  "en": "Can I exchange or return a product?"
+                },
+                "a": {
+                  "es": "Sí, dentro de 10 días con el producto sin usar y en su empaque. Los productos de higiene o cuidado de piel abiertos no admiten cambio.",
+                  "en": "Yes, within 10 days with the unused product in its packaging. Opened hygiene or skincare products cannot be exchanged."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "ubicacion",
+          "content": {
+            "eyebrow": {
+              "es": "Visítanos",
+              "en": "Visit us"
+            },
+            "title": {
+              "es": "Ven a conocernos, prueba y llévatelo hoy.",
+              "en": "Come meet us, try it and take it home today."
+            },
+            "address": {
+              "es": "Av. Providencia 1234, Santiago",
+              "en": "1234 Providencia Ave, Santiago"
+            },
+            "reference": {
+              "es": "Frente al metro",
+              "en": "Across from the subway"
+            },
+            "hours": {
+              "es": "Lunes a sábado · 10:00 a 19:00\nDomingo · 11:00 a 15:00",
+              "en": "Monday to Saturday · 10:00 to 19:00\nSunday · 11:00 to 15:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "about",
+      "sections": [
+        {
+          "key": "historia",
+          "content": {
+            "title": {
+              "es": "Nuestra historia",
+              "en": "Our story"
+            },
+            "body": {
+              "es": "Empezamos vendiendo a amigas y hoy acompañamos a miles de clientas.",
+              "en": "We started selling to friends and now serve thousands of customers."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "contacto",
+      "sections": [
+        {
+          "key": "contacto",
+          "content": {
+            "title": {
+              "es": "Haz tu pedido",
+              "en": "Place your order"
+            },
+            "intro": {
+              "es": "Pedidos por WhatsApp o correo.",
+              "en": "Orders by WhatsApp or email."
+            },
+            "email": "mailto:hola@ejemplo.com",
+            "phone": "tel:+56 9 1234 5678",
+            "whatsapp": "https://wa.me/56912345678",
+            "address": {
+              "es": "Ñuñoa, Santiago"
+            },
+            "hours": {
+              "es": "Martes a sábado, 10:00 a 19:00",
+              "en": "Tuesday to Saturday, 10:00 to 19:00"
+            },
+            "tagline": {
+              "es": "Belleza, joyas y accesorios seleccionados con cuidado, para ti y para regalar.",
+              "en": "Beauty, jewelry and accessories picked with care, for you and as gifts."
+            },
+            "instagram": {
+              "es": "@aurea.tienda",
+              "en": "@aurea.tienda"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "destacados",
+      "sections": [
+        {
+          "key": "productos",
+          "content": {
+            "title": {
+              "es": "Productos",
+              "en": "Products"
+            },
+            "items": [
+              {
+                "title": {
+                  "es": "Labial mate de larga duración",
+                  "en": "Long-wear matte lipstick"
+                },
+                "text": {
+                  "es": "MAISON",
+                  "en": "MAISON"
+                },
+                "meta": {
+                  "es": "$12.990",
+                  "en": "$12.990"
+                }
+              },
+              {
+                "title": {
+                  "es": "Paleta de sombras tonos neutros",
+                  "en": "Neutral eyeshadow palette"
+                },
+                "text": {
+                  "es": "LUMIÈRE",
+                  "en": "LUMIÈRE"
+                },
+                "meta": {
+                  "es": "$24.990",
+                  "en": "$24.990"
+                }
+              },
+              {
+                "title": {
+                  "es": "Pulsera dorada con dijes",
+                  "en": "Gold charm bracelet"
+                },
+                "text": {
+                  "es": "ORO&CO",
+                  "en": "ORO&CO"
+                },
+                "meta": {
+                  "es": "$18.990",
+                  "en": "$18.990"
+                }
+              },
+              {
+                "title": {
+                  "es": "Collar de perlas cultivadas",
+                  "en": "Cultured pearl necklace"
+                },
+                "text": {
+                  "es": "ORO&CO",
+                  "en": "ORO&CO"
+                },
+                "meta": {
+                  "es": "$29.990",
+                  "en": "$29.990"
+                }
+              },
+              {
+                "title": {
+                  "es": "Reloj clásico correa de cuero",
+                  "en": "Classic leather-strap watch"
+                },
+                "text": {
+                  "es": "CHRONOS",
+                  "en": "CHRONOS"
+                },
+                "meta": {
+                  "es": "$49.990",
+                  "en": "$49.990"
+                }
+              },
+              {
+                "title": {
+                  "es": "Gorra bordada unisex",
+                  "en": "Embroidered unisex cap"
+                },
+                "text": {
+                  "es": "VELOUR",
+                  "en": "VELOUR"
+                },
+                "meta": {
+                  "es": "$14.990",
+                  "en": "$14.990"
+                }
+              },
+              {
+                "title": {
+                  "es": "Sérum hidratante con vitamina C",
+                  "en": "Hydrating vitamin C serum"
+                },
+                "text": {
+                  "es": "ÉCLAT",
+                  "en": "ÉCLAT"
+                },
+                "meta": {
+                  "es": "$21.990",
+                  "en": "$21.990"
+                }
+              },
+              {
+                "title": {
+                  "es": "Crema facial con protector solar",
+                  "en": "Face cream with SPF"
+                },
+                "text": {
+                  "es": "ÉCLAT",
+                  "en": "ÉCLAT"
+                },
+                "meta": {
+                  "es": "$16.990",
+                  "en": "$16.990"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "testimonios",
+      "sections": [
+        {
+          "key": "testimonios",
+          "content": {
+            "title": {
+              "es": "Lo que dicen",
+              "en": "What people say"
+            },
+            "items": [
+              {
+                "quote": {
+                  "es": "Rápidos, claros y muy atentos. Volvería a trabajar con ellos.",
+                  "en": "Fast, clear and very attentive. I would work with them again."
+                },
+                "author": {
+                  "es": "Carolina Pérez"
+                },
+                "role": {
+                  "es": "Cliente",
+                  "en": "Client"
+                }
+              },
+              {
+                "quote": {
+                  "es": "Superó lo que esperaba. Lo recomiendo a todos mis conocidos.",
+                  "en": "It exceeded my expectations. I recommend it to everyone I know."
+                },
+                "author": {
+                  "es": "Matías Rojas"
+                },
+                "role": {
+                  "es": "Cliente frecuente",
+                  "en": "Regular client"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

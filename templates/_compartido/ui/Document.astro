@@ -5,7 +5,7 @@
  * Los colores van en un <style> con hash CSP (style-src no permite estilos sueltos sin hash).
  */
 import { DEFAULT_LOCALE } from '@app/shared';
-import { themeCss, styleHash } from './theme';
+import { MODE_SCRIPT, modeOf, themeCss, styleHash } from './theme';
 import type { TemplatePageProps } from './types';
 
 type Props = TemplatePageProps & { title?: string; description?: string };
@@ -14,6 +14,9 @@ const pageName = page.key === 'home' ? '' : ctx.t(`nav.${page.key}`);
 const fullTitle = (title ?? (pageName ? `${pageName} | ${site.name}` : site.name)).slice(0, 120);
 const css = themeCss(site.theme);
 Astro.csp?.insertStyleHash(styleHash(css));
+// La eleccion claro/oscuro de la visita solo existe si el dueno dejo ambos modos.
+const pickable = modeOf(site.theme) === 'both';
+if (pickable) Astro.csp?.insertScriptHash(styleHash(MODE_SCRIPT));
 // El seguimiento de un pedido (enlace secreto) nunca se indexa ni se anuncia en otros idiomas.
 const hidden = ctx.preview || !!ctx.store?.orderToken;
 const xDefault = ctx.alternates.find((alt) => alt.locale === DEFAULT_LOCALE);
@@ -32,6 +35,7 @@ const xDefault = ctx.alternates.find((alt) => alt.locale === DEFAULT_LOCALE);
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={ctx.locale === 'es' ? 'es_ES' : 'en_US'} />
     <style is:inline set:text={css}></style>
+    {pickable && <script is:inline set:html={MODE_SCRIPT}></script>}
     <slot name="head" />
   </head>
   <body>
@@ -41,6 +45,26 @@ const xDefault = ctx.alternates.find((alt) => alt.locale === DEFAULT_LOCALE);
 </html>
 
 <style>
+  /* Sin el margen de 8px del navegador: la plantilla llena toda la ventana, sin marco blanco alrededor. */
+  :global(body) { margin: 0; }
+  /* Cabecera de TODAS las plantillas: fija al hacer scroll, con fondo translucido y difuminado (vidrio, como Apple). El
+     color de fondo es el de cada plantilla (--tpl-header-bg) o, si no define uno, el de su pagina (--tpl-bg). */
+  :global(.tpl-header) {
+    position: sticky !important;
+    top: 0;
+    z-index: 30;
+    background: color-mix(in srgb, var(--tpl-header-bg, var(--tpl-bg, #ffffff)) 72%, transparent) !important;
+    -webkit-backdrop-filter: saturate(180%) blur(18px);
+    backdrop-filter: saturate(180%) blur(18px);
+  }
+  /* Cabecera compacta (poco alto): menos relleno y controles mas bajos en todas las plantillas. */
+  :global(.tpl-header .tpl-header__inner) { padding-block: 0.4rem !important; gap: 0.25rem 1.25rem !important; }
+  :global(.tpl-header .tpl-header__brand) { font-size: 1.2rem !important; }
+  :global(.tpl-header .tpl-header__nav a) { min-height: 2.25rem !important; font-size: 0.95rem; }
+  :global(.tpl-header .tpl-toggle) { width: 2.25rem !important; height: 2.25rem !important; }
+  :global(.tpl-header .ui-button) { padding: 0.35rem 1rem; font-size: 0.9rem; }
+  /* Los enlaces a una seccion (#contenido) no quedan escondidos detras de la cabecera fija. */
+  :global(html) { scroll-padding-top: 4rem; }
   .ui-skip { position: absolute; left: -999px; top: 0; padding: 0.5rem 1rem; background: #ffffff; color: #000000; z-index: 10; }
   .ui-skip:focus { left: 1rem; }
 </style>

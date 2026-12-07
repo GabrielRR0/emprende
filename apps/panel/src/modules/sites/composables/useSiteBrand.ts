@@ -52,7 +52,7 @@ export function useSiteBrand(siteId: string) {
     saving.value = true;
     saved.value = false;
     error.value = '';
-    const theme: SiteTheme = { ...site.value.theme, primary: color.value.toLowerCase() };
+    const theme: Partial<SiteTheme> = { primary: color.value.toLowerCase() };
     try {
       const updated = await sitesService.changeTheme(site.value.id, theme);
       if (alive) {

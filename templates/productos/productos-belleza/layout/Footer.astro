@@ -1,0 +1,58 @@
+---
+/** Pie oscuro de cuatro columnas (marca, tienda, ayuda y contacto), derechos y el mini "hecho con" (lo muestra u oculta el plan, no la plantilla). */
+import { Link, PoweredBy, items, safeUrl, text, type TemplatePageProps } from '../../../_compartido/ui';
+
+type Props = TemplatePageProps;
+const { site, ctx } = Astro.props;
+const year = new Date().getFullYear();
+const t = (value: unknown) => text(value, ctx.locale);
+const section = (page: string, key: string) => site.pages.find((entry) => entry.key === page)?.sections.find((entry) => entry.key === key)?.content ?? {};
+const contact = section('contacto', 'contacto');
+const home = ctx.nav.find((item) => item.key === 'home')?.href ?? '/';
+const contactHref = ctx.nav.find((item) => item.key === 'contacto')?.href ?? null;
+const shop = items(section('home', 'categorias').items).map((item) => t(item.title)).filter(Boolean);
+const bare = (value: unknown) => String(value ?? '').replace(/^(tel:|mailto:|https?:\/\/(wa\.me\/)?)/, '');
+const ways = [
+  { label: 'WhatsApp', href: safeUrl(contact.whatsapp), value: bare(contact.whatsapp) },
+  { label: ctx.t('footer.phone'), href: safeUrl(contact.phone), value: bare(contact.phone) },
+  { label: ctx.t('footer.email'), href: safeUrl(contact.email), value: bare(contact.email) },
+].filter((way) => way.href);
+const help = [
+  { label: ctx.t('footer.faq'), href: `${home}#faq` },
+  { label: ctx.t('footer.returns'), href: `${home}#pagos` },
+  { label: ctx.t('nav.contacto'), href: contactHref ?? `${home}#asesoria` },
+];
+---
+<footer class="tpl-footer">
+  <div class="ui-container">
+    <div class="tpl-footer__cols">
+      <div class="tpl-footer__brand"><p class="tpl-footer__name">{site.name}</p>{t(contact.tagline) && <p>{t(contact.tagline)}</p>}</div>
+      {shop.length > 0 && (
+        <nav aria-label={ctx.t('footer.shop')}><h2>{ctx.t('footer.shop')}</h2><ul>{shop.map((name) => <li><Link href={`${home}#categorias`}>{name}</Link></li>)}</ul></nav>
+      )}
+      <nav aria-label={ctx.t('footer.help')}><h2>{ctx.t('footer.help')}</h2><ul>{help.map((link) => <li><Link href={link.href}>{link.label}</Link></li>)}</ul></nav>
+      {ways.length > 0 && (
+        <div><h2>{ctx.t('footer.contact')}</h2><ul>{ways.map((way) => <li><Link href={way.href}>{`${way.label} · ${way.value}`}</Link></li>)}{t(contact.instagram) && <li>{`Instagram · ${t(contact.instagram)}`}</li>}</ul></div>
+      )}
+    </div>
+    <div class="tpl-footer__bottom">
+      <p>{`© ${site.name}. ${ctx.t('footer.rights')}`}</p>
+      <PoweredBy site={site} ctx={ctx} />
+    </div>
+  </div>
+</footer>
+
+<style>
+  .tpl-footer { padding: 4.5rem 0 1.75rem; background: var(--tpl-dark); color: #dccfbd; font-size: 0.95rem; line-height: 1.7; }
+  .tpl-footer__cols { display: flex; flex-wrap: wrap; gap: 2.5rem 4rem; justify-content: space-between; padding-bottom: 3rem; }
+  .tpl-footer__cols > * { flex: 1 1 10rem; }
+  .tpl-footer__cols > .tpl-footer__brand { flex-basis: 17rem; }
+  .tpl-footer__brand p { margin: 0; max-width: 34ch; }
+  .tpl-footer__name { margin-bottom: 0.9rem !important; font-family: var(--tpl-heading-font); font-weight: 700; font-size: 2rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--tpl-on-dark); }
+  .tpl-footer h2 { margin: 0 0 0.8rem; font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--tpl-on-dark); }
+  .tpl-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
+  .tpl-footer :global(a) { color: inherit; text-decoration: none; }
+  .tpl-footer :global(a:hover) { color: var(--tpl-on-dark); }
+  .tpl-footer__bottom { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; justify-content: space-between; padding-top: 1.4rem; border-top: 1px solid rgb(245 237 224 / 0.16); font-size: 0.82rem; }
+  .tpl-footer__bottom p { margin: 0; }
+</style>

@@ -1,0 +1,29 @@
+{
+  "hero": {
+    "cta": "Order now"
+  },
+  "cat": {
+    "more": "Shop collection"
+  },
+  "mode": {
+    "toggle": "Switch between light and dark mode"
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "explore": "Explore",
+    "contact": "Write to us",
+    "shop": "Shop",
+    "help": "Help",
+    "faq": "FAQ",
+    "returns": "Returns and exchanges",
+    "phone": "Phone",
+    "email": "Email"
+  },
+  "card": {
+    "badge": "Featured",
+    "action": "Order this product"
+  },
+  "pay": {
+    "conditions": "Read the terms →"
+  }
+}
