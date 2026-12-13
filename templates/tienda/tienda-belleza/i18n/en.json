@@ -27,6 +27,10 @@
     "cta": "Order now"
   },
   "mode": {
-    "toggle": "Switch between light and dark mode"
+    "toggle": "Switch between light and dark mode",
+    "label": "Light / dark mode"
+  },
+  "header": {
+    "menu": "Open or close the menu"
   }
 }

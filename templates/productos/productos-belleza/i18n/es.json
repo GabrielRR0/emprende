@@ -6,7 +6,8 @@
     "more": "Ver colección"
   },
   "mode": {
-    "toggle": "Cambiar entre modo claro y oscuro"
+    "toggle": "Cambiar entre modo claro y oscuro",
+    "label": "Modo claro / oscuro"
   },
   "footer": {
     "rights": "Todos los derechos reservados.",
@@ -25,5 +26,8 @@
   },
   "pay": {
     "conditions": "Leer las condiciones →"
+  },
+  "header": {
+    "menu": "Abrir o cerrar el menú"
   }
 }

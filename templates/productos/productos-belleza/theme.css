@@ -38,3 +38,6 @@
 .tpl-productos-belleza .ui-section--brand .ui-button { border-color: currentColor; }
 .tpl-productos-belleza .sk-bag { position: relative; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 99px; border: 1px solid var(--tpl-line); background: var(--tpl-surf); color: var(--tpl-ink); }
 .tpl-productos-belleza .sk-bag__count { position: absolute; top: -0.3rem; right: -0.3rem; min-width: 1.35rem; height: 1.35rem; padding: 0 0.3rem; display: grid; place-items: center; border-radius: 99px; background: var(--tpl-dark); color: var(--tpl-on-dark); font-size: 0.75rem; font-weight: 600; }
+.tpl-productos-belleza .ui-button { border-radius: 99px; }
+.tpl-productos-belleza .tpl-hero .ui-button--primary { background: var(--tpl-dark); border-color: var(--tpl-dark); color: var(--tpl-on-dark); }
+.tpl-productos-belleza .tpl-hero .ui-button--secondary { border-color: var(--tpl-ink); color: var(--tpl-ink); }

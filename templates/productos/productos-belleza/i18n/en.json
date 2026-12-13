@@ -6,7 +6,8 @@
     "more": "Shop collection"
   },
   "mode": {
-    "toggle": "Switch between light and dark mode"
+    "toggle": "Switch between light and dark mode",
+    "label": "Light / dark mode"
   },
   "footer": {
     "rights": "All rights reserved.",
@@ -25,5 +26,8 @@
   },
   "pay": {
     "conditions": "Read the terms →"
+  },
+  "header": {
+    "menu": "Open or close the menu"
   }
 }

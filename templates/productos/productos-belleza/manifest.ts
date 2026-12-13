@@ -26,6 +26,7 @@ const manifest: TemplateManifest = {
           fields: {
             eyebrow: { type: 'text', max: 40 },
             title: { type: 'text', max: 90, required: true },
+            titleAccent: { type: 'text', max: 40 },
             subtitle: { type: 'text', max: 260 },
             tags: { type: 'list', max: 3, fields: { text: { type: 'text', max: 30, required: true } } },
             ctaLabel: { type: 'text', max: 40 },
@@ -163,6 +164,7 @@ const manifest: TemplateManifest = {
             whatsapp: { type: 'url' },
             instagram: { type: 'text', max: 40 },
             tagline: { type: 'text', max: 160 },
+            announcement: { type: 'text', max: 120 },
             address: { type: 'text', max: 200 },
             hours: { type: 'text', max: 300 },
           },

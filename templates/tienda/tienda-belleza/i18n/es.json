@@ -27,6 +27,10 @@
     "cta": "Pedir ahora"
   },
   "mode": {
-    "toggle": "Cambiar entre modo claro y oscuro"
+    "toggle": "Cambiar entre modo claro y oscuro",
+    "label": "Modo claro / oscuro"
+  },
+  "header": {
+    "menu": "Abrir o cerrar el menú"
   }
 }

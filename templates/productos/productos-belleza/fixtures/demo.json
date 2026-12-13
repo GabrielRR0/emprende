@@ -18,44 +18,28 @@
           "key": "hero",
           "content": {
             "eyebrow": {
-              "es": "Belleza · Joyas · Accesorios",
-              "en": "Beauty · Jewelry · Accessories"
+              "es": "Belleza · Joyas · Estilo",
+              "en": "Beauty · Jewelry · Style"
             },
             "title": {
-              "es": "Elegancia para cada día",
-              "en": "Everyday elegance"
+              "es": "Todo tu estilo y tu cuidado,",
+              "en": "All your style and your care,"
             },
             "subtitle": {
-              "es": "Maquillaje de tus marcas favoritas, joyas, relojes, gorras y cuidado de piel, elegidos uno a uno para ti.",
-              "en": "Makeup from your favorite brands, jewelry, watches, caps and skincare, picked one by one for you."
+              "es": "Maquillaje de las marcas que ya conoces, joyas, relojes, gorras y cuidado de piel. Te acompañamos antes y después de tu compra.",
+              "en": "Makeup from the brands you already know, jewelry, watches, caps and skincare. We are with you before and after your purchase."
             },
-            "tags": [
-              {
-                "text": {
-                  "es": "Marcas originales",
-                  "en": "Original brands"
-                }
-              },
-              {
-                "text": {
-                  "es": "Envíos a todo el país",
-                  "en": "Nationwide shipping"
-                }
-              },
-              {
-                "text": {
-                  "es": "Asesoría personalizada",
-                  "en": "Personal advice"
-                }
-              }
-            ],
             "ctaLabel": {
-              "es": "Ver destacados",
-              "en": "See featured"
+              "es": "Ver la colección",
+              "en": "See the collection"
             },
             "cta2Label": {
-              "es": "Cómo comprar",
-              "en": "How to buy"
+              "es": "Pedir por WhatsApp",
+              "en": "Order on WhatsApp"
+            },
+            "titleAccent": {
+              "es": "en un solo lugar.",
+              "en": "in one place."
             }
           }
         },
@@ -787,6 +771,10 @@
             "instagram": {
               "es": "@aurea.tienda",
               "en": "@aurea.tienda"
+            },
+            "announcement": {
+              "es": "Envíos a todo el país · Paga por transferencia, pago móvil o Zelle",
+              "en": "Nationwide shipping · Pay by bank transfer, mobile payment or Zelle"
             }
           }
         }
