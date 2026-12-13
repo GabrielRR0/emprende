@@ -28,6 +28,9 @@ const cases = listTemplates().flatMap((template) => {
   return site.locales.flatMap((locale) => site.pages.map((page) => [template.manifest.id, locale, page.key] as const));
 });
 
+/** Los <script> que se EJECUTAN: el JSON-LD (type=application/ld+json) son datos para buscadores, no codigo. */
+const codeScripts = (html: string) => html.match(/<script\b(?![^>]*application\/ld\+json)/g) ?? [];
+
 describe('plantillas: cada pagina con su fixture', () => {
   it('hay 9 plantillas de sitio y 4 de tienda', () => {
     expect(listTemplates().map((t) => t.manifest.category).sort()).toEqual(['local', 'portafolio', 'portafolio', 'portafolio', 'productos', 'productos', 'productos', 'servicios', 'servicios', 'tienda', 'tienda', 'tienda', 'tienda']);
@@ -44,7 +47,7 @@ describe('plantillas: cada pagina con su fixture', () => {
     // recuerda la eleccion claro/oscuro de la visita.
     if (template.manifest.kind === 'site') {
       expect(html).not.toMatch(/<script\b[^>]*\bsrc=/);
-      expect(html.match(/<script\b/g) ?? []).toHaveLength(1);
+      expect(codeScripts(html)).toHaveLength(1);
       expect(html).toContain("localStorage.getItem(k)");
     }
     expect(html).not.toMatch(/\sstyle="/);
@@ -69,14 +72,14 @@ describe('plantillas "regalos": claro/oscuro y color de la marca', () => {
       const html = await rendered(id, page);
       expect(html).toContain('id="tpl-mode"');
       expect(html).toContain('aria-label="Cambiar entre modo claro y oscuro"');
-      if (id === 'productos-regalos') expect(html.match(/<script\b/g)).toHaveLength(1);
+      if (id === 'productos-regalos') expect(codeScripts(html)).toHaveLength(1);
     }
   });
 
   it('si el dueno fija el modo claro u oscuro no hay boton visible, ni script, y el esquema queda fijo', async () => {
     for (const mode of ['light', 'dark'] as const) {
       const html = await rendered('productos-regalos', 'home', (site) => ({ ...site, theme: { ...site.theme, mode } }));
-      expect(html).not.toMatch(/<script\b/);
+      expect(codeScripts(html)).toHaveLength(0);
       expect(html).toContain(`color-scheme:${mode}!important`);
       expect(html).toContain('.tpl-toggle,.tpl-mode{display:none!important}');
     }
@@ -236,6 +239,17 @@ describe('contenido malicioso del cliente', () => {
     expect(html).toContain('<strong>bien</strong>');
     expect(html).toMatch(/<a href="https:\/\/ejemplo\.com"[^>]*rel="noopener noreferrer nofollow ugc"/);
     expect(html).toContain('&lt;img src=x onerror=alert(1)&gt;');
+  });
+
+  it('SEO: cada pagina trae og:*, canonical y JSON-LD del negocio; un </script> en el nombre no rompe la pagina', async () => {
+    const html = await render(template, withHome({ title: { es: 'Hola' } }, { name: 'Yane </script><b>x</b>' }), 'home');
+    expect(html).toContain('property="og:site_name"');
+    expect(html).toContain('property="og:url"');
+    expect(html).toMatch(/<link rel="canonical"/);
+    const blocks = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((match) => JSON.parse(match[1]!));
+    expect(blocks.map((block) => block['@type'])).toEqual(['Organization', 'WebSite']);
+    expect(blocks[0].name).toBe('Yane </script><b>x</b>');
+    expect(html.match(/<title>([^<]*)<\/title>/)?.[1]).toContain('&lt;');
   });
 
   it('colores fuera de formato no entran a la hoja de estilos (se usan los de la plataforma)', async () => {

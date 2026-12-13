@@ -1,5 +1,4 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { AppConfig } from '@/config';
 import { PrismaService } from '@/common/prisma';
 import { CacheSupport } from '@/support/cache';
 import { DbSupport } from '@/support/db';
@@ -8,6 +7,7 @@ import type { SetSiteSuspensionDto } from '../../contracts/dto/set-site-suspensi
 import type { AdminSiteListResource, AdminSiteResource } from '../../contracts/resources';
 import { publicSiteCacheKey } from '../../utils/site-address';
 import { siteInclude, toAdminSiteResource } from '../../utils/site-mapper';
+import { SiteAddressService } from '../public/site-address.service';
 
 const DEFAULT_LIMIT = 50;
 
@@ -17,7 +17,7 @@ export class SiteAdminService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly cache: CacheSupport.Service,
-    private readonly config: AppConfig,
+    private readonly address: SiteAddressService,
   ) {}
 
   /** Pagina por cursor (id ascendente): cada pagina cuesta lo mismo aunque haya millones de sitios. */
@@ -31,8 +31,9 @@ export class SiteAdminService {
     };
     const rows = await this.prisma.site.findMany({ where, include: siteInclude, orderBy: { id: 'asc' }, take: limit + 1 });
     const page = rows.slice(0, limit);
+    const urlOf = await this.address.urlOf();
     return {
-      items: page.map((row) => toAdminSiteResource(row, this.config.app.sitesBaseUrl)),
+      items: page.map((row) => toAdminSiteResource(row, urlOf)),
       nextCursor: rows.length > limit ? page[page.length - 1].id : null,
     };
   }
@@ -49,7 +50,7 @@ export class SiteAdminService {
       include: siteInclude,
     });
     await this.cache.forgetKey(publicSiteCacheKey(site.slug));
-    return toAdminSiteResource(site, this.config.app.sitesBaseUrl);
+    return toAdminSiteResource(site, await this.address.urlOf());
   }
 
   /**

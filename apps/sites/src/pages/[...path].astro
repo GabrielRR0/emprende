@@ -1,9 +1,8 @@
 ---
 /**
- * Toda pagina de un sitio (<slug>.mitienda.com/...) y la landing (dominio raiz). El sitio sale del Host, nunca de algo
- * que mande el navegador. Ver README.md.
+ * Toda pagina de un sitio (<slug>.mitienda.com/... o mitienda.com/s/<slug>/...) y la landing (dominio raiz). El sitio sale
+ * del Host o de la ruta /s/<slug> (validada), nunca de algo que mande el navegador. Ver README.md.
  */
-import { siteUrl } from '@app/shared';
 import { getTemplate } from '@app/templates/registry';
 import '../styles/fonts.css';
 import Landing from '../components/Landing.astro';
@@ -13,38 +12,59 @@ import { sitesEnv } from '../config/env';
 import { CACHE, STORE_PERMISSIONS_POLICY } from '../lib/http';
 import { parseStorePath } from '../lib/store-routes';
 import { renderContext, resolveView, withExampleContent } from '../lib/render-context';
-import { apiHost, requestTarget } from '../lib/request-target';
+import { requestTarget } from '../lib/request-target';
+import { canonicalRedirect, siteRequest } from '../lib/site-route';
 import { fetchItem, fetchSite, SiteApiError } from '../lib/site-api';
+import { fetchItemSlugs, fetchSitemapSites, platformRobots, siteRobots, siteSitemapUrls, sitemapIndexXml, urlsetXml } from '../lib/seo-files';
+
+const XML = { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400' };
+const TEXT = { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=0, s-maxage=3600' };
 
 const env = sitesEnv();
-const rawHost = Astro.request.headers.get('host');
-const target = requestTarget(env.sitesBaseUrl, rawHost);
+const request = siteRequest(env.sitesBaseUrl, Astro.request.headers.get('host'), Astro.url.pathname);
 const headers = Astro.response.headers;
 
-if (target.kind === 'redirect') {
-  return new Response(null, { status: 301, headers: { Location: target.location, 'Cache-Control': CACHE.REDIRECT } });
+// robots.txt y sitemap.xml de la plataforma (en el dominio raiz; en modo ruta cubren todos los sitios).
+const onRoot = requestTarget(env.sitesBaseUrl, Astro.request.headers.get('host')).kind === 'landing';
+if (onRoot && Astro.url.pathname === '/robots.txt') return new Response(platformRobots(env.sitesBaseUrl), { headers: TEXT });
+if (onRoot && Astro.url.pathname === '/sitemap.xml') {
+  const sites = await fetchSitemapSites(env);
+  return new Response(sitemapIndexXml(sites.map((site) => ({ loc: `${site.origin}/sitemap.xml`, lastmod: site.updatedAt }))), { headers: XML });
+}
+
+if (request.kind === 'redirect') {
+  return new Response(null, { status: 301, headers: { Location: request.location, 'Cache-Control': CACHE.REDIRECT } });
 }
 
 let view: 'landing' | 'missing' | 'unavailable' | 'page' = 'missing';
 let rendered: Parameters<typeof renderContext>[0] | null = null;
 let orderPage = false;
 
-if (target.kind === 'landing') {
-  view = Astro.url.pathname === '/' ? 'landing' : 'missing';
-} else if (target.kind === 'site') {
+if (request.kind === 'landing') {
+  view = 'landing';
+} else if (request.kind === 'site') {
   try {
-    const site = await fetchSite(env, apiHost(rawHost ?? ''));
-    const origin = site ? siteUrl(env.sitesBaseUrl, site.slug) : '';
-    const shop = site?.store ? parseStorePath(Astro.url.pathname) : null;
+    const site = await fetchSite(env, request.host);
+    // Direccion canonica (la del modo que eligio el admin): si la visita llego por la otra, 301 a la buena.
+    const moved = site ? canonicalRedirect(site.origin, request.viaPath, request.path, Astro.url.search) : null;
+    if (moved) return new Response(null, { status: 301, headers: { Location: moved, 'Cache-Control': CACHE.REDIRECT } });
+    // sitemap.xml y robots.txt de este sitio (en modo ruta: /s/<slug>/sitemap.xml; en subdominio: /sitemap.xml).
+    if (site && request.path === '/sitemap.xml') return new Response(urlsetXml(siteSitemapUrls(site, site.store ? await fetchItemSlugs(env, request.host) : [])), { headers: XML });
+    if (site && request.path === '/robots.txt') return new Response(siteRobots(site.origin), { headers: TEXT });
+    // En modo ruta el origen es el del dominio y las rutas llevan el prefijo /s/<slug> (basePath); en subdominio no hay prefijo.
+    const canonical = site ? new URL(site.origin) : null;
+    const origin = canonical?.origin ?? '';
+    const basePath = canonical && canonical.pathname !== '/' ? canonical.pathname : '';
+    const shop = site?.store ? parseStorePath(request.path) : null;
     if (site && shop) {
       // Tienda del sitio: la pagina y las islas son de la plantilla de tienda; el menu y los idiomas, los del sitio.
       const storeTemplate = getTemplate(site.store!.templateId);
-      const item = shop.itemSlug ? await fetchItem(env, apiHost(rawHost ?? ''), shop.itemSlug) : null;
+      const item = shop.itemSlug ? await fetchItem(env, request.host, shop.itemSlug) : null;
       if (site.locales.includes(shop.locale) && storeTemplate && storeTemplate.pages[shop.pageKey] && (!shop.itemSlug || item)) {
         view = 'page';
         orderPage = shop.orderToken !== null;
         rendered = {
-          site, template: storeTemplate, page: { key: shop.pageKey, sections: [] }, locale: shop.locale, origin, mediaBaseUrl: env.mediaBaseUrl, platformUrl: env.sitesBaseUrl,
+          site, template: storeTemplate, page: { key: shop.pageKey, sections: [] }, locale: shop.locale, origin, basePath, mediaBaseUrl: env.mediaBaseUrl, platformUrl: env.sitesBaseUrl,
           store: { route: shop, item, turnstileSiteKey: env.turnstileSiteKey },
         };
       } else if (!storeTemplate) {
@@ -52,11 +72,11 @@ if (target.kind === 'landing') {
         view = 'unavailable';
       }
     }
-    const found = site && !shop ? resolveView(site, Astro.url.pathname) : null;
+    const found = site && !shop ? resolveView(site, request.path) : null;
     const template = site ? getTemplate(site.templateId) : null;
     if (site && found && template && template.pages[found.page.key]) {
       view = 'page';
-      rendered = { site, template, page: withExampleContent(found.page, template), locale: found.locale, origin, mediaBaseUrl: env.mediaBaseUrl, platformUrl: env.sitesBaseUrl };
+      rendered = { site, template, page: withExampleContent(found.page, template), locale: found.locale, origin, basePath, mediaBaseUrl: env.mediaBaseUrl, platformUrl: env.sitesBaseUrl };
     } else if (site && !template && !shop) {
       console.error(`[sites] el sitio ${site.slug} usa la plantilla "${site.templateId}", que no esta en este despliegue`);
       view = 'unavailable';

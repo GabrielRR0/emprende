@@ -107,4 +107,31 @@ describe('Sitio publico (e2e)', () => {
     ],
     verificar: (estados) => expect(estados).toEqual([404, 404, 404, 400]),
   });
+
+  describeCase('publico (e2e)', {
+    que: 'el modo de direcciones lo cambia el admin y rige al instante, con la cache encendida y sin borrar ningun sitio',
+    espera: 'por ruta de entrada (/s/<slug>), subdominio al cambiarlo y otra vez ruta al borrar el ajuste; un valor invalido da 400 y no cambia nada',
+    ejecutar: async () => {
+      const admin = await adminSession(t, 'admin-direcciones@correo.com');
+      const origen = async () => (await resolver()).body.origin as string;
+      const entrada = await origen();
+      const invalido = await admin.as('put')('/api/admin/settings/sites.addressMode').send({ value: 'otro' });
+      const sinCambio = await origen();
+      const cambio = await admin.as('put')('/api/admin/settings/sites.addressMode').send({ value: 'subdomain' });
+      const subdominio = await origen();
+      const url = (await ana.as('get')(`/api/sites/${siteId}`)).body.url as string;
+      await admin.as('delete')('/api/admin/settings/sites.addressMode');
+      return { entrada, invalido: invalido.status, sinCambio, cambio: cambio.status, subdominio, url, vuelta: await origen() };
+    },
+    verificar: (r) => {
+      expect(r.entrada).toMatch(/^https?:\/\/[^/]+\/s\/ana-publica$/);
+      expect(r.invalido).toBe(400);
+      expect(r.sinCambio).toBe(r.entrada);
+      expect(r.cambio).toBe(200);
+      expect(r.subdominio).toMatch(/^https?:\/\/ana-publica\./);
+      expect(r.url).toBe(r.subdominio);
+      expect(r.vuelta).toBe(r.entrada);
+    },
+    describirObtenido: (r) => JSON.stringify(r),
+  });
 });

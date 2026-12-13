@@ -4,6 +4,7 @@ import { resolveView } from '../src/lib/render-context';
 
 const site = (locales: SiteData['locales']): SiteData => ({
   slug: 'ana',
+  origin: 'https://mitienda.com/s/ana',
   name: 'Ana',
   category: 'servicios',
   templateId: 'servicios-claro',

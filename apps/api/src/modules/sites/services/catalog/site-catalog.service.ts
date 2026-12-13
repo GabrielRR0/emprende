@@ -1,11 +1,11 @@
 import { Injectable } from '@nestjs/common';
 import { normalizeSlug, slugProblem } from '@app/shared';
-import { AppConfig } from '@/config';
 import { PrismaService } from '@/common/prisma';
 import type { AuthUserContext, RequestContext } from '@/common/security/types';
 import { OwnershipService } from '@/modules/security';
 import type { SiteListResource, SiteResource, SlugCheckResource } from '../../contracts/resources';
 import { siteInclude, toSiteResource } from '../../utils/site-mapper';
+import { SiteAddressService } from '../public/site-address.service';
 import { SitePolicy } from '../access/site.policy';
 
 /** Tope de sitios por respuesta (el plan mas alto permite pocos). */
@@ -18,12 +18,13 @@ export class SiteCatalogService {
     private readonly prisma: PrismaService,
     private readonly policy: SitePolicy,
     private readonly ownership: OwnershipService,
-    private readonly config: AppConfig,
+    private readonly address: SiteAddressService,
   ) {}
 
   async mine(user: AuthUserContext): Promise<SiteListResource> {
     const rows = await this.prisma.site.findMany({ where: { ownerId: user.id }, include: siteInclude, orderBy: { createdAt: 'asc' }, take: MAX_LISTED });
-    return { items: rows.map((row) => toSiteResource(row, this.config.app.sitesBaseUrl)) };
+    const urlOf = await this.address.urlOf();
+    return { items: rows.map((row) => toSiteResource(row, urlOf)) };
   }
 
   async one(user: AuthUserContext, id: string, context: RequestContext): Promise<SiteResource> {
@@ -33,12 +34,12 @@ export class SiteCatalogService {
 
   async byId(id: string): Promise<SiteResource> {
     const row = await this.prisma.site.findUniqueOrThrow({ where: { id }, include: siteInclude });
-    return toSiteResource(row, this.config.app.sitesBaseUrl);
+    return toSiteResource(row, await this.address.urlOf());
   }
 
   async checkSlug(raw: string): Promise<SlugCheckResource> {
     const slug = normalizeSlug(raw);
     const problem = slugProblem(slug) ?? ((await this.prisma.site.count({ where: { slug } })) > 0 ? 'Ese nombre ya esta en uso' : null);
-    return { slug, available: problem === null, problem };
+    return { slug, available: problem === null, problem, url: (await this.address.urlOf())(slug) };
   }
 }

@@ -5,6 +5,7 @@
  * Los colores van en un <style> con hash CSP (style-src no permite estilos sueltos sin hash).
  */
 import { DEFAULT_LOCALE } from '@app/shared';
+import { jsonLdText, pageSeo } from './seo';
 import { MODE_SCRIPT, modeOf, themeCss, styleHash } from './theme';
 import type { TemplatePageProps } from './types';
 
@@ -19,6 +20,8 @@ const pickable = modeOf(site.theme) === 'both';
 if (pickable) Astro.csp?.insertScriptHash(styleHash(MODE_SCRIPT));
 // El seguimiento de un pedido (enlace secreto) nunca se indexa ni se anuncia en otros idiomas.
 const hidden = ctx.preview || !!ctx.store?.orderToken;
+// Datos para buscadores y redes: imagen para compartir y JSON-LD (nunca en paginas ocultas).
+const seo = hidden ? null : pageSeo(site, page, ctx, new URL(ctx.canonical).origin);
 const xDefault = ctx.alternates.find((alt) => alt.locale === DEFAULT_LOCALE);
 ---
 <!doctype html>
@@ -32,10 +35,17 @@ const xDefault = ctx.alternates.find((alt) => alt.locale === DEFAULT_LOCALE);
     {!hidden && ctx.alternates.length > 1 && ctx.alternates.map((alt) => <link rel="alternate" hreflang={alt.locale} href={alt.href} />)}
     {!hidden && ctx.alternates.length > 1 && xDefault && <link rel="alternate" hreflang="x-default" href={xDefault.href} />}
     <meta property="og:title" content={fullTitle} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ctx.store?.item ? 'product' : 'website'} />
+    <meta property="og:site_name" content={site.name} />
+    {description && <meta property="og:description" content={description.slice(0, 300)} />}
+    {!hidden && <meta property="og:url" content={ctx.canonical} />}
+    {seo?.image && <meta property="og:image" content={seo.image} />}
+    <meta name="twitter:card" content={seo?.image ? 'summary_large_image' : 'summary'} />
+    {/^#[0-9a-f]{6}$/i.test(site.theme.primary) && <meta name="theme-color" content={site.theme.primary} />}
     <meta property="og:locale" content={ctx.locale === 'es' ? 'es_ES' : 'en_US'} />
     <style is:inline set:text={css}></style>
     {pickable && <script is:inline set:html={MODE_SCRIPT}></script>}
+    {seo?.jsonLd.map((block) => <script type="application/ld+json" is:inline set:html={jsonLdText(block)}></script>)}
     <slot name="head" />
   </head>
   <body>

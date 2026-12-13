@@ -4,6 +4,7 @@ import { session } from '@/modules/auth';
 
 const { t } = useI18n();
 const tabs = [
+  { to: 'admin-stats', label: 'adminStats.tab' },
   { to: 'admin-sites', label: 'admin.sites' },
   { to: 'admin-users', label: 'admin.users' },
   { to: 'admin-plans', label: 'admin.plans' },

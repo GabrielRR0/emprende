@@ -20,4 +20,11 @@ export class PublicSitesController {
   resolve(@Query() query: ResolveSiteQueryDto): Promise<SiteData> {
     return this.publicSitesService.resolve(query.host);
   }
+
+  /** Lista de sitios publicados para el sitemap de la plataforma (slug, direccion y fecha). */
+  @CacheSupport.HttpCache('publicSite')
+  @Get('sitemap')
+  sitemap(): Promise<Array<{ slug: string; origin: string; updatedAt: string }>> {
+    return this.publicSitesService.sitemapEntries();
+  }
 }

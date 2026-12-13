@@ -9,6 +9,7 @@ import { PrismaModule } from './common/prisma';
 import { GlobalGuardsModule } from './common/security/global-guards.module';
 import { StorageModule } from './common/storage';
 import { ConfigModule } from './config';
+import { AdminStatsModule } from './modules/admin-stats';
 import { AdminUsersModule } from './modules/admin-users';
 import { AuditModule } from './modules/audit';
 import { AuthModule } from './modules/auth';
@@ -47,6 +48,7 @@ import { appRoutes } from './routes';
     SecurityModule,
     AuthModule,
     UsersModule,
+    AdminStatsModule,
     AdminUsersModule,
     SettingsModule,
     HealthModule,

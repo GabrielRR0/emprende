@@ -3,7 +3,7 @@ import { loadSitesEnv } from '../src/config/env';
 import { fetchSite, SiteApiError } from '../src/lib/site-api';
 
 const env = { ...loadSitesEnv({}), apiUrl: 'http://api.test', sitesKey: 'clave', apiTimeoutMs: 50 };
-const SITE = { slug: 'ana', name: 'Ana', category: 'servicios', templateId: 't', theme: {}, locales: ['es'], pages: [], badge: true, version: 1, publishedAt: 'x' };
+const SITE = { slug: 'ana', origin: 'https://mitienda.com/s/ana', name: 'Ana', category: 'servicios', templateId: 't', theme: {}, locales: ['es'], pages: [], badge: true, version: 1, publishedAt: 'x' };
 const json = (status: number, body: unknown) => async () => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
 
 describe('fetchSite: el sitio publicado de un host', () => {

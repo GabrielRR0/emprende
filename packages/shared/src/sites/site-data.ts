@@ -21,6 +21,8 @@ export interface SiteDataPage {
  */
 export interface SiteData {
   slug: string;
+  /** Direccion publica canonica del sitio segun el modo del admin (sin barra final): https://<slug>.<host> o https://<host>/s/<slug>. */
+  origin: string;
   name: string;
   category: TemplateCategory;
   templateId: string;

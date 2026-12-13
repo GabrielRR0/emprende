@@ -1,4 +1,4 @@
-import type { StoreCatalogPage, StoreDeliveryQuote, StoreItemDetail, StoreOrderCreated, StoreOrderInput, StoreOrderView } from '@app/shared';
+import { parseSiteRoute, type StoreCatalogPage, StoreDeliveryQuote, StoreItemDetail, StoreOrderCreated, StoreOrderInput, StoreOrderView } from '@app/shared';
 
 /** Error de la tienda con el codigo estable del API (`OUT_OF_STOCK`, `DUPLICATE_REFERENCE`...). */
 export class StoreApiError extends Error {
@@ -14,13 +14,22 @@ export class StoreApiError extends Error {
 
 type Fetcher = typeof fetch;
 
+/**
+ * Donde esta /store-api para la pagina actual: en un sitio abierto por subdominio es "/store-api"; en un sitio abierto por
+ * ruta (/s/<slug>/...) es "/s/<slug>/store-api", porque el servidor saca el sitio de la ruta. Sin navegador (SSR): "/store-api".
+ */
+export const storeApiBase = (pathname: string = typeof location === 'undefined' ? '/' : location.pathname): string => {
+  const route = parseSiteRoute(pathname);
+  return route ? `/s/${route.slug}/store-api` : '/store-api';
+};
+
 export const TURNSTILE_HEADER = 'x-turnstile-token';
 
 /**
  * Cliente de la tienda. El navegador NUNCA llama al API: habla con /store-api de apps/sites (mismo origen, sin CORS ni
  * claves en el navegador), que reenvia al API con la clave del servidor y la IP del visitante.
  */
-export function createStoreApi(fetcher: Fetcher = (...args) => fetch(...args), base = '/store-api') {
+export function createStoreApi(fetcher: Fetcher = (...args) => fetch(...args), base = storeApiBase()) {
   async function call<T>(path: string, init: RequestInit = {}): Promise<T> {
     let res: Response;
     try {

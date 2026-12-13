@@ -6,20 +6,29 @@ Servidor de los sitios públicos (Astro SSR). Un solo despliegue atiende a todos
 |---|---|
 | `<slug>.<SITES_BASE_URL>/...` | la página del sitio publicado (`/` y `/<pagina>` en español, `/en` y `/en/<pagina>` en inglés) |
 | `<SITES_BASE_URL>/` | la landing de la plataforma |
-| `<SITES_BASE_URL>/s/<slug>` | 301 a `<slug>.<SITES_BASE_URL>` (dirección corta para compartir) |
+| `<SITES_BASE_URL>/s/<slug>/...` | el mismo sitio abierto **por ruta** (modo `path`, el de por defecto; funciona en vercel.app). Con el modo `subdomain`, 301 a `<slug>.<SITES_BASE_URL>/...` |
 | `www.<SITES_BASE_URL>` | 301 al dominio raíz |
 | `<SITES_BASE_URL>/preview[/<id>]` | galería y vista previa de plantillas, solo con `SITES_PREVIEW=1` (nunca en producción); solo el panel (`PANEL_URL`) puede enmarcarla en un iframe, los sitios de clientes nunca |
 | `<slug>.<SITES_BASE_URL>/tienda`, `/tienda/producto/<slug>`, `/tienda/carrito`, `/pedido/<token>` (y `/en/...`) | la tienda del sitio, solo si tiene tienda (si no, 404). La pinta su plantilla de tienda |
-| `<slug>.<SITES_BASE_URL>/store-api/*` | proxy hacia el API para las islas de la tienda (ver abajo) |
+| `<slug>.<SITES_BASE_URL>/store-api/*` y `<SITES_BASE_URL>/s/<slug>/store-api/*` | proxy hacia el API para las islas de la tienda (ver abajo) |
 | cualquier otro host | 404 (los dominios propios llegan en la fase 5) |
+
+## Modo de direcciones (ruta o subdominio)
+
+Lo elige el super admin en *Ajustes* (`sites.addressMode`, por defecto `path`) y rige sin redesplegar. El API lo aplica y entrega la
+dirección canónica en `SiteData.origin`; apps/sites decide con ella: si la visita llegó por la otra dirección, 301 a la buena
+(se compara el *modo*, no el host, así no hay ciclos). En modo ruta se le manda al API el host virtual `<slug>.<host raíz>`
+(`virtualSiteHost`) y las plantillas reciben `basePath = /s/<slug>`; las islas de la tienda llaman a `/s/<slug>/store-api`
+(`storeApiBase` en store-kit). Con el modo `subdomain` hace falta un dominio con comodín `*.<dominio>` apuntando a Vercel.
+El cambio rige al instante en el API; las páginas ya guardadas en el CDN se renuevan al vencer su caché.
 
 ## Cómo se arma una página
 
-1. `src/lib/request-target.ts` decide qué pide el `Host` (nunca algo que mande el navegador).
+1. `src/lib/site-route.ts` (sobre `request-target.ts`) decide qué pide el `Host` o la ruta `/s/<slug>` (nunca algo que mande el navegador).
 2. `src/lib/site-api.ts` pide el sitio al API (`GET /api/public/sites/resolve`) con la clave del cliente `sites`
    (sin límite por IP; solo puede usar esa ruta). Corta a los 4 s.
 3. `src/lib/render-context.ts` elige página e idioma (solo los activos del sitio) y arma el contexto: menú, hreflang,
-   canonical (siempre el subdominio) y traductor.
+   canonical (el origen del modo vigente) y traductor.
 4. La plantilla (`@app/templates/registry`) pinta la página. Sin JavaScript.
 
 | Caso | Estado | Cache-Control |

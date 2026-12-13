@@ -67,6 +67,14 @@ describe('direccion del sitio (slug)', () => {
     expect(wizard.slugState.value.kind).toBe('free');
   });
 
+  it('una direccion libre muestra la direccion completa que entrega el API (por ruta o por subdominio)', async () => {
+    service.slugCheck.mockResolvedValue({ ...check('pan', true), url: 'https://mitienda.vercel.app/s/pan' });
+    const wizard = useCreateSite(() => undefined);
+    wizard.editSlug('pan');
+    await settle();
+    expect(wizard.slugState.value).toEqual({ kind: 'free', url: 'https://mitienda.vercel.app/s/pan' });
+  });
+
   it('no se puede avanzar mientras la direccion se revisa o si no esta libre', async () => {
     service.slugCheck.mockResolvedValue(check('pan', false));
     const wizard = useCreateSite(() => undefined);

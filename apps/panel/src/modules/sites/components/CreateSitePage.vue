@@ -1,8 +1,6 @@
 <script setup lang="ts">
-import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
-import { env } from '@/config/env';
 import { useCreateSite } from '../composables/useCreateSite';
 
 const { t, locale } = useI18n();
@@ -10,13 +8,6 @@ const router = useRouter();
 const wizard = useCreateSite(() => void router.replace('/'));
 const { step, form, slugState, templates, templatesLoading, busy, error, canNext, categories } = wizard;
 const titles = ['stepName', 'stepCategory', 'stepTemplate', 'stepLanguages'] as const;
-const host = computed(() => {
-  try {
-    return new URL(env.sitesBaseUrl).host;
-  } catch {
-    return env.sitesBaseUrl;
-  }
-});
 const label = (text: { es: string; en?: string }) => (locale.value === 'en' && text.en ? text.en : text.es);
 </script>
 
@@ -34,11 +25,10 @@ const label = (text: { es: string; en?: string }) => (locale.value === 'en' && t
           <label class="field">{{ t('sites.slug') }}
             <span class="flex items-center gap-2">
               <input :value="form.slug" class="input" required maxlength="40" autocapitalize="none" spellcheck="false" aria-describedby="slug-state" @input="wizard.editSlug(($event.target as HTMLInputElement).value)" />
-              <span class="hint whitespace-nowrap">.{{ host }}</span>
             </span>
             <span id="slug-state" class="hint" role="status">
               <template v-if="slugState.kind === 'checking'">{{ t('sites.slugChecking') }}</template>
-              <template v-else-if="slugState.kind === 'free'">✓ {{ t('sites.slugFree') }}</template>
+              <template v-else-if="slugState.kind === 'free'">✓ {{ t('sites.slugFree') }}<template v-if="slugState.url"> · {{ slugState.url.replace(/^https?:\/\//, '') }}</template></template>
               <template v-else-if="slugState.kind === 'problem'">{{ t('sites.slugProblem', { problem: slugState.problem }) }}</template>
             </span>
           </label>

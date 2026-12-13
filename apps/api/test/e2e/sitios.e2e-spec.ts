@@ -26,13 +26,14 @@ describe('Sitios (e2e)', () => {
     verificar: ([reservado, malo, libre]) => {
       expect(reservado).toMatchObject({ available: false, problem: 'Ese nombre esta reservado' });
       expect(malo.available).toBe(false);
-      expect(libre).toEqual({ slug: 'yane-creativa', available: true, problem: null });
+      // La direccion que tendria sale del modo del admin (por defecto, por ruta).
+      expect(libre).toEqual({ slug: 'yane-creativa', available: true, problem: null, url: 'http://localhost:4321/s/yane-creativa' });
     },
   });
 
   describeCase('sitios (e2e)', {
     que: 'crear un sitio con el plan gratis',
-    espera: '201, borrador, plan free, direccion en su subdominio y tema por defecto',
+    espera: '201, borrador, plan free, direccion por ruta (el modo por defecto) y tema por defecto',
     ejecutar: async () => {
       const res = await ana.as('post')('/api/sites').send(siteBody('Ana-Estudio', { locales: ['es', 'en'] }));
       anaSite = res.body.id;
@@ -44,7 +45,7 @@ describe('Sitios (e2e)', () => {
         slug: 'ana-estudio',
         status: 'DRAFT',
         suspended: false,
-        url: 'http://ana-estudio.localhost:4321',
+        url: 'http://localhost:4321/s/ana-estudio',
         plan: { code: 'free' },
         locales: ['es', 'en'],
         theme: { font: 'system' },

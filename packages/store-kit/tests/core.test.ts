@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createLatest, createStoreApi, StoreApiError } from '../src/api';
+import { createLatest, createStoreApi, StoreApiError, storeApiBase } from '../src/api';
 import { addLine, cartCount, cartSubtotal, parseStoredCart, setQuantity, toOrderLines, type CartLine } from '../src/cart';
 import { createCartStore, type CartStorage } from '../src/cart-store';
 import { errorText, STORE_DICTIONARIES, STORE_KEYS, tr } from '../src/i18n';
@@ -133,5 +133,15 @@ describe('textos es/en', () => {
     expect(errorText('en', { status: 409, code: 'OUT_OF_STOCK' })).toBe('A product is out of stock');
     expect(errorText('es', { status: 0 })).toContain('Sin conexión');
     expect(errorText('es', { status: 500, message: 'stack interno' })).toBe('Algo salió mal. Inténtalo de nuevo.');
+  });
+
+  it('en un sitio abierto por ruta el cliente habla con /s/<slug>/store-api (y el resto, con /store-api)', async () => {
+    expect(storeApiBase('/s/yane/tienda/carrito')).toBe('/s/yane/store-api');
+    expect(storeApiBase('/s/yane')).toBe('/s/yane/store-api');
+    expect(storeApiBase('/tienda')).toBe('/store-api');
+    expect(storeApiBase('/')).toBe('/store-api');
+    const urls: string[] = [];
+    await createStoreApi((url) => { urls.push(String(url)); return Promise.resolve(new Response('{}', { status: 200 })); }, storeApiBase('/s/yane/en/tienda')).order('abc');
+    expect(urls[0]).toBe('/s/yane/store-api/orders/abc');
   });
 });

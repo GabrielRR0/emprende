@@ -90,6 +90,34 @@ export interface AuditList {
   limit: number;
 }
 
+export interface StatCount {
+  key: string;
+  label: string;
+  count: number;
+}
+export interface StatSite {
+  id: string;
+  slug: string;
+  name: string;
+  templateId: string;
+  status: 'DRAFT' | 'PUBLISHED';
+  suspended: boolean;
+  orders: number | null;
+  createdAt: string;
+}
+/** Resumen del servicio (solo conteos y nombres de sitio). Ver apps/api/src/modules/admin-stats. */
+export interface AdminStats {
+  generatedAt: string;
+  windowDays: number;
+  users: { merchants: number; active: number; suspended: number; byMonth: Array<{ month: string; count: number }> };
+  sites: { total: number; published: number; draft: number; suspended: number; withStore: number; byTemplate: StatCount[]; byPlan: StatCount[] };
+  catalog: { items: number; active: number };
+  orders: { all: number; inWindow: number; byStatus: StatCount[] };
+  sales: Array<{ currency: string; orders: number; total: number }>;
+  recentSites: StatSite[];
+  topSites: StatSite[];
+}
+
 const root = () => `/${env.adminApiPrefix}`;
 const query = (params: Record<string, string | number | boolean | undefined>) => {
   const q = new URLSearchParams();
@@ -99,6 +127,7 @@ const query = (params: Record<string, string | number | boolean | undefined>) =>
 };
 
 export const adminService = {
+  stats: () => api<AdminStats>(`${root()}/stats/overview`),
   sites: (params: { q?: string; status?: string; suspended?: boolean; after?: string }) => api<AdminSiteList>(`${root()}/sites${query(params)}`),
   setSuspension: (id: string, suspended: boolean, reason?: string) => api<AdminSite>(`${root()}/sites/${encodeURIComponent(id)}/suspension`, { method: 'PATCH', json: { suspended, reason } }),
   users: (params: { q?: string; status?: string; page?: number }) => api<AdminUserList>(`${root()}/users${query(params)}`),

@@ -62,6 +62,7 @@ model User {
 
   @@index([status])
   @@index([searchTokens], type: Gin)
+  @@index([createdAt])
 }
 
 model SocialAccount {

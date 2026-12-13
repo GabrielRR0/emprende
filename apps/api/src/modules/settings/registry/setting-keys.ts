@@ -1,3 +1,5 @@
+import { SITE_ADDRESS_MODES } from '@app/shared';
+
 /** Una clave que el admin puede cambiar desde la plataforma. */
 export interface SettingDefinition {
   label: string;
@@ -33,6 +35,11 @@ export const SETTING_KEYS = {
     label: 'Cobro de planes activo (false = beta, no se cobra)',
     secret: false,
     validate: (value) => (value === 'true' || value === 'false' ? null : 'Escribe true o false'),
+  },
+  'sites.addressMode': {
+    label: 'Direccion de los sitios (path = /s/<slug> sin dominio; subdomain = <slug>.dominio)',
+    secret: false,
+    validate: (value) => ((SITE_ADDRESS_MODES as readonly string[]).includes(value) ? null : `Elige uno de: ${SITE_ADDRESS_MODES.join(', ')}`),
   },
 } satisfies Record<string, SettingDefinition>;
 

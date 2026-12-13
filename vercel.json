@@ -5,12 +5,61 @@
       "root": "apps/api",
       "framework": "nestjs",
       "buildCommand": "pnpm run prisma:generate && pnpm run build"
+    },
+    "panel": {
+      "root": "apps/panel",
+      "framework": "vite",
+      "buildCommand": "pnpm run build",
+      "outputDirectory": "dist",
+      "rewrites": [
+        {
+          "source": "/(.*)",
+          "destination": "/index.html"
+        }
+      ]
+    },
+    "sites": {
+      "root": "apps/sites",
+      "framework": "astro",
+      "buildCommand": "pnpm run build"
     }
   },
   "rewrites": [
     {
       "source": "/api/(.*)",
-      "destination": { "service": "api" }
+      "destination": {
+        "service": "api"
+      }
+    },
+    {
+      "source": "/s/(.*)",
+      "destination": {
+        "service": "sites"
+      }
+    },
+    {
+      "source": "/robots.txt",
+      "destination": {
+        "service": "sites"
+      }
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": {
+        "service": "sites"
+      }
+    },
+    {
+      "source": "/_astro/(.*)",
+      "destination": {
+        "service": "sites"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "panel"
+      }
     }
   ]
 }

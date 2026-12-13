@@ -24,6 +24,8 @@ export interface SlugCheck {
   slug: string;
   available: boolean;
   problem: string | null;
+  /** La direccion que tendria el sitio (por ruta o por subdominio, segun el ajuste del admin). */
+  url?: string;
 }
 
 export interface TemplateSummary {

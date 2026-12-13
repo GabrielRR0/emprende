@@ -1,7 +1,6 @@
 import { DEFAULT_THEME, type CurrencyCode, Locale, LocalizedText, SiteTheme, TemplateCategory } from '@app/shared';
 import { DbSupport } from '@/support/db';
 import type { AdminSiteResource, SiteResource } from '../contracts/resources';
-import { siteUrl } from './site-address';
 
 /** Los sitios se leen siempre con su plan (el panel muestra el plan y sus limites). */
 export const siteInclude = { plan: { select: { code: true, name: true } } } satisfies DbSupport.Prisma.SiteInclude;
@@ -19,7 +18,7 @@ export const mergeTheme = (stored: unknown, patch: Partial<SiteTheme>): SiteThem
   return { ...DEFAULT_THEME, ...(stored as Partial<SiteTheme>), ...changes };
 };
 
-export const toSiteResource = (site: SiteWithPlan, sitesBaseUrl: string): SiteResource => ({
+export const toSiteResource = (site: SiteWithPlan, urlOf: (slug: string) => string): SiteResource => ({
   id: site.id,
   slug: site.slug,
   name: site.name,
@@ -33,14 +32,14 @@ export const toSiteResource = (site: SiteWithPlan, sitesBaseUrl: string): SiteRe
   suspended: site.suspendedAt !== null,
   version: site.version,
   publishedAt: site.publishedAt,
-  url: siteUrl(sitesBaseUrl, site.slug),
+  url: urlOf(site.slug),
   plan: { code: site.plan.code, name: site.plan.name as unknown as LocalizedText },
   createdAt: site.createdAt,
   updatedAt: site.updatedAt,
 });
 
-export const toAdminSiteResource = (site: SiteWithPlan, sitesBaseUrl: string): AdminSiteResource => ({
-  ...toSiteResource(site, sitesBaseUrl),
+export const toAdminSiteResource = (site: SiteWithPlan, urlOf: (slug: string) => string): AdminSiteResource => ({
+  ...toSiteResource(site, urlOf),
   ownerId: site.ownerId,
   suspendedReason: site.suspendedReason,
 });

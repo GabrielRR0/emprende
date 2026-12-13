@@ -37,6 +37,8 @@ export interface SlugCheckResource {
   available: boolean;
   /** Por que no sirve (formato, reservado o tomado); null si esta libre. */
   problem: string | null;
+  /** La direccion que tendria el sitio con ese slug, segun el modo de direcciones del admin (ruta o subdominio). */
+  url: string;
 }
 
 /** Un sitio visto por el admin. */

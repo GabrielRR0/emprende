@@ -5,7 +5,7 @@ import { errorMessage } from '@/support/i18n';
 import { sitesService, type Site, type TemplateSummary } from '../services/sites.service';
 import { slugFromName } from '../utils/slug-suggestion';
 
-export type SlugState = { kind: 'idle' } | { kind: 'checking' } | { kind: 'free' } | { kind: 'problem'; problem: string };
+export type SlugState = { kind: 'idle' } | { kind: 'checking' } | { kind: 'free'; url: string | null } | { kind: 'problem'; problem: string };
 
 /**
  * Estado del asistente "crea tu sitio". Reglas que cuida:
@@ -54,7 +54,7 @@ export function useCreateSite(onCreated: (site: Site) => void) {
         try {
           const result = await slugLatest.run((signal) => sitesService.slugCheck(normalized, signal));
           if (result.stale) return;
-          slugState.value = result.value.available ? { kind: 'free' } : { kind: 'problem', problem: result.value.problem ?? '' };
+          slugState.value = result.value.available ? { kind: 'free', url: result.value.url ?? null } : { kind: 'problem', problem: result.value.problem ?? '' };
         } catch (e) {
           slugState.value = { kind: 'problem', problem: errorMessage(e) };
         }

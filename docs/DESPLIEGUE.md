@@ -1,69 +1,77 @@
 # Despliegue en Vercel (monorepo con Services)
 
-La web y la API se despliegan como **un solo proyecto de Vercel** con el preset **Services**: comparten el dominio (`https://<proyecto>.vercel.app`), así que la cookie de sesión funciona sin comprar un dominio y no hace falta CORS.
+La API, el panel y los sitios se despliegan como **un solo proyecto de Vercel** con el preset **Services**, bajo **un solo dominio** (`https://<proyecto>.vercel.app`). Así la cookie de sesión funciona sin comprar dominio y no hace falta CORS.
 
-> **Heredado de proyectoAlquiler.** Hoy `vercel.json` solo tiene el servicio `api`; `panel` (Vite) y `sites` (Astro, con `*.mitienda.com`) se suman en las fases 2 y 4, y esta guía se reescribe entonces (ver docs/PLAN.md, "Despliegue Vercel"). Donde dice "web" o `NEXT_PUBLIC_*`, léase el panel.
-
-> **Estado:** configurado según la documentación de Vercel Services, pero **todavía no se ha desplegado**. Lo que se verificó localmente: el build de la web y la compilación de la API. Lo demás (que la API arranque como función, Prisma en el runtime, las variables) se ajusta con los registros del primer despliegue. Services está en **Beta**.
+> **Estado:** configurado según la documentación de Vercel Services (beta), **todavía sin desplegar**. Verificado en local: compilación de los tres servicios y las pruebas. Lo demás (arranque de la API como función, Prisma en el runtime, variables) se ajusta con los registros del primer despliegue. El adaptador de Astro para Vercel no termina de empaquetar en Windows (falla al crear enlaces simbólicos); en Vercel, que es Linux, no ocurre.
 
 ## Cómo está armado
-`vercel.json` (en la raíz):
+`vercel.json` (en la raíz) define tres servicios y las rutas:
 
-| Servicio | Carpeta | Ruta pública | Qué es |
-|---|---|---|---|
-| `api` | `apps/api` | `/api/...` | NestJS, como una Vercel Function (Fluid compute) |
+| Ruta pública | Servicio | Qué es |
+|---|---|---|
+| `/api/...` | `api` (`apps/api`) | NestJS como Vercel Function |
+| `/s/<slug>/...`, `/_astro/...`, `/robots.txt`, `/sitemap.xml` | `sites` (`apps/sites`) | Astro SSR: los sitios y tiendas de los emprendedores |
+| todo lo demás (`/`, `/sitios/...`, `/admin/...`) | `panel` (`apps/panel`) | SPA Vue del emprendedor y del super admin (con redirección a `index.html`) |
 
-- **El prefijo no se quita:** Vercel entrega a la API la ruta original (`/api/auth/login` llega como `/api/auth/login`), y las rutas de la API ya empiezan por `/api`. No hay nada que reescribir.
-- **No hay bindings:** la web llama a la API desde el navegador (mismo dominio); ningún servicio llama a otro desde el servidor.
-- **La API arranca con `src/main.ts`** (`app.listen`), el punto de entrada que Vercel detecta para NestJS. Antes de compilar se genera el cliente de Prisma (`buildCommand` del servicio `api`).
-- **La web llama a `/api` sin configurar nada:** en producción, sin `NEXT_PUBLIC_API_URL`, `publicEnv.apiUrl` es vacío (mismo dominio). En desarrollo es `http://localhost:3101`.
+- **Los sitios van por ruta, no por subdominio:** `*.vercel.app` no admite subdominios comodín, así que en la prueba cada sitio abre en `https://<proyecto>.vercel.app/s/<slug>`. Cuando haya dominio propio con comodín (`*.midominio.com` apuntando a Vercel) el super admin cambia el modo en **Admin → Ajustes → Direcciones de los sitios** a «subdominio», sin redesplegar (y hay que repartir las rutas por `host` en `vercel.json`).
+- **El prefijo no se quita:** cada servicio recibe la ruta original (`/api/auth/login`, `/s/yane/tienda`).
+- Los servicios son privados por defecto; solo lo que sale en `rewrites` es público. La regla final `/(.*)` manda todo lo no listado al panel.
+- La vista previa de plantillas (`/preview`) no existe en producción (`SITES_PREVIEW` no se permite): el panel muestra dibujos en su lugar.
 
 ## Pasos
-1. **Base de datos y fotos en Supabase** (guía en la conversación de Supabase del proyecto): `pnpm db:deploy` contra Supabase, Data API desactivada, y dos buckets en Storage: `site-media` (público) y `private-files` (privado).
+1. **Base de datos y fotos en Supabase:** `pnpm db:deploy` contra Supabase (migraciones en orden, incluidas las de índices), Data API desactivada, y dos buckets en Storage: `site-media` (público) y `private-files` (privado).
 2. En Vercel: **New Project** → el repositorio → Root Directory `./`, preset **Services**. Debe detectar `vercel.json`.
-3. **Environment Variables:** con Services hay **una sola lista para los dos servicios**. Pon todo lo de abajo.
-4. Deploy. Prueba `https://<proyecto>.vercel.app/api/health` y luego la web.
-5. Las migraciones de Prisma **no** corren en el despliegue: se aplican a mano con `pnpm db:deploy`.
+3. **Environment Variables:** una sola lista para los tres servicios (tabla abajo). Las `VITE_*` se leen al compilar el panel.
+4. Deploy. Prueba `https://<proyecto>.vercel.app/api/health`, luego el panel en `/` y un sitio en `/s/<slug>`.
+5. Las migraciones de Prisma **no** corren en el despliegue: se aplican a mano con `pnpm db:deploy`, y después `pnpm templates:sync` (carga el catálogo de plantillas; sin él un sitio responde 503).
+6. Crea al super admin (sección 7, abajo).
 
 ## Variables de entorno
-Las `NEXT_PUBLIC_*` son de la web y **terminan visibles en el navegador**; todas las demás son de la API. Con `NODE_ENV=production` (Vercel lo pone) el servidor **no arranca** con valores de desarrollo.
+Con `NODE_ENV=production` (Vercel lo pone) los servidores **no arrancan** con valores de desarrollo o faltantes. `<URL>` = `https://<proyecto>.vercel.app`.
+
+**API**
 
 | Variable | Valor |
 |---|---|
 | `DATABASE_URL` | Pooler de transacciones de Supabase (puerto 6543) con `?pgbouncer=true&connection_limit=1` |
 | `DIRECT_URL` | Pooler de sesión de Supabase (puerto 5432) |
 | `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET`, `ENCRYPTION_KEY` | Propios, aleatorios, de 32+ caracteres (los dos JWT distintos). **Respalda la `ENCRYPTION_KEY`** |
-| `APP_CLIENT_KEY_WEB`, `APP_CLIENT_KEY_MOBILE`, `APP_CLIENT_KEY_SITES` | Propias. `NEXT_PUBLIC_APP_CLIENT_KEY` debe valer **lo mismo** que `APP_CLIENT_KEY_WEB`; `APP_CLIENT_KEY_SITES` la comparten el API y `apps/sites` (secreta: nunca en el navegador) |
-| `CORS_ALLOWED_ORIGINS`, `FRONTEND_URL`, `API_PUBLIC_URL` | `https://<proyecto>.vercel.app` |
-| `WEBAUTHN_RP_ID` | `<proyecto>.vercel.app` (sin `https://`) |
-| `WEBAUTHN_ORIGINS` | `https://<proyecto>.vercel.app` |
+| `APP_CLIENT_KEY_WEB`, `APP_CLIENT_KEY_MOBILE`, `APP_CLIENT_KEY_SITES` | Propias. La de `SITES` la comparten el API y `apps/sites` (secreta) |
+| `CORS_ALLOWED_ORIGINS`, `FRONTEND_URL`, `API_PUBLIC_URL`, `SITES_BASE_URL` | `<URL>` |
+| `WEBAUTHN_RP_ID` / `WEBAUTHN_ORIGINS` | `<proyecto>.vercel.app` (sin https) / `<URL>` |
 | `ADMIN_API_PREFIX` | Un nombre propio y poco obvio (8+ caracteres) |
-| `NEXT_PUBLIC_ADMIN_API_PREFIX` | **El mismo valor** que `ADMIN_API_PREFIX` (la pantalla de ajustes de la web lo necesita para llamar a la API; es visible en el navegador) |
-| `TRUST_PROXY` | `true` (Vercel es el único que entra) |
+| `TRUST_PROXY` | `true` |
 | `STORAGE_PROVIDER` | `supabase`, con `SUPABASE_URL` y `SUPABASE_SERVICE_KEY` (secreta) |
-| `MAIL_HOST`, `MAIL_PORT`, `MAIL_USER`, `MAIL_PASSWORD`, `MAIL_FROM` | Un SMTP real (sin él nadie puede registrarse: el código llega por correo). Después, el admin puede guardar Resend cifrado desde la web y eso **manda sobre** estas variables (ver abajo) |
-| `NEXT_PUBLIC_USE_MOCKS` | `false` |
-| `NEXT_PUBLIC_SHOW_THEME_PICKER` | `false` |
-| `NEXT_PUBLIC_API_URL` | **No la pongas** (mismo dominio) |
+| `MAIL_HOST`, `MAIL_PORT`, `MAIL_USER`, `MAIL_PASSWORD`, `MAIL_FROM` | Un SMTP real (sin él nadie puede registrarse: el código llega por correo). Después el admin puede guardar Resend cifrado desde Ajustes y eso manda sobre estas variables |
+| `CACHE_DRIVER`, `REDIS_URL` | Opcional (Upstash) para que los límites y cachés valgan entre instancias |
 | `TURNSTILE_ENABLED`, `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | Opcional (ver `docs/SEGURIDAD.md`) |
 
-Las URLs de las *previews* de Vercel son otros dominios: ahí el origen no estará en `CORS_ALLOWED_ORIGINS` y la API rechazará las peticiones. El login y la API se prueban en el dominio de producción.
-
-### Variables de `apps/sites` (servidor de los sitios)
-
-Sin valores por defecto en producción: si falta una, el servidor no arranca.
+**Panel (se compila con ellas)**
 
 | Variable | Valor |
 |---|---|
-| `API_URL` | Dónde llama al API (server a server), ej. `https://mitienda.com` |
-| `SITES_BASE_URL` | El mismo valor que en el API, con `https://` (cada sitio es `<slug>.<host>`) |
-| `APP_CLIENT_KEY_SITES` | La misma del API |
-| `PANEL_URL` | Panel del emprendedor (enlace de la landing) |
-| `TURNSTILE_SITE_KEY` (sites) | Clave **pública** de Cloudflare Turnstile (la misma del API); vacía = sin widget en el pedido y el reporte de pago. Permite el script y el iframe de `challenges.cloudflare.com` en el CSP |
-| `SITES_MEDIA_URL` | Base pública del almacenamiento de imágenes; las fotos son `<base>/media/<id>/<variante>.webp` (en local `http://localhost:3101/uploads`). Su origen se agrega a `img-src` del CSP |
-| `SITES_PREVIEW` | **No** se define en producción (el servidor no arranca con `1`) |
+| `VITE_APP_CLIENT_KEY` | **El mismo valor** que `APP_CLIENT_KEY_WEB` |
+| `VITE_ADMIN_API_PREFIX` | **El mismo valor** que `ADMIN_API_PREFIX` |
+| `VITE_SITES_BASE_URL` | `<URL>` |
+| `VITE_API_URL` | **No la pongas** (mismo dominio: `/api`) |
+| `VITE_TEMPLATE_PREVIEW` | `0` (o no la pongas) |
 
-En Vercel el adaptador se elige solo (`VERCEL=1`); en local se usa el de Node. Después de `pnpm db:deploy`, corre `pnpm templates:sync` para que el catálogo coincida con las plantillas desplegadas: un sitio cuya plantilla no está en el despliegue responde `503` (y queda en el log).
+**Sitios (`apps/sites`, solo servidor)**
+
+| Variable | Valor |
+|---|---|
+| `API_URL` | `<URL>` (el servidor llama al API por su dirección pública) |
+| `SITES_BASE_URL` | `<URL>` (el mismo del API) |
+| `APP_CLIENT_KEY_SITES` | La misma del API |
+| `PANEL_URL` | `<URL>` |
+| `SITES_MEDIA_URL` | Base pública del bucket de imágenes de Supabase (las fotos son `<base>/media/<id>/<variante>.webp`); su origen se agrega a `img-src` del CSP |
+| `TURNSTILE_SITE_KEY` | Clave **pública** de Turnstile (la misma del API); vacía = sin widget |
+| `SITES_PREVIEW` | **No** se define en producción |
+
+Las URLs de las *previews* de Vercel son otros dominios: ahí el origen no estará en `CORS_ALLOWED_ORIGINS` y la API rechazará las peticiones. Prueba en el dominio de producción.
+
+## SEO que ya sale solo
+Cada página de un sitio lleva `canonical`, `hreflang`, Open Graph/Twitter (título, descripción, imagen, URL) y datos estructurados JSON-LD (negocio u organización, sedes y, en cada ficha, el producto con precio y stock). `/sitemap.xml` lista los sitios publicados y `/s/<slug>/sitemap.xml` las páginas, la tienda y los productos de cada uno; `/robots.txt` veta `/api`, carritos, pedidos y la vista previa. Las páginas de seguimiento de pedido llevan `noindex`.
 
 ## 7. Producción
 Al admin **no** se le crea por la web: se registra como una persona normal y tú le cambias el rol en la base.

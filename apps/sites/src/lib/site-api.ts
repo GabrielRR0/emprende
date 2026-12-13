@@ -13,6 +13,7 @@ const isSiteData = (value: unknown): value is SiteData => {
   const v = value as Record<string, unknown>;
   return (
     typeof v.slug === 'string' &&
+    typeof v.origin === 'string' &&
     typeof v.name === 'string' &&
     typeof v.templateId === 'string' &&
     Array.isArray(v.locales) &&

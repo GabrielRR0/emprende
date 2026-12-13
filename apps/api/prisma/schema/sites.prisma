@@ -57,6 +57,7 @@ model Site {
   @@index([storeTemplateId])
   @@index([planId])
   @@index([status, suspendedAt])
+  @@index([createdAt])
 }
 
 /// Paginas OPCIONALES que el emprendedor activo o desactivo (las obligatorias de la categoria siempre estan).

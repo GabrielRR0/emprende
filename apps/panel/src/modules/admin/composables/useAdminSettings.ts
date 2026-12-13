@@ -6,6 +6,10 @@ import { useGuarded } from './useGuarded';
 /** Clave del interruptor de cobro: `true` = se cobra, `false` o sin valor = beta (no se cobra). */
 export const BILLING_KEY = 'billing.enabled';
 
+/** Clave de como se abren los sitios: `path` (/s/<slug>, sin dominio) o `subdomain` (<slug>.dominio). Sin valor rige `path`. */
+export const ADDRESS_MODE_KEY = 'sites.addressMode';
+export type AddressMode = 'path' | 'subdomain';
+
 /**
  * Ajustes de la plataforma (admin). Reglas: solo vale la ultima carga; guardar, borrar y el interruptor de cobro toman el
  * candado de su clave antes de esperar; se muestra lo que devuelve el API (un secreto nunca vuelve completo); la prueba de
@@ -22,6 +26,8 @@ export function useAdminSettings() {
   let alive = true;
 
   const billingOn = computed(() => settings.value.find((setting) => setting.key === BILLING_KEY)?.value === 'true');
+
+  const addressMode = computed<AddressMode>(() => (settings.value.find((setting) => setting.key === ADDRESS_MODE_KEY)?.value === 'subdomain' ? 'subdomain' : 'path'));
 
   async function load() {
     const mine = ++sequence;
@@ -43,6 +49,8 @@ export function useAdminSettings() {
   const save = (key: string, value: string) => lock.guarded(key, async () => replace(await adminService.setSetting(key, value.trim())), loading.value);
   const remove = (key: string) => lock.guarded(key, async () => replace(await adminService.removeSetting(key)), loading.value);
   const setBilling = (enabled: boolean) => save(BILLING_KEY, enabled ? 'true' : 'false');
+  /** Elegir el modo ya elegido no llama al API; el candado de la clave evita un doble guardado. */
+  const setAddressMode = (mode: AddressMode) => (mode === addressMode.value ? Promise.resolve(false) : save(ADDRESS_MODE_KEY, mode));
 
   async function testMail() {
     if (testing.value) return;
@@ -65,5 +73,5 @@ export function useAdminSettings() {
       alive = false;
     });
   }
-  return { settings, loading, error, busy: lock.busy, actionError: lock.error, billingOn, mail, testing, load, save, remove, setBilling, testMail };
+  return { settings, loading, error, busy: lock.busy, actionError: lock.error, billingOn, addressMode, mail, testing, load, save, remove, setBilling, setAddressMode, testMail };
 }

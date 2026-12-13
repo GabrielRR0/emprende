@@ -81,6 +81,7 @@ model Order {
   @@index([siteId, status, createdAt])
   @@index([siteId, createdAt])
   @@index([customerId])
+  @@index([createdAt])
 }
 
 /// Linea de un pedido: nombre y precio copiados al pedir (cambiar el catalogo despues no cambia el pedido).

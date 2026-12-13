@@ -1,5 +1,6 @@
 import type { Routes } from '@nestjs/core';
 import { adminApiPrefix } from '@/config';
+import { AdminStatsModule } from '@/modules/admin-stats';
 import { AdminUsersModule } from '@/modules/admin-users';
 import { AuditModule } from '@/modules/audit';
 import { PlansAdminModule } from '@/modules/plans';
@@ -20,6 +21,7 @@ export const buildAdminRoutes = (prefix: string): Routes => [
       ...securityRoutes, // /security (bloqueos) y /security/threat-model
       { path: 'audit', module: AuditModule },
       { path: 'users', module: AdminUsersModule },
+      { path: 'stats', module: AdminStatsModule },
       { path: 'settings', module: SettingsModule },
       { path: 'plans', module: PlansAdminModule },
       { path: 'templates', module: TemplatesAdminModule },

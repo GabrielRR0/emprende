@@ -53,7 +53,8 @@ export const routes: RouteRecordRaw[] = [
     component: adminPages.layout,
     meta: { auth: true, admin: true },
     children: [
-      { path: '', redirect: { name: 'admin-sites' } },
+      { path: '', redirect: { name: 'admin-stats' } },
+      { path: 'resumen', name: 'admin-stats', component: adminPages.stats },
       { path: 'sitios', name: 'admin-sites', component: adminPages.sites },
       { path: 'usuarios', name: 'admin-users', component: adminPages.users },
       { path: 'planes', name: 'admin-plans', component: adminPages.plans },

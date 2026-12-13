@@ -39,11 +39,11 @@ describe('Ajustes de la plataforma (e2e)', () => {
 
   describeCase('ajustes (e2e)', {
     que: 'al inicio ningun ajuste esta configurado',
-    espera: '200 con las 4 claves del registro (correo y cobro de planes), todas sin valor',
+    espera: '200 con las 5 claves del registro (correo, cobro de planes y direcciones de los sitios), todas sin valor',
     ejecutar: () => admin('get')('/api/admin/settings'),
     verificar: (res) => {
       expect(res.status).toBe(200);
-      expect(res.body.map((s: { key: string }) => s.key)).toEqual(['mail.resendApiKey', 'mail.fromAddress', 'mail.fromName', 'billing.enabled']);
+      expect(res.body.map((s: { key: string }) => s.key)).toEqual(['mail.resendApiKey', 'mail.fromAddress', 'mail.fromName', 'billing.enabled', 'sites.addressMode']);
       expect(res.body.every((s: { configured: boolean }) => !s.configured)).toBe(true);
     },
     describirObtenido: (res) => `${res.status}, ${res.body.length} ajustes`,

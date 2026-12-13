@@ -1,7 +1,8 @@
 import { describeCase } from '@test/support/describe-case';
 import { buildAdminRoutes } from '@/routes/admin.routes';
 import { isSettingKey, SETTING_KEYS } from '../registry/setting-keys';
-import { maskSecret } from '../services/settings.service';
+import type { RequestContext } from '@/common/security/types';
+import { maskSecret, SettingsService } from '../services/settings.service';
 
 describe('Ajustes de la plataforma', () => {
   describeCase('settings', {
@@ -48,5 +49,29 @@ describe('Ajustes de la plataforma', () => {
     espera: 'el prefijo dado y no "admin"',
     ejecutar: () => buildAdminRoutes('ctl-7f3k9x')[0].path,
     verificar: (path) => expect(path).toBe('ctl-7f3k9x'),
+  });
+
+  describeCase('settings', {
+    que: 'el modo de direcciones de los sitios solo acepta path o subdomain',
+    espera: 'ok para path y subdomain; problema para otro, vacio y mayusculas',
+    ejecutar: () => ['path', 'subdomain', 'otro', '', 'PATH'].map((v) => SETTING_KEYS['sites.addressMode'].validate(v) === null),
+    verificar: (r) => expect(r).toEqual([true, true, false, false, false]),
+  });
+
+  describeCase('settings', {
+    que: 'cambiar un ajuste NO secreto audita el valor anterior y el nuevo; un secreto, nunca el valor',
+    espera: 'metadata {previous: "path", value: "subdomain"} para el modo y sin metadata para la API key',
+    ejecutar: async () => {
+      const logs: Array<{ metadata?: unknown }> = [];
+      const prisma = { platformSetting: { findUnique: async () => ({ key: 'k', value: 'path', secret: false, updatedAt: new Date() }), upsert: async () => ({}), findMany: async () => [] } };
+      const cipher = { encrypt: (_f: string, v: string) => v, decrypt: (_f: string, v: string) => v, decryptOrPlain: (_f: string, v: string) => v };
+      const service = new SettingsService(prisma as never, cipher as never, { log: async (e: { metadata?: unknown }) => void logs.push(e) } as never);
+      const ctx = { ip: '1.1.1.1', userAgent: 'x' } as RequestContext;
+      await service.set('sites.addressMode', 'subdomain', 'admin-1', ctx);
+      await service.set('mail.resendApiKey', 're_AbCdEfGh12345678_xyz', 'admin-1', ctx);
+      return logs.map((l) => l.metadata);
+    },
+    verificar: (metas) => expect(metas).toEqual([{ previous: 'path', value: 'subdomain' }, undefined]),
+    describirObtenido: (r) => JSON.stringify(r),
   });
 });

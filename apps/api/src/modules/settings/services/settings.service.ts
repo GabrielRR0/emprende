@@ -47,6 +47,7 @@ export class SettingsService {
     if (problem) throw new BadRequestException(problem);
 
     const secret = SETTING_KEYS[key].secret;
+    const previous = secret ? undefined : await this.plainFromDb(key);
     const stored = this.cipher.encrypt(this.field(key), clean);
     await this.prisma.platformSetting.upsert({
       where: { key },
@@ -54,17 +55,24 @@ export class SettingsService {
       update: { value: stored, secret, updatedBy: adminId },
     });
     this.cache = null;
-    // Se audita QUE clave cambio, nunca el valor.
-    await this.audit.log({ action: 'settings.update', userId: adminId, resource: 'PlatformSetting', resourceId: key, ip: context.ip, userAgent: context.userAgent });
+    // Se audita QUE clave cambio; el valor solo si NO es secreto (con el anterior, para saber que se cambio).
+    await this.audit.log({ action: 'settings.update', userId: adminId, resource: 'PlatformSetting', resourceId: key, ip: context.ip, userAgent: context.userAgent, metadata: secret ? undefined : { previous: previous ?? null, value: clean } });
     return this.toResource(key, (await this.rows()).get(key));
   }
 
   async remove(keyName: string, adminId: string, context: RequestContext): Promise<SettingResource> {
     const key = this.assertKey(keyName);
+    const previous = SETTING_KEYS[key].secret ? undefined : await this.plainFromDb(key);
     await this.prisma.platformSetting.deleteMany({ where: { key } });
     this.cache = null;
-    await this.audit.log({ action: 'settings.remove', userId: adminId, resource: 'PlatformSetting', resourceId: key, ip: context.ip, userAgent: context.userAgent });
+    await this.audit.log({ action: 'settings.remove', userId: adminId, resource: 'PlatformSetting', resourceId: key, ip: context.ip, userAgent: context.userAgent, metadata: previous === undefined ? undefined : { previous } });
     return this.toResource(key, undefined);
+  }
+
+  /** El valor guardado leido de la base (sin la cache): sirve para auditar el cambio con el valor anterior real. */
+  private async plainFromDb(key: SettingKey): Promise<string | undefined> {
+    const row = await this.prisma.platformSetting.findUnique({ where: { key }, select: { key: true, value: true, secret: true, updatedAt: true } });
+    return row ? this.plainOf(key, row) : undefined;
   }
 
   private assertKey(key: string): SettingKey {

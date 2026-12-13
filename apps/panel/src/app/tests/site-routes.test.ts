@@ -29,7 +29,7 @@ describe('rutas de un sitio (un solo lugar con pestanas)', () => {
   it('la administracion es una ruta aparte que exige sesion y rol ADMIN, con una pantalla por area', () => {
     const admin = routes.find((route) => route.path === '/admin') as RouteRecordRaw & { children: RouteRecordRaw[] };
     expect(admin.meta).toMatchObject({ auth: true, admin: true });
-    expect(admin.children.map((child) => child.name).filter(Boolean)).toEqual(['admin-sites', 'admin-users', 'admin-plans', 'admin-templates', 'admin-settings', 'admin-audit']);
+    expect(admin.children.map((child) => child.name).filter(Boolean)).toEqual(['admin-stats', 'admin-sites', 'admin-users', 'admin-plans', 'admin-templates', 'admin-settings', 'admin-audit']);
   });
 
   it('/sitios/:id lleva a la pestana de textos conservando el id', () => {
