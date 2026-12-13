@@ -1,6 +1,7 @@
 import type { FieldSpec } from '@app/shared';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { useSiteContent } from '../composables/useSiteContent';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { nextTick } from 'vue';
+import { AUTOSAVE_MS, useSiteContent } from '../composables/useSiteContent';
 import { contentService, type SiteContent } from '../services/content.service';
 import { cleanContent, missingRequired } from '../utils/section-content';
 
@@ -139,5 +140,118 @@ describe('editar los textos del sitio', () => {
     first.resolve(content({ title: { es: 'Viejo' } }));
     await slow;
     expect(view.drafts['home/hero']).toEqual({ title: { es: 'Nuevo' } });
+  });
+});
+
+describe('guardado automatico', () => {
+  const saved = (title: string) => ({ pageKey: 'home', key: 'hero', content: { title: { es: title } }, updatedAt: '', version: 2 });
+  async function setup(autosave = true) {
+    vi.useFakeTimers();
+    service.read.mockResolvedValue(content());
+    const view = useSiteContent('s1', { autosave });
+    await view.load();
+    return view;
+  }
+  const type = async (view: Awaited<ReturnType<typeof setup>>, title: string) => {
+    view.drafts['home/hero'] = { title: { es: title } };
+    await nextTick();
+  };
+  afterEach(() => vi.useRealTimers());
+
+  it('guarda solo despues de una pausa, una sola vez aunque se siga escribiendo', async () => {
+    const view = await setup();
+    service.saveSection.mockResolvedValue(saved('Hola mundo'));
+    await type(view, 'Hola');
+    await vi.advanceTimersByTimeAsync(AUTOSAVE_MS - 300);
+    await type(view, 'Hola mundo');
+    await vi.advanceTimersByTimeAsync(AUTOSAVE_MS - 300);
+    expect(service.saveSection).not.toHaveBeenCalled();
+    await vi.advanceTimersByTimeAsync(400);
+    expect(service.saveSection).toHaveBeenCalledTimes(1);
+    expect(service.saveSection).toHaveBeenCalledWith('s1', 'home', 'hero', { title: { es: 'Hola mundo' } });
+    expect(view.saveState.value).toBe('saved');
+  });
+
+  it('sin la opcion autosave no guarda solo', async () => {
+    const view = await setup(false);
+    await type(view, 'Hola');
+    await vi.advanceTimersByTimeAsync(AUTOSAVE_MS * 3);
+    expect(service.saveSection).not.toHaveBeenCalled();
+    expect(view.saveState.value).toBe('pending');
+  });
+
+  it('un obligatorio vacio se avisa al instante y NO se guarda', async () => {
+    const view = await setup();
+    view.drafts['home/hero'] = { subtitle: { es: 'solo subtitulo' } };
+    await nextTick();
+    expect(view.sectionErrors['home/hero']).toBe('missing:title');
+    expect(view.saveState.value).toBe('invalid');
+    await vi.advanceTimersByTimeAsync(AUTOSAVE_MS * 3);
+    expect(service.saveSection).not.toHaveBeenCalled();
+    await type(view, 'Ya tiene titulo');
+    expect(view.sectionErrors['home/hero']).toBeUndefined();
+  });
+
+  it('lo que se escribe MIENTRAS guarda no se pierde: se respeta el borrador y se guarda de nuevo', async () => {
+    const view = await setup();
+    const first = deferred<ReturnType<typeof saved>>();
+    service.saveSection.mockReturnValueOnce(first.promise).mockResolvedValueOnce(saved('Hola mundo'));
+    await type(view, 'Hola');
+    await vi.advanceTimersByTimeAsync(AUTOSAVE_MS);
+    expect(view.saveState.value).toBe('saving');
+    await type(view, 'Hola mundo');
+    first.resolve(saved('Hola'));
+    await vi.advanceTimersByTimeAsync(0);
+    expect(view.drafts['home/hero']).toEqual({ title: { es: 'Hola mundo' } });
+    expect(view.dirty('home', 'hero')).toBe(true);
+    await vi.advanceTimersByTimeAsync(AUTOSAVE_MS);
+    expect(service.saveSection).toHaveBeenCalledTimes(2);
+    expect(view.dirty('home', 'hero')).toBe(false);
+  });
+
+  it('si el API rechaza, no reintenta en bucle; reintenta cuando cambia el texto o con Guardar ahora', async () => {
+    const view = await setup();
+    service.saveSection.mockRejectedValueOnce(new Error('boom')).mockResolvedValueOnce(saved('Hola'));
+    await type(view, 'Hola');
+    await vi.advanceTimersByTimeAsync(AUTOSAVE_MS);
+    expect(view.saveState.value).toBe('error');
+    await vi.advanceTimersByTimeAsync(AUTOSAVE_MS * 5);
+    expect(service.saveSection).toHaveBeenCalledTimes(1);
+    expect(view.dirty('home', 'hero')).toBe(true);
+    await view.save('home', 'hero');
+    expect(service.saveSection).toHaveBeenCalledTimes(2);
+    expect(view.saveState.value).toBe('saved');
+  });
+
+  it('flush guarda lo pendiente de inmediato (al salir de la pantalla)', async () => {
+    const view = await setup();
+    service.saveSection.mockResolvedValue(saved('Hola'));
+    await type(view, 'Hola');
+    await view.flush();
+    expect(service.saveSection).toHaveBeenCalledTimes(1);
+    expect(view.anyDirty.value).toBe(false);
+  });
+
+  it('flush espera a un guardado en curso y no manda dos peticiones iguales', async () => {
+    const view = await setup();
+    const pending = deferred<ReturnType<typeof saved>>();
+    service.saveSection.mockReturnValueOnce(pending.promise);
+    await type(view, 'Hola');
+    await vi.advanceTimersByTimeAsync(AUTOSAVE_MS);
+    const done = view.flush();
+    pending.resolve(saved('Hola'));
+    await done;
+    expect(service.saveSection).toHaveBeenCalledTimes(1);
+  });
+
+  it('deshacer vuelve a lo ultimo guardado y cancela el guardado programado', async () => {
+    const view = await setup();
+    await type(view, 'Algo que no quiero');
+    view.discard('home', 'hero');
+    await nextTick();
+    expect(view.drafts['home/hero']).toEqual({});
+    await vi.advanceTimersByTimeAsync(AUTOSAVE_MS * 2);
+    expect(service.saveSection).not.toHaveBeenCalled();
+    expect(view.saveState.value).toBe('saved');
   });
 });

@@ -1,11 +1,18 @@
 <script setup lang="ts">
+import { watch } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { useRouter } from 'vue-router';
 import { useMySites } from '../composables/useMySites';
 import { templateLook } from '../utils/template-look';
 import TemplateThumb from './TemplateThumb.vue';
 
 const { t } = useI18n();
+const router = useRouter();
 const { sites, loading, error, load } = useMySites();
+// Quien entra por primera vez (sin ningun sitio) va directo al recorrido guiado, que empieza con la bienvenida.
+watch([loading, error, sites], () => {
+  if (!loading.value && !error.value && sites.value.length === 0) void router.replace({ path: '/sitios/nuevo', query: { primera: '1' } });
+});
 const status = (site: { suspended: boolean; status: string }) => (site.suspended ? t('sites.suspended') : site.status === 'PUBLISHED' ? t('sites.published') : t('sites.draft'));
 </script>
 
@@ -29,7 +36,7 @@ const status = (site: { suspended: boolean; status: string }) => (site.suspended
           </div>
           <span class="hint">{{ site.url.replace(/^https?:\/\//, '') }}</span>
           <div class="flex gap-3 flex-wrap">
-            <RouterLink class="btn" :to="`/sitios/${site.id}/contenido`">{{ t('sites.manage') }} →</RouterLink>
+            <RouterLink class="btn" :to="`/sitios/${site.id}`">{{ t('sites.manage') }} →</RouterLink>
             <a v-if="site.status === 'PUBLISHED' && !site.suspended" class="btn btn-quiet" :href="site.url" target="_blank" rel="noopener noreferrer">{{ t('sites.open') }} ↗</a>
           </div>
         </div>

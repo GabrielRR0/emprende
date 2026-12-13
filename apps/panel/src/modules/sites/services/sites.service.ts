@@ -60,6 +60,8 @@ export const sitesService = {
   changeLocales: (id: string, locales: Locale[]) => api<Site>(`/sites/${encodeURIComponent(id)}`, { method: 'PATCH', json: { locales } }),
   /** Moneda de los precios (no convierte los precios ya escritos; el API la rechaza con pedidos abiertos). */
   changeCurrency: (id: string, currency: string) => api<Site>(`/sites/${encodeURIComponent(id)}`, { method: 'PATCH', json: { currency } }),
+  /** Publica el sitio (lo hace visible para todos). */
+  publish: (id: string) => api<Site>(`/sites/${encodeURIComponent(id)}/publish`, { method: 'POST' }),
   /** Plantilla de la tienda (/tienda del sitio); null la apaga. */
   changeStoreTemplate: (id: string, storeTemplateId: string | null) => api<Site>(`/sites/${encodeURIComponent(id)}`, { method: 'PATCH', json: { storeTemplateId } }),
 };

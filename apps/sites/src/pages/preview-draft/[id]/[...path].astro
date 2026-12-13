@@ -1,0 +1,36 @@
+---
+/**
+ * La pagina REAL de un sitio con el contenido que se esta editando: /preview-draft/<id>[/en][/<pagina>]. El panel manda el
+ * borrador por POST /preview-draft y lo muestra aqui en un iframe. Mismo camino de render que un sitio publicado
+ * (secciones sin escribir muestran el texto de ejemplo). Solo con SITES_PREVIEW=1 y en el dominio raiz; nunca se indexa ni se guarda.
+ */
+import { getTemplate } from '@app/templates/registry';
+import '../../../styles/fonts.css';
+import NotFound from '../../../components/NotFound.astro';
+import { sitesEnv } from '../../../config/env';
+import { getDraft } from '../../../lib/draft-store';
+import { fieldMap } from '../../../lib/field-map';
+import { CACHE } from '../../../lib/http';
+import { renderContext, resolveView, withExampleContent } from '../../../lib/render-context';
+import { requestTarget } from '../../../lib/request-target';
+
+const env = sitesEnv();
+Astro.response.headers.set('Cache-Control', CACHE.NO_STORE);
+Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+const enabled = env.preview && requestTarget(env.sitesBaseUrl, Astro.request.headers.get('host')).kind === 'landing';
+const id = Astro.params.id ?? '';
+const site = enabled ? getDraft(id) : null;
+const template = site ? getTemplate(site.templateId) : null;
+const basePath = `/preview-draft/${id}`;
+const found = site ? resolveView(site, Astro.url.pathname.slice(basePath.length) || '/') : null;
+const page = found && template ? withExampleContent(found.page, template) : null;
+const Page = page && template ? template.pages[page.key] : null;
+const ctx = site && found && page && template
+  ? renderContext({ site, template, page, locale: found.locale, origin: Astro.url.origin, basePath, mediaBaseUrl: env.mediaBaseUrl, platformUrl: env.sitesBaseUrl, preview: true })
+  : null;
+if (!Page) Astro.response.status = 404;
+// Tabla "texto que se ve -> campo del editor" para que un clic en la plantilla abra su campo (ver public/preview-bridge.js).
+const map = page && found ? JSON.stringify(fieldMap(page, found.locale)) : '{}';
+---
+{Page && site && page && ctx ? <Page site={site} page={page} ctx={ctx} /> : <NotFound />}
+{Page && <script is:inline src="/preview-bridge.js" data-draft={id} data-map={map} defer></script>}

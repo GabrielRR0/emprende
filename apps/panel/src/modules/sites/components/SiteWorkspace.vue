@@ -2,6 +2,8 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute } from 'vue-router';
+import { ordersService } from '@/modules/orders';
+import { currentSite } from '@/support/current-site';
 import { errorMessage } from '@/support/i18n';
 import { sitesService, type Site } from '../services/sites.service';
 
@@ -19,12 +21,26 @@ let alive = true;
 async function load(siteId: string) {
   const mine = ++sequence;
   site.value = null;
+  currentSite.value = null;
   error.value = '';
   try {
     const found = await sitesService.get(siteId);
-    if (alive && mine === sequence) site.value = found;
+    if (alive && mine === sequence) {
+      site.value = found;
+      currentSite.value = { id: found.id, name: found.name, published: found.status === 'PUBLISHED' && !found.suspended, pending: null };
+      void loadPending(found.id, mine);
+    }
   } catch (e) {
     if (alive && mine === sequence) error.value = errorMessage(e);
+  }
+}
+/** Pedidos por responder para la insignia del menu; si falla, solo no se muestra el numero. */
+async function loadPending(siteId: string, mine: number) {
+  try {
+    const list = await ordersService.list(siteId, 'PENDING');
+    if (alive && mine === sequence && currentSite.value?.id === siteId) currentSite.value = { ...currentSite.value, pending: list.items.length };
+  } catch {
+    /* sin numero */
   }
 }
 const idOf = () => String(route.params.siteId);
@@ -32,9 +48,11 @@ onMounted(() => load(idOf()));
 watch(() => route.params.siteId, (next) => typeof next === 'string' && load(next));
 onBeforeUnmount(() => {
   alive = false;
+  currentSite.value = null;
 });
 // Arriba, lo que se usa a diario; la configuracion del sitio (textos, plantilla, sedes, idiomas) va junta bajo "Ajustes del sitio".
 const mainTabs = [
+  { to: 'summary', label: 'workspace.home' },
   { to: 'products', label: 'workspace.products' },
   { to: 'orders', label: 'workspace.orders' },
   { to: 'clients', label: 'workspace.clients' },
@@ -64,7 +82,7 @@ const inSettings = computed(() => settingsTabs.some((tab) => tab.to === route.na
       <a v-if="site && site.status === 'PUBLISHED' && !site.suspended" class="btn btn-quiet" :href="site.url" target="_blank" rel="noopener noreferrer">{{ t('sites.open') }} ↗</a>
     </header>
     <p v-if="error" class="alert" role="alert">{{ error }} <button class="btn btn-quiet !py-1" type="button" @click="load(idOf())">{{ t('common.retry') }}</button></p>
-    <nav class="flex gap-1 p-1.5 rounded-2xl self-start flex-wrap" style="background: var(--fill)" :aria-label="t('workspace.label')">
+    <nav class="ws-bar flex gap-1 p-1.5 rounded-2xl self-start flex-wrap" style="background: var(--fill)" :aria-label="t('workspace.label')">
       <RouterLink v-for="tab in mainTabs" :key="tab.to" :to="{ name: tab.to, params: { siteId: idOf() } }" class="ws-tab" active-class="on">{{ t(tab.label) }}</RouterLink>
       <RouterLink :to="{ name: 'content', params: { siteId: idOf() } }" class="ws-tab" :class="{ on: inSettings }" :aria-current="inSettings ? 'page' : undefined">⚙ {{ t('workspace.siteSettings') }}</RouterLink>
     </nav>

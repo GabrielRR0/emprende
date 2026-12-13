@@ -20,12 +20,10 @@ const when = (iso: string) => new Date(iso).toLocaleString(locale.value === 'en'
       <h2 class="text-xl font-bold">{{ t('orders.title') }}</h2>
       <p class="hint">{{ t('orders.help') }}</p>
     </header>
-    <label class="field self-start">{{ t('orders.filter') }}
-      <select v-model="status" class="input !w-auto">
-        <option value="">{{ t('orders.all') }}</option>
-        <option v-for="s in ORDER_STATUSES" :key="s" :value="s">{{ t(`orders.status.${s}`) }}</option>
-      </select>
-    </label>
+    <div class="seg self-start" role="group" :aria-label="t('orders.filter')">
+      <button type="button" class="seg-btn" :aria-pressed="status === ''" @click="status = ''">{{ t('orders.all') }}</button>
+      <button v-for="s in ORDER_STATUSES" :key="s" type="button" class="seg-btn" :aria-pressed="status === s" @click="status = s">{{ t(`orders.status.${s}`) }}</button>
+    </div>
     <p v-if="error" class="alert" role="alert">{{ error }} <button class="btn btn-quiet !py-1" type="button" @click="data.load()">{{ t('common.retry') }}</button></p>
     <p v-if="loading" class="hint" role="status">{{ t('common.loading') }}</p>
     <template v-else-if="!error">

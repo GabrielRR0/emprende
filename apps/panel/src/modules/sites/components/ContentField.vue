@@ -10,11 +10,15 @@ const props = defineProps<{
   spec: ScalarField;
   label: string;
   tip: string;
+  /** Ejemplo en gris dentro del campo vacio (solo guia). */
+  example?: string;
   modelValue: unknown;
   lang: Locale;
   fallback: string;
   images: Record<string, string>;
   upload: (file: File) => Promise<string>;
+  /** Es obligatorio y esta vacio: se marca con su aviso (no solo con color). */
+  invalid?: boolean;
 }>();
 const emit = defineEmits<{ 'update:modelValue': [value: unknown]; focus: []; blur: [] }>();
 const { t } = useI18n();
@@ -28,7 +32,7 @@ const max = () => ('max' in props.spec ? props.spec.max : 300);
 const required = () => 'required' in props.spec && props.spec.required === true;
 const long = () => props.spec.type === 'richtext' || max() > 120;
 const near = () => textOf().length > max() * 0.9;
-const placeholder = () => (props.lang === 'en' && props.fallback ? t('content.untranslated', { text: props.fallback.slice(0, 40) }) : t('content.write'));
+const placeholder = () => (props.lang === 'en' && props.fallback ? t('content.untranslated', { text: props.fallback.slice(0, 40) }) : props.example || t('content.write'));
 
 async function pick(event: Event) {
   const input = event.target as HTMLInputElement;
@@ -65,6 +69,7 @@ async function pick(event: Event) {
       </label>
       <span v-if="spec.type === 'text' || spec.type === 'richtext'" class="hint" :style="near() ? 'color: var(--warn)' : ''">{{ textOf().length }} / {{ max() }}</span>
     </div>
+    <p v-if="invalid" :id="`${id}-err`" class="hint" style="color: var(--bad); font-weight: 600">{{ t('content.required') }}</p>
     <div v-if="tipOpen" role="tooltip" class="tip-pop">
       <strong class="block mb-0.5">{{ label }}</strong>{{ tip }}
     </div>

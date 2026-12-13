@@ -9,6 +9,7 @@ export const sitesPages = {
   list: () => import('./components/SitesPage.vue'),
   create: () => import('./components/CreateSitePage.vue'),
   workspace: () => import('./components/SiteWorkspace.vue'),
+  summary: () => import('./components/SummaryPage.vue'),
   content: () => import('./components/EditContentPage.vue'),
   settings: () => import('./components/SiteSettingsPage.vue'),
   template: () => import('./components/ChangeTemplatePage.vue'),

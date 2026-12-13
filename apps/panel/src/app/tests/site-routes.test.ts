@@ -32,10 +32,10 @@ describe('rutas de un sitio (un solo lugar con pestanas)', () => {
     expect(admin.children.map((child) => child.name).filter(Boolean)).toEqual(['admin-stats', 'admin-sites', 'admin-users', 'admin-plans', 'admin-templates', 'admin-settings', 'admin-audit']);
   });
 
-  it('/sitios/:id lleva a la pestana de textos conservando el id', () => {
+  it('/sitios/:id lleva al inicio del sitio conservando el id', () => {
     const home = workspace.children.find((child) => child.path === '');
     const redirect = home?.redirect as (to: RouteLocationNormalized) => { name: string; params: Record<string, string> };
-    expect(redirect({ params: { siteId: 'abc' } } as unknown as RouteLocationNormalized)).toEqual({ name: 'content', params: { siteId: 'abc' } });
+    expect(redirect({ params: { siteId: 'abc' } } as unknown as RouteLocationNormalized)).toEqual({ name: 'summary', params: { siteId: 'abc' } });
   });
 
   it('no quedan las rutas sueltas de antes (cada pantalla vive dentro del sitio)', () => {

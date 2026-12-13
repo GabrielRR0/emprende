@@ -27,6 +27,12 @@ describe('CSP de las respuestas', () => {
       expect(frameOriginFor('/previews/x', true, 'http://localhost:5173')).toBeNull();
     });
 
+    it('la vista previa del editor (/preview-draft/<id>) tambien se enmarca, solo para el panel', () => {
+      expect(frameOriginFor('/preview-draft/abc123/en', true, 'http://localhost:5173')).toBe('http://localhost:5173');
+      expect(frameOriginFor('/preview-draft', true, 'http://localhost:5173')).toBeNull();
+      expect(frameOriginFor('/preview-draft/x', false, 'https://app.mitienda.com')).toBeNull();
+    });
+
     it('sin SITES_PREVIEW (produccion) nada se enmarca', () => {
       expect(frameOriginFor('/preview/productos-regalos', false, 'https://app.mitienda.com')).toBeNull();
     });

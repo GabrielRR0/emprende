@@ -39,6 +39,12 @@ async function submit() {
   <AuthLayout :title="t('auth.registerTitle')">
     <form class="grid gap-4" @submit.prevent="submit">
       <fieldset class="grid gap-4 border-0 p-0 m-0" :disabled="busy">
+        <div class="grid gap-1">
+          <!-- Para despues: el boton ya esta presente como opcion y se enciende cuando exista el ingreso con Google. -->
+          <button class="btn btn-quiet onb-google justify-start" type="button" disabled aria-describedby="google-note">{{ t('auth.googleButton') }} <span class="chip ml-auto">{{ t('auth.soon') }}</span></button>
+          <p id="google-note" class="hint">{{ t('auth.googleSoon') }}</p>
+        </div>
+        <p class="hint text-center" aria-hidden="true">{{ t('auth.orEmail') }}</p>
         <label class="field">{{ t('auth.name') }}<input v-model="name" class="input" autocomplete="name" required minlength="2" maxlength="80" /></label>
         <label class="field">{{ t('auth.email') }}<input v-model="email" class="input" type="email" autocomplete="email" required maxlength="254" /></label>
         <label class="field">{{ t('auth.password') }}<input v-model="password" class="input" type="password" autocomplete="new-password" required minlength="8" maxlength="128" /><span class="hint">{{ t('auth.passwordHint') }}</span></label>

@@ -29,11 +29,12 @@ export const withCspExtra = (current: string | null, mediaOrigin: string | null 
 };
 
 /**
- * Quien puede meter una pagina en un iframe: solo el panel, y solo la vista previa de plantillas (/preview/...), que muestra
- * datos de ejemplo y existe unicamente con SITES_PREVIEW=1. Cualquier otra pagina (los sitios de clientes) nunca se enmarca.
+ * Quien puede meter una pagina en un iframe: solo el panel, y solo la vista previa de plantillas (/preview/..., datos de ejemplo)
+ * y la del editor (/preview-draft/<id>/..., el borrador del propio dueno). Existen unicamente con SITES_PREVIEW=1. Cualquier otra
+ * pagina (los sitios de clientes) nunca se enmarca.
  */
 export const frameOriginFor = (pathname: string, previewEnabled: boolean, panelUrl: string): string | null =>
-  previewEnabled && /^\/preview\/[^/]/.test(pathname) ? originOf(panelUrl) : null;
+  previewEnabled && /^\/preview(-draft)?\/[^/]/.test(pathname) ? originOf(panelUrl) : null;
 
 /** Origen (https://host:puerto) de una URL, o null. */
 export const originOf = (url: string | null): string | null => {

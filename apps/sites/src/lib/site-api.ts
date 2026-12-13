@@ -8,7 +8,7 @@ export class SiteApiError extends Error {
   }
 }
 
-const isSiteData = (value: unknown): value is SiteData => {
+export const isSiteData = (value: unknown): value is SiteData => {
   if (typeof value !== 'object' || value === null) return false;
   const v = value as Record<string, unknown>;
   return (
