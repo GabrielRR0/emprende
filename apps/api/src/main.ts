@@ -1,16 +1,18 @@
 import './bootstrap/load-env'; // primero: las rutas leen el entorno al importarse
-import { Logger } from '@nestjs/common';
-import { NestFactory } from '@nestjs/core';
-import { AppModule } from './app.module';
-import { configureApp } from './bootstrap/configure-app';
-import { AppConfig } from './config';
+import { startupReport } from './bootstrap/startup-report';
 
-// Si algo se cae fuera de una peticion (o al arrancar), que quede en el log en vez de matar la funcion sin explicacion.
-const logger = new Logger('Process');
-process.on('unhandledRejection', (reason) => logger.error(`unhandledRejection: ${reason instanceof Error ? (reason.stack ?? reason.message) : String(reason)}`));
-process.on('uncaughtException', (error) => logger.error(`uncaughtException: ${error.stack ?? error.message}`));
+// Todo fallo (al arrancar o fuera de una peticion) queda escrito con su causa, una pista y el contexto, sin valores secretos.
+// Se registra ANTES de cargar la app: cargarla valida el entorno y puede lanzar; sin esto ese error se perdia en el arranque.
+process.on('unhandledRejection', (reason) => console.error(startupReport('promesa sin atender', reason)));
+process.on('uncaughtException', (error) => console.error(startupReport('excepcion sin atender', error)));
 
 async function bootstrap() {
+  // Los modulos se cargan aqui adentro (no arriba) para que un paquete que falta o un entorno invalido caiga en el catch de abajo.
+  const { NestFactory } = await import('@nestjs/core');
+  const { AppModule } = await import('./app.module');
+  const { configureApp } = await import('./bootstrap/configure-app');
+  const { AppConfig } = await import('./config');
+
   const app = await NestFactory.create(AppModule);
   configureApp(app);
 
@@ -20,6 +22,6 @@ async function bootstrap() {
 }
 
 bootstrap().catch((error: unknown) => {
-  logger.error(`No se pudo arrancar la API: ${error instanceof Error ? (error.stack ?? error.message) : String(error)}`);
-  process.exit(1);
+  console.error(startupReport('no se pudo arrancar', error));
+  process.exitCode = 1;
 });
