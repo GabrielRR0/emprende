@@ -1,5 +1,6 @@
 import { onboarding, summary } from './onboarding.en';
 import { fieldExamples, fieldNames, fieldTips } from './fields.en';
+import { passkey } from './passkey.en';
 /** Panel texts in English. Same keys as es.ts (a test compares them). */
 export default {
   common: { loading: 'Loading…', save: 'Save', cancel: 'Cancel', back: 'Back', next: 'Next', retry: 'Retry', logout: 'Log out', edit: 'Edit', remove: 'Remove', optional: 'optional' },
@@ -585,4 +586,5 @@ export default {
   },
   onboarding,
   summary,
+  passkey,
 };

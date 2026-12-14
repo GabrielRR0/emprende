@@ -7,6 +7,8 @@ import { errorMessage } from '@/support/i18n';
 import { applySession } from '../composables/session';
 import { useHumanCheck } from '../composables/useHumanCheck';
 import { authService } from '../services/auth.service';
+import { getPasskey, passkeyMessage } from '../services/passkey-browser';
+import { passkeysAvailable } from '../utils/passkey';
 import AuthLayout from './AuthLayout.vue';
 import HumanCheck from './HumanCheck.vue';
 
@@ -66,6 +68,37 @@ async function submitCode() {
   }
 }
 
+const passkeysOk = passkeysAvailable();
+
+/** Entrar sin escribir correo ni clave: el dispositivo ofrece sus llaves. Mismo candado que el resto: un clic a la vez. */
+async function loginWithPasskey() {
+  if (busy.value) return;
+  busy.value = true;
+  error.value = '';
+  try {
+    await finish(await authService.passkeyLogin(await getPasskey(await authService.passkeyLoginOptions())));
+  } catch (e) {
+    error.value = passkeyMessage(e);
+  } finally {
+    busy.value = false;
+  }
+}
+
+/** Segundo paso con la llave cuando el inicio de sesion es muy raro. */
+async function stepUpWithPasskey() {
+  if (busy.value || !challenge.value) return;
+  busy.value = true;
+  error.value = '';
+  const token = challenge.value.challengeToken;
+  try {
+    await finish(await authService.passkeyStepUp(token, await getPasskey(await authService.passkeyStepUpOptions(token))));
+  } catch (e) {
+    error.value = passkeyMessage(e);
+  } finally {
+    busy.value = false;
+  }
+}
+
 async function sendEmailCode() {
   if (busy.value || !challenge.value) return;
   busy.value = true;
@@ -91,13 +124,21 @@ async function sendEmailCode() {
         <p v-if="error" class="alert" role="alert">{{ error }}</p>
         <button class="btn" type="submit" :disabled="busy || !human.ready.value || human.missing()">{{ t('auth.login') }}</button>
       </fieldset>
+      <template v-if="passkeysOk">
+        <p class="hint text-center" aria-hidden="true">{{ t('passkey.or') }}</p>
+        <button class="btn btn-quiet" type="button" :disabled="busy" @click="loginWithPasskey">{{ t('passkey.loginButton') }}</button>
+      </template>
       <p class="hint">{{ t('auth.noAccount') }} <RouterLink to="/registro">{{ t('auth.register') }}</RouterLink></p>
     </form>
 
     <form v-else class="grid gap-4" @submit.prevent="submitCode">
       <p class="hint">{{ t('auth.secondStepText') }}</p>
-      <p v-if="!challenge.methods.some((m) => m !== 'passkey')" class="alert" role="alert">{{ t('auth.secondStepPasskey') }}</p>
-      <fieldset v-else class="grid gap-4 border-0 p-0 m-0" :disabled="busy">
+      <div v-if="challenge.methods.includes('passkey')" class="grid gap-3">
+        <button v-if="passkeysOk" class="btn" type="button" :disabled="busy" @click="stepUpWithPasskey">{{ t('passkey.stepUpButton') }}</button>
+        <p v-else class="alert" role="alert">{{ t('passkey.unsupported') }}</p>
+        <p v-if="error && !challenge.methods.some((m) => m !== 'passkey')" class="alert" role="alert">{{ error }}</p>
+      </div>
+      <fieldset v-if="challenge.methods.some((m) => m !== 'passkey')" class="grid gap-4 border-0 p-0 m-0" :disabled="busy">
         <label class="field">{{ t('auth.code') }}<input v-model="code" class="input" inputmode="numeric" autocomplete="one-time-code" required minlength="6" maxlength="11" /></label>
         <p v-if="info" class="hint" role="status">{{ info }}</p>
         <p v-if="error" class="alert" role="alert">{{ error }}</p>

@@ -1,5 +1,6 @@
 import { api } from '@/lib/api';
 import type { LoginResponse } from '@/lib/api-types';
+import type { PasskeyOptions } from './passkey-browser';
 
 export interface HumanCheck {
   enabled: boolean;
@@ -26,6 +27,11 @@ export const authService = {
   verifyEmail: (email: string, code: string) => api<LoginResponse>('/auth/verify-email', { method: 'POST', json: { email, code } }),
   resendCode: (email: string, humanToken?: string) => api<unknown>('/auth/resend-code', { method: 'POST', json: { email }, headers: withToken(humanToken) }),
   logout: () => api<void>('/auth/logout', { method: 'POST', json: {} }),
+  /** Llaves de acceso: entrar sin contrasena, o dar el segundo paso cuando el inicio de sesion es muy raro. */
+  passkeyLoginOptions: () => api<PasskeyOptions>('/auth/passkeys/login/options', { method: 'POST', json: {} }),
+  passkeyLogin: (credential: unknown) => api<LoginResponse>('/auth/passkeys/login/verify', { method: 'POST', json: { credential } }),
+  passkeyStepUpOptions: (challengeToken: string) => api<PasskeyOptions>('/auth/passkeys/step-up/options', { method: 'POST', json: { challengeToken } }),
+  passkeyStepUp: (challengeToken: string, credential: unknown) => api<LoginResponse>('/auth/passkeys/step-up/verify', { method: 'POST', json: { challengeToken, credential } }),
   /** Verificacion en dos pasos (app de autenticacion). Activar: setup -> confirm con el primer codigo. */
   twoFactorSetup: () => api<TwoFactorSetup>('/auth/2fa/setup', { method: 'POST', json: {} }),
   twoFactorConfirm: (code: string) => api<{ backupCodes: string[]; accessToken: string }>('/auth/2fa/confirm', { method: 'POST', json: { code } }),

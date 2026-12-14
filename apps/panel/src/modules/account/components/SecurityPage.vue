@@ -3,6 +3,7 @@ import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { session } from '@/modules/auth';
 import { useTwoFactor } from '../composables/useTwoFactor';
+import PasskeysCard from './PasskeysCard.vue';
 
 const { t } = useI18n();
 const data = useTwoFactor();
@@ -79,5 +80,7 @@ async function submitConfirming() {
         </form>
       </template>
     </div>
+
+    <PasskeysCard />
   </section>
 </template>

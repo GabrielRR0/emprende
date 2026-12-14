@@ -1,5 +1,6 @@
 import { onboarding, summary } from './onboarding.es';
 import { fieldExamples, fieldNames, fieldTips } from './fields.es';
+import { passkey } from './passkey.es';
 /** Textos del panel en espanol (principal). Las mismas claves van en en.ts (un test las compara). */
 export default {
   common: { loading: 'Cargando…', save: 'Guardar', cancel: 'Cancelar', back: 'Atrás', next: 'Siguiente', retry: 'Reintentar', logout: 'Cerrar sesión', edit: 'Editar', remove: 'Quitar', optional: 'opcional' },
@@ -585,4 +586,5 @@ export default {
   },
   onboarding,
   summary,
+  passkey,
 };
